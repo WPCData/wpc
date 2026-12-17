@@ -226,7 +226,16 @@
    "grandFinal": {
     "venue": "Little Collins Arena",
     "date": "2024-12-07",
-    "winner": "jye"
+    "winner": "jye",
+    "players": [
+     "jye",
+     "ed",
+     "sam",
+     "ryan",
+     "ben",
+     "harry",
+     "owen"
+    ]
    },
    "finalLadder": [
     "jye",
@@ -413,7 +422,16 @@
    "grandFinal": {
     "venue": "Kew",
     "date": "2025-12-05",
-    "winner": "baden"
+    "winner": "baden",
+    "players": [
+     "ed",
+     "owen",
+     "harry",
+     "ben",
+     "sam",
+     "baden",
+     "jye"
+    ]
    },
    "finalLadder": [
     "ed",
@@ -619,7 +637,16 @@
    "grandFinal": {
     "venue": "Kew",
     "date": "2026-11-14",
-    "winner": "harry"
+    "winner": "harry",
+    "players": [
+     "baden",
+     "sam",
+     "ed",
+     "ben",
+     "jye",
+     "harry",
+     "owen"
+    ]
    },
    "finalLadder": [
     "baden",
@@ -788,5 +815,16 @@
     "blurb": "4th on the 2024 ladder with a round win, then a 2026 disqualification after three straight misses. Nobody knows which Ryan turns up in 2027. Maybe Ryan doesn't either."
    }
   ]
+ },
+ "buyIns": {
+  "round": {
+   "2024": 30,
+   "2025": 30,
+   "2026": 40,
+   "default": 40
+  },
+  "grandFinal": {
+   "default": 50
+  }
  }
 }

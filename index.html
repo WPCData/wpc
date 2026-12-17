@@ -6,15 +6,15 @@
 <title>World Poker Championship</title>
 <meta name="claude:search" content="The home site for the World Poker Championship (WPC), a poker league among friends, established 2024. A felt-green site with the WPC banner logo and a menu to the current season, championship history with past seasons and records, and settings listing players and league rules. Works like a league hub, ladder or tournament tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rye&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--felt:light-dark(#0f5a3e,#0a3a28);--felt2:light-dark(#0b4631,#072a1d);--bg:light-dark(#f5f6f2,#0c1310);--card:light-dark(#ffffff,#15201b);--ink:light-dark(#17213a,#eef2ef);--mute:light-dark(#5b6470,#9aa8a1);--line:light-dark(#dcdfd8,#26342d);--red:#d21f3c;--navy:light-dark(#1f3864,#9fb6e0)}
+:root{color-scheme:light dark;--felt:#2b2517;--felt2:#050505;--bg:light-dark(#f4efe3,#0b0a08);--card:light-dark(#fffdf7,#16140f);--ink:light-dark(#1b170f,#f1ead8);--mute:light-dark(#6e6553,#a99f8a);--line:light-dark(#e2d8c2,#2d2819);--red:#c8102e;--navy:light-dark(#1b170f,#e0bd6c);--gold:light-dark(#9c7219,#d9b45a);--goldb:#d9b45a;--cream:#e8dfc8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
 a{color:inherit}button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #e9c46a;outline-offset:2px}
+:focus-visible{outline:3px solid var(--goldb);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -23,13 +23,13 @@ pre,.scroll{overflow-x:auto}
 <body>
 
 <style>
-header{background:var(--felt2);color:#fff;position:sticky;top:0;z-index:5}
+header{background:var(--felt2);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid color-mix(in srgb,var(--goldb) 55%,transparent)}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;padding:6px 0}
 .brand img{height:44px;width:auto;display:block}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:#e6efe9;text-decoration:none;background:none;border:0;font-weight:500}
-nav a:hover,nav button:hover,nav .on{background:rgba(255,255,255,.13);color:#fff}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:var(--cream);text-decoration:none;background:none;border:0;font-weight:500}
+nav a:hover,nav button:hover{background:rgba(255,255,255,.08);color:#fff}nav .on{background:rgba(217,180,90,.14);color:var(--goldb)}
 .dd{position:relative}
 .dd ul{display:none;position:absolute;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--card);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-width:180px}
 .dd.open ul{display:block}
@@ -39,7 +39,7 @@ nav a:hover,nav button:hover,nav .on{background:rgba(255,255,255,.13);color:#fff
 </style>
 <header>
   <div class="wrap">
-    <a class="brand" href="#home" aria-label="WPC home"><img src="logo.png" alt="WPC"></a>
+    <a class="brand" href="#home" aria-label="WPC home"><img src="logo.jpg" alt="WPC"></a>
     <nav aria-label="Main">
       <a href="#current-season" data-r="current-season">Current Season</a>
       <div class="dd" id="dd">
@@ -58,14 +58,14 @@ nav a:hover,nav button:hover,nav .on{background:rgba(255,255,255,.13);color:#fff
 
 <section class="view" id="v-home">
 <style>
-.hero{background:radial-gradient(ellipse at 50% 45%,var(--felt) 0%,var(--felt2) 80%);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"♠ ♥ ♦ ♣";position:absolute;inset:auto 0 -0.25em;text-align:center;font-size:min(30vw,300px);letter-spacing:.1em;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.hero{background:#030303;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"♠ ♥ ♦ ♣";color:rgba(217,180,90,.05)!important;position:absolute;inset:auto 0 -0.25em;text-align:center;font-size:min(30vw,300px);letter-spacing:.1em;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
 .hero .wrap{position:relative;display:grid;justify-items:center;text-align:center;gap:22px;padding-top:clamp(36px,7vw,72px);padding-bottom:clamp(36px,7vw,64px)}
-.hero img{width:min(100%,760px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.hero img{width:min(100%,900px);height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 78%,transparent 100%)}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 18px;text-align:left;min-width:200px}
-.fact small{display:block;color:#bcd6c8;font-size:13px}
-.fact b{font-size:19px;font-weight:600}
+.fact{background:rgba(217,180,90,.07);border:1px solid rgba(217,180,90,.35);border-radius:12px;padding:12px 18px;text-align:left;min-width:200px}
+.fact small{display:block;color:var(--cream);font-size:13px}
+.fact b{font-size:19px;font-weight:600;color:#f1ead8}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;padding:32px 0 48px}
 .tile{display:flex;gap:16px;align-items:flex-start;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
@@ -76,7 +76,7 @@ nav a:hover,nav button:hover,nav .on{background:rgba(255,255,255,.13);color:#fff
 </style>
 <div class="hero">
   <div class="wrap">
-    <img src="logo.png" alt="WPC, World Poker Championship, established 2024" width="1106" height="346">
+    <img src="logo.jpg" alt="WPC, World Poker Championship, established 2024" width="1400" height="461">
     <div class="facts">
       <div class="fact"><small>Reigning champion</small><b id="fChamp">–</b></div>
       <div class="fact"><small>Up next</small><b id="fNext">–</b></div>
@@ -108,7 +108,7 @@ th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
 th{font-size:13px;font-weight:600;color:var(--mute)}
 tr:last-child td{border-bottom:0}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
-.on-p{background:color-mix(in srgb,var(--felt) 15%,transparent);color:light-dark(#0f5a3e,#7fd1a8)}
+.on-p{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
 .dq-p{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chips span{font-size:13px;padding:1px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
@@ -121,11 +121,11 @@ tr:last-child td{border-bottom:0}
 .rd.tbc{display:flex;flex-direction:column}
 .rd.tbc .wait{flex:1;display:grid;place-items:center;margin-top:14px;min-height:110px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);font-size:15px;text-align:center;padding:12px}
 .rd.tbc .wait span{display:block;font-size:28px;line-height:1.2;color:var(--line);font-family:"Segoe UI Symbol","DejaVu Sans",Georgia,serif;letter-spacing:.15em}
-.rd.gfc{grid-column:1/-1;background:radial-gradient(ellipse at 30% 20%,var(--felt) 0%,var(--felt2) 90%);border-color:transparent;color:#fff}
-.rd.gfc h3{color:#fff}.rd.gfc .meta{color:#cfe0d6}
-.rd.gfc .wait{border-color:rgba(255,255,255,.25);color:#d5e6dc}
-.rd.gfc .wait span{color:#e9c46a}
-.rd.gfc .winner{margin-top:14px;font-family:Rye,serif;font-size:26px;display:flex;align-items:center;gap:10px}
+.rd.gfc{grid-column:1/-1;background:radial-gradient(ellipse at 30% 20%,var(--felt) 0%,var(--felt2) 90%);border-color:color-mix(in srgb,var(--goldb) 45%,transparent);color:#fff}
+.rd.gfc h3{color:#fff}.rd.gfc .meta{color:var(--cream)}
+.rd.gfc .wait{border-color:rgba(255,255,255,.25);color:var(--cream)}
+.rd.gfc .wait span{color:var(--goldb)}
+.rd.gfc .winner{color:var(--goldb);margin-top:14px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:26px;display:flex;align-items:center;gap:10px}
 .cs-empty{padding:22px 24px;color:var(--mute)}
 </style>
   <p class="crumb"><a href="#home">Home</a> / Current Season</p>
@@ -152,12 +152,12 @@ tr:last-child td{border-bottom:0}
 <style>
 .tabs{display:flex;gap:8px;margin:24px 0 0;overflow-x:auto;padding-bottom:4px}
 .tabs button{flex:none;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
-.tabs button[aria-selected=true]{background:var(--felt);border-color:var(--felt);color:#fff}
-.champ{margin-top:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 24px;border-radius:16px;background:radial-gradient(ellipse at 20% 50%,var(--felt) 0%,var(--felt2) 90%);color:#fff}
+.tabs button[aria-selected=true]{background:var(--felt2);border-color:var(--goldb);color:var(--goldb)}
+.champ{margin-top:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 24px;border-radius:16px;background:radial-gradient(ellipse at 20% 50%,var(--felt) 0%,var(--felt2) 90%);color:#fff;border:1px solid color-mix(in srgb,var(--goldb) 45%,transparent)}
 .champ .cup{font-size:52px;line-height:1}
-.champ small{display:block;color:#bcd6c8;font-size:14px}
-.champ strong{font-family:Rye,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;display:block}
-.champ .gf{margin-left:auto;text-align:right;font-size:15px;color:#e1eee7}
+.champ small{display:block;color:var(--cream);font-size:14px}
+.champ strong{color:var(--goldb);font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.1;display:block}
+.champ .gf{margin-left:auto;text-align:right;font-size:15px;color:var(--cream)}
 @media(max-width:600px){.champ .gf{margin-left:0;text-align:left}}
 .ladder td.num,.ladder th.num{text-align:center}
 .ladder tr.g1 td{background:color-mix(in srgb,#d4a017 18%,transparent)}.ladder tr.g2 td{background:color-mix(in srgb,#9aa3ad 18%,transparent)}.ladder tr.g3 td{background:color-mix(in srgb,#b0602a 16%,transparent)}
@@ -166,7 +166,7 @@ tr:last-child td{border-bottom:0}
 .flag.sm{width:22px;height:16.5px;border-radius:3px;display:inline-block;vertical-align:-3px;margin-right:6px}
 .ladder .who{display:flex;align-items:center;gap:12px;font-weight:600}
 .mv{font-weight:700;font-size:14px}.mv.up{color:light-dark(#178a4c,#5fd394)}.mv.dn{color:var(--red)}.mv.eq{color:var(--mute)}
-.ladder .pos{font-family:Rye,serif;font-size:20px;color:var(--navy);width:56px}
+.ladder .pos{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:20px;color:var(--navy);width:56px}
 .ladder .tot{font-weight:700;font-size:18px}
 @media(max-width:600px){.ladder th,.ladder td{padding:10px 6px}.ladder .who{gap:8px}.flag{width:28px;height:21px}.ladder .pos{width:36px}}
 .ladder .dq td{color:var(--mute)}
@@ -179,7 +179,7 @@ tr:last-child td{border-bottom:0}
 .rd li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 .rd li:first-child{border-top:0}
 .rd .p{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line)}
-.rd .w .p{background:var(--red);border-color:var(--red);color:#fff}
+.rd .w .p{background:var(--goldb);border-color:var(--goldb);color:#1b170f}
 .rd .s .p,.rd .t .p{background:var(--navy);border-color:var(--navy);color:var(--card)}
 .rd li em{margin-left:auto;font-style:normal;font-weight:600;font-size:14px;color:var(--mute)}
 .rd .out{margin-top:10px;font-size:14px;color:var(--mute)}
@@ -195,10 +195,10 @@ tr:last-child td{border-bottom:0}
   <p class="lede" id="recLede">Career records across every WPC season. Grand Finals not included.</p>
 <style>
 .honours{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.hon{padding:20px 22px;border-radius:16px;background:radial-gradient(ellipse at 20% 30%,var(--felt) 0%,var(--felt2) 90%);color:#fff;display:flex;gap:14px;align-items:center}
+.hon{padding:20px 22px;border-radius:16px;background:radial-gradient(ellipse at 20% 30%,var(--felt) 0%,var(--felt2) 90%);color:#fff;border:1px solid color-mix(in srgb,var(--goldb) 45%,transparent);display:flex;gap:14px;align-items:center}
 .hon .cup{font-size:40px;line-height:1}
-.hon small{display:block;color:#bcd6c8;font-size:14px}
-.hon strong{display:flex;align-items:center;gap:8px;font-family:Rye,serif;font-weight:400;font-size:24px;line-height:1.15}
+.hon small{display:block;color:var(--cream);font-size:14px}
+.hon strong{color:var(--goldb);display:flex;align-items:center;gap:8px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:24px;line-height:1.15}
 .boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
 .board{padding:20px 22px}
 .board h3{font-size:20px;color:var(--navy)}
@@ -206,15 +206,16 @@ tr:last-child td{border-bottom:0}
 .board ol{list-style:none;margin:14px 0 0;padding:0}
 .board li{display:grid;grid-template-columns:26px 28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
 .board li:first-child{border-top:0}
-.board li .rk{font-family:Rye,serif;color:var(--navy);text-align:center}
+.board li .rk{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--navy);text-align:center}
 .board li .nm{font-weight:500}
 .board li .bar{grid-column:3/5;height:5px;border-radius:3px;background:var(--line);margin-top:-2px;overflow:hidden}
-.board li .bar i{display:block;height:100%;background:var(--felt)}
+.board li .bar i{display:block;height:100%;background:color-mix(in srgb,var(--gold) 45%,var(--line))}
 .board li .v{font-weight:700;font-variant-numeric:tabular-nums}
 .board li.lead{padding-top:4px}
 .board li.lead .nm{font-weight:700;font-size:17px}
-.board li.lead .v{font-size:22px;color:var(--red)}
-.board li.lead .bar i{background:var(--red)}
+.board li.lead .v{font-size:22px;color:var(--gold)}
+.board li.lead .bar i{background:var(--gold)}
+.board li .v.neg{color:var(--red)}.board li .bar i.neg{background:color-mix(in srgb,var(--red) 55%,var(--line))}
 .board li .flag{width:28px;height:21px}
 .feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .feat{padding:18px 20px;display:flex;gap:14px;align-items:center}
@@ -231,16 +232,16 @@ tr:last-child td{border-bottom:0}
 <style>
 .pr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:48px 0 6px}
 .pr-head h2{margin:0}
-.pr-asof{font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--felt) 14%,transparent);color:light-dark(#0f5a3e,#7fd1a8)}
+.pr-asof{font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
 .pr{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
 .pr li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:18px 20px;align-items:start}
 .pr .rk{grid-row:1/4;display:grid;justify-items:center;gap:6px}
-.pr .rk b{font-family:Rye,serif;font-weight:400;font-size:40px;line-height:1;color:var(--navy)}
-.pr li:first-child{background:radial-gradient(ellipse at 10% 20%,var(--felt) 0%,var(--felt2) 90%);border-color:transparent;color:#fff}
-.pr li:first-child .rk b,.pr li:first-child .tag{color:#e9c46a}
-.pr li:first-child .blurb,.pr li:first-child .stats{color:#d5e6dc}
+.pr .rk b{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:40px;line-height:1;color:var(--navy)}
+.pr li:first-child{background:radial-gradient(ellipse at 10% 20%,var(--felt) 0%,var(--felt2) 90%);border-color:color-mix(in srgb,var(--goldb) 45%,transparent);color:#fff}
+.pr li:first-child .rk b,.pr li:first-child .tag{color:var(--goldb)}
+.pr li:first-child .blurb,.pr li:first-child .stats{color:var(--cream)}
 .pr .nm{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
-.pr .tag{font-family:Rye,serif;color:var(--red);font-size:15px}
+.pr .tag{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold);font-size:15px}
 .pr .stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);font-weight:600}
 .pr .blurb{grid-column:2;margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--ink);max-width:70ch}
 .pr .badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
@@ -257,7 +258,7 @@ tr:last-child td{border-bottom:0}
 <style>
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .rule{padding:18px 20px;display:flex;gap:14px}
-.rule .n{flex:none;font-family:Rye,serif;font-size:22px;color:var(--red);width:28px}
+.rule .n{flex:none;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:22px;color:var(--gold);width:28px}
 .rule h3{font-family:Inter,sans-serif;font-weight:600;font-size:16px;margin:0 0 4px}
 .rule p{margin:0;color:var(--mute);font-size:15px}
 .pts{display:flex;gap:8px;margin-top:8px}
@@ -292,7 +293,7 @@ tr:last-child td{border-bottom:0}
 </main>
 
 <style>
-footer{background:var(--felt2);color:#cfe0d6;font-size:14px;padding:20px 0}
+footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;border-top:1px solid color-mix(in srgb,var(--goldb) 55%,transparent)}
 </style>
 <footer><div class="wrap" id="foot">World Poker Championship · Est. 2024</div></footer>
 
@@ -452,11 +453,19 @@ footer{background:var(--felt2);color:#cfe0d6;font-size:14px;padding:20px 0}
     const c={};
     for(const p of D.players)c[p.id]={gp:0,pts:0,w:0,t3:0};
     for(const s of D.seasons)for(const r of s.rounds)r.finish.forEach((id,i)=>{const x=c[id];x.gp++;x.pts+=pts[i]||0;if(i===0)x.w++;if(i<3)x.t3++});
-    const board=(title,note,get,fmt=v=>v)=>{
-      const rs=D.players.map(p=>({id:p.id,v:get(p.id)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v||P[a.id].name.localeCompare(P[b.id].name));
-      const max=rs[0]?.v||1;
+    // money: buy-ins per game played (round + Grand Final)
+    const BI=D.buyIns||{},bi=(k,y)=>BI[k]?.[y]??BI[k]?.default??0;
+    const spent={};for(const p of D.players)spent[p.id]=0;
+    for(const s of D.seasons){
+      for(const r of s.rounds)for(const id of r.finish)spent[id]+=bi('round',s.year);
+      for(const id of s.grandFinal?.players||[])spent[id]+=bi('grandFinal',s.year);
+    }
+    const net=id=>(D.earnings[id]||0)-spent[id];
+    const board=(title,note,get,fmt=v=>v,signed=false)=>{
+      const rs=D.players.map(p=>({id:p.id,v:get(p.id)})).filter(r=>signed?r.v!==0||spent[r.id]>0:r.v>0).sort((a,b)=>b.v-a.v||P[a.id].name.localeCompare(P[b.id].name));
+      const max=Math.max(...rs.map(r=>Math.abs(r.v)),1);
       rs.forEach((r,i)=>r.rk=i&&r.v===rs[i-1].v?rs[i-1].rk:i+1);
-      return `<div class="board box"><h3>${esc(title)}</h3>${note?`<p class="note">${esc(note)}</p>`:''}<ol>${rs.map(r=>`<li class="${r.rk===1?'lead':''}"><span class="rk">${r.rk}</span>${flagImg(flagOf(cur,r.id))}<span class="nm">${esc(P[r.id].fullName)}</span><span class="v">${esc(fmt(r.v))}</span><span class="bar"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span></li>`).join('')}</ol></div>`;
+      return `<div class="board box"><h3>${esc(title)}</h3>${note?`<p class="note">${esc(note)}</p>`:''}<ol>${rs.map(r=>`<li class="${r.rk===1?'lead':''}"><span class="rk">${r.rk}</span>${flagImg(flagOf(cur,r.id))}<span class="nm">${esc(P[r.id].fullName)}</span><span class="v${r.v<0?' neg':''}">${esc(fmt(r.v))}</span><span class="bar"><i class="${r.v<0?'neg':''}" style="width:${(Math.abs(r.v)/max*100).toFixed(1)}%"></i></span></li>`).join('')}</ol></div>`;
     };
     $('recChamps').innerHTML=done.slice().reverse().map(s=>`<div class="hon"><span class="cup" aria-hidden="true">🏆</span><div><small>Season ${s.season} · ${s.year}</small><strong>${flagImg(flagOf(s,s.grandFinal.winner),'flag sm')}${esc(P[s.grandFinal.winner].fullName)}</strong></div></div>`).join('');
     $('recBoards').innerHTML=[
@@ -465,6 +474,7 @@ footer{background:var(--felt2);color:#cfe0d6;font-size:14px;padding:20px 0}
       board('Top 3 finishes','',id=>c[id].t3),
       board('Games played','',id=>c[id].gp),
       board('Gross career earnings',D.earningsNote||'',id=>D.earnings[id]||0,money),
+      board('Net career earnings','Gross winnings minus every buy-in paid, rounds and Grand Finals',net,v=>(v<0?'−':v>0?'+':'')+money(Math.abs(v)),true),
     ].join('');
     const rf=D.royalFlushes.slice().sort((a,b)=>(b.year-a.year)||(b.round-a.round));
     $('recFlush').innerHTML=rf.length?rf.map(f=>{
