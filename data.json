@@ -826,5 +826,26 @@
   "grandFinal": {
    "default": 50
   }
+ },
+ "board": {
+  "intro": "Every league needs its founders. In 2024, four men started the World Poker Championship, and they still run it today. They set the rules, keep the books and make sure the cards keep getting dealt. These are the four founding fathers of the WPC.",
+  "members": [
+   {
+    "id": "sam",
+    "title": "Chief WPC Engineer"
+   },
+   {
+    "id": "ed",
+    "title": "Chief Planner and Deputy Engineer"
+   },
+   {
+    "id": "harry",
+    "title": "Head of Strategy and Marketing"
+   },
+   {
+    "id": "owen",
+    "title": "Administration and Beers"
+   }
+  ]
  }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>World Poker Championship</title>
-<meta name="claude:search" content="The home site for the World Poker Championship (WPC), a poker league among friends, established 2024. A felt-green site with the WPC banner logo and a menu to the current season, championship history with past seasons and records, and settings listing players and league rules. Works like a league hub, ladder or tournament tracker.">
+<meta name="claude:search" content="The home site for the World Poker Championship (WPC), a poker league among friends, established 2024. A felt-green site with the WPC banner logo and a menu to the current season, championship history with past seasons and records, a League page listing players and rules, and The Board. Works like a league hub, ladder or tournament tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -24,9 +24,10 @@ pre,.scroll{overflow-x:auto}
 
 <style>
 header{background:var(--felt2);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid color-mix(in srgb,var(--goldb) 55%,transparent)}
-header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+header .wrap{display:flex;align-items:center;justify-content:center;gap:16px;min-height:64px;flex-wrap:wrap;position:relative}
+header nav{position:absolute;right:20px;top:50%;transform:translateY(-50%)}
 .brand{display:flex;align-items:center;padding:6px 0}
-.brand img{height:44px;width:auto;display:block}
+.brand img{height:48px;width:auto;display:block}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:var(--cream);text-decoration:none;background:none;border:0;font-weight:500}
 nav a:hover,nav button:hover{background:rgba(255,255,255,.08);color:#fff}nav .on{background:rgba(217,180,90,.14);color:var(--goldb)}
@@ -35,21 +36,13 @@ nav a:hover,nav button:hover{background:rgba(255,255,255,.08);color:#fff}nav .on
 .dd.open ul{display:block}
 .dd ul a{color:var(--ink);width:100%}
 .dd ul a:hover,.dd ul a.on{background:var(--bg);color:var(--ink)}
-@media(max-width:640px){header .wrap{gap:0;padding:0 12px}.brand img{height:36px}nav{margin-left:0;width:100%;flex-wrap:nowrap;justify-content:space-between;gap:0;padding-bottom:4px}nav a,nav button{padding:0 8px;font-size:15px}}
+nav a,nav button{white-space:nowrap}
+@media(max-width:640px){nav .lg{display:none}header .wrap{gap:0;padding:0 12px}.brand img{height:36px}nav{margin-left:0;width:100%;flex-wrap:nowrap;justify-content:space-between;gap:0;padding-bottom:4px}nav a,nav button{padding:0 8px;font-size:15px}}
 </style>
 <header>
   <div class="wrap">
     <a class="brand" href="#home" aria-label="WPC home"><img src="logo.jpg" alt="WPC"></a>
     <nav aria-label="Main">
-      <a href="#current-season" data-r="current-season">Current Season</a>
-      <div class="dd" id="dd">
-        <button id="ddBtn" aria-expanded="false" aria-controls="ddMenu" data-r="history">WPC History ▾</button>
-        <ul id="ddMenu">
-          <li><a href="#past-seasons" data-r="past-seasons">Past Seasons</a></li>
-          <li><a href="#records" data-r="records">WPC Records</a></li>
-        </ul>
-      </div>
-      <a href="#wpc-settings" data-r="wpc-settings">Settings</a>
     </nav>
   </div>
 </header>
@@ -88,7 +81,8 @@ nav a:hover,nav button:hover{background:rgba(255,255,255,.08);color:#fff}nav .on
     <a class="tile" href="#current-season"><span class="suit r">♥</span><div><h2>Current Season</h2><p>This season's rounds, results and ladder.</p></div></a>
     <a class="tile" href="#past-seasons"><span class="suit">♠</span><div><h2>Past Seasons</h2><p>Every completed season and its champion.</p></div></a>
     <a class="tile" href="#records"><span class="suit r">♦</span><div><h2>WPC Records</h2><p>All-time bests, wins and milestones.</p></div></a>
-    <a class="tile" href="#wpc-settings"><span class="suit">♣</span><div><h2>Settings</h2><p>Players and league rules.</p></div></a>
+    <a class="tile" href="#league"><span class="suit">♣</span><div><h2>League</h2><p>Players and league rules.</p></div></a>
+    <a class="tile" href="#the-board"><span class="suit">★</span><div><h2>The Board</h2><p>The four founding fathers of the WPC.</p></div></a>
   </div>
 </div>
 </section>
@@ -97,6 +91,9 @@ nav a:hover,nav button:hover{background:rgba(255,255,255,.08);color:#fff}nav .on
 .page{padding:40px 0 64px}
 .crumb{color:var(--mute);font-size:14px;margin:0 0 8px}
 .crumb a{color:var(--mute)}
+.crumb{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.crumb .homebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-right:6px;border-radius:99px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.crumb .homebtn:hover{background:var(--felt2);color:var(--goldb);border-color:var(--goldb)}
 .page h1{font-size:clamp(32px,5vw,48px);color:var(--navy)}
 .page h2{font-size:24px;color:var(--navy);margin:40px 0 14px}
 .lede{color:var(--mute);margin:10px 0 0;max-width:60ch}
@@ -128,7 +125,7 @@ tr:last-child td{border-bottom:0}
 .rd.gfc .winner{color:var(--goldb);margin-top:14px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:26px;display:flex;align-items:center;gap:10px}
 .cs-empty{padding:22px 24px;color:var(--mute)}
 </style>
-  <p class="crumb"><a href="#home">Home</a> / Current Season</p>
+  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / Current Season</p>
   <h1 id="csTitle">Current Season</h1>
   <p class="lede" id="csLede"></p>
   <h2>Ladder</h2>
@@ -138,7 +135,7 @@ tr:last-child td{border-bottom:0}
 </div></section>
 
 <section class="view page" id="v-history" hidden><div class="wrap">
-  <p class="crumb"><a href="#home">Home</a> / WPC History</p>
+  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / WPC History</p>
   <h1>WPC History</h1>
   <div class="tiles" style="padding-bottom:0">
     <a class="tile" href="#past-seasons"><span class="suit">♠</span><div><h2>Past Seasons</h2><p>Every completed season and its champion.</p></div></a>
@@ -147,7 +144,7 @@ tr:last-child td{border-bottom:0}
 </div></section>
 
 <section class="view page" id="v-past-seasons" hidden><div class="wrap">
-  <p class="crumb"><a href="#home">Home</a> / <a href="#history">WPC History</a> / Past Seasons</p>
+  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / <a href="#history">WPC History</a> / Past Seasons</p>
   <h1>Past Seasons</h1>
 <style>
 .tabs{display:flex;gap:8px;margin:24px 0 0;overflow-x:auto;padding-bottom:4px}
@@ -190,7 +187,7 @@ tr:last-child td{border-bottom:0}
 </div></section>
 
 <section class="view page" id="v-records" hidden><div class="wrap">
-  <p class="crumb"><a href="#home">Home</a> / <a href="#history">WPC History</a> / WPC Records</p>
+  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / <a href="#history">WPC History</a> / WPC Records</p>
   <h1>WPC Records</h1>
   <p class="lede" id="recLede">Career records across every WPC season. Grand Finals not included.</p>
 <style>
@@ -254,7 +251,7 @@ tr:last-child td{border-bottom:0}
   <ol class="pr" id="prList"></ol>
 </div></section>
 
-<section class="view page" id="v-wpc-settings" hidden><div class="wrap">
+<section class="view page" id="v-league" hidden><div class="wrap">
 <style>
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .rule{padding:18px 20px;display:flex;gap:14px}
@@ -265,8 +262,8 @@ tr:last-child td{border-bottom:0}
 .pts span{flex:1;text-align:center;padding:6px 0;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px}
 .pts b{display:block;font-size:20px;color:var(--ink)}
 </style>
-  <p class="crumb"><a href="#home">Home</a> / Settings</p>
-  <h1>Settings</h1>
+  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / League</p>
+  <h1>League</h1>
   <p class="lede">The players on the WPC books and the rules the site scores by.</p>
 
   <h2>Players</h2>
@@ -288,6 +285,29 @@ tr:last-child td{border-bottom:0}
   </div>
 </div></section>
 
+<section class="view page" id="v-the-board" hidden><div class="wrap">
+  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / The Board</p>
+  <h1>The Board</h1>
+<style>
+.bd-intro{margin:22px 0 0;padding:26px 28px;border-radius:16px;background:radial-gradient(ellipse at 20% 20%,var(--felt) 0%,var(--felt2) 90%);border:1px solid color-mix(in srgb,var(--goldb) 45%,transparent);color:var(--cream);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.bd-intro .seal{width:92px;height:92px;border-radius:50%;border:2px solid var(--goldb);display:grid;place-items:center;text-align:center;color:var(--goldb);font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;font-size:13px;box-shadow:inset 0 0 0 5px var(--felt2),inset 0 0 0 6px color-mix(in srgb,var(--goldb) 50%,transparent)}
+.bd-intro .seal b{display:block;font-size:26px}
+.bd-intro p{margin:0;font-size:17px;line-height:1.6;max-width:62ch}
+.bd-intro p strong{color:var(--goldb);font-weight:600}
+@media(max-width:560px){.bd-intro{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:24px 20px}}
+.founders{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.founders li{padding:26px 22px 24px;text-align:center;display:grid;justify-items:center;gap:10px;position:relative;border-top:3px solid var(--gold)}
+.founders .no{position:absolute;top:12px;left:16px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:13px;color:var(--mute)}
+.founders .flag{width:56px;height:42px;border-radius:7px}
+.founders h3{font-size:24px;color:var(--navy)}
+.founders .role{font-size:15px;font-weight:600;color:var(--gold);line-height:1.4;max-width:24ch}
+.founders .since{font-size:13px;color:var(--mute)}
+</style>
+  <div class="bd-intro"><div class="seal" aria-hidden="true"><span>EST<b>2024</b>WPC</span></div><p id="bdIntro"></p></div>
+  <h2>The founding fathers</h2>
+  <ol class="founders" id="bdList"></ol>
+</div></section>
+
 
 
 </main>
@@ -300,20 +320,17 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
 
 <script>
 {
-  const views=['home','current-season','history','past-seasons','records','wpc-settings','admin'];
+  const views=['home','current-season','history','past-seasons','records','league','the-board','admin'];
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtDate=iso=>{if(!iso)return 'TBC';const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
   const money=v=>'$'+Number(v).toLocaleString('en-AU');
 
   // nav + routing
-  const dd=$('dd'),btn=$('ddBtn');
-  const setDD=o=>{dd.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
-  btn.addEventListener('click',e=>{e.stopPropagation();setDD(!dd.classList.contains('open'))});
-  document.addEventListener('click',()=>setDD(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')setDD(false)});
+  const setDD=()=>{};
   const route=()=>{
     let r=location.hash.slice(1);
+    if(r==='wpc-settings'){r='league';history.replaceState(null,'','#league')}
     if(!views.includes(r)||!$('v-'+r))r='home';
     for(const v of views)if($('v-'+v))$('v-'+v).hidden=v!==r;
     const hist=['history','past-seasons','records'].includes(r);
@@ -448,6 +465,12 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     $('plBody').innerHTML=rows.map(p=>{const s=st[p.id];return `<tr><td>${flagImg(flagOf(cur,p.id))}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.fullName)}</td><td><div class="chips">${s.seasons.map(y=>`<span>${y}</span>`).join('')}</div></td><td>${s.gp}</td><td>${s.dq.length?`<span class="pill dq-p">Disqualified ${s.dq.join(', ')}</span>`:'<span class="pill on-p">Active</span>'}</td></tr>`}).join('');
 
     drawPast();
+
+    // the board
+    if(D.board&&$('bdList')){
+      $('bdIntro').textContent=D.board.intro||'';
+      $('bdList').innerHTML=D.board.members.map((m,i)=>`<li class="box"><span class="no">No. ${i+1}</span>${flagImg(flagOf(cur,m.id))}<h3>${esc(P[m.id]?.fullName||m.id)}</h3><div class="role">${esc(m.title)}</div><div class="since">Founding father · Est. 2024</div></li>`).join('');
+    }
 
     // records
     const c={};
