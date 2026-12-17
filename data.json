@@ -734,5 +734,59 @@
   "in": "India",
   "lk": "Sri Lanka",
   "lb": "Lebanon"
+ },
+ "powerRankings": {
+  "asOf": "Post Grand Final 2026",
+  "note": "Just for fun. Claude's call, weighing championships first, then consistency, money and current form. Updated after every round.",
+  "list": [
+   {
+    "id": "baden",
+    "prev": null,
+    "tag": "The man to beat",
+    "blurb": "Never finished a season without silverware: 2025 champion, then top of the 2026 ladder. Best top-3 rate in WPC history (64%) and the most money won ($910) from just 11 games. Ruthlessly efficient."
+   },
+   {
+    "id": "ed",
+    "prev": null,
+    "tag": "Best player without a ring",
+    "blurb": "Most points (20), most wins (5) and a top-3 ladder finish every single season, plus the only royal flush on record. The regular-season king, but the Grand Final has slipped away three times. One ring away from the top spot."
+   },
+   {
+    "id": "harry",
+    "prev": null,
+    "tag": "Big-game hunter",
+    "blurb": "Sixth on the 2026 ladder, then walked into the Grand Final and took the lot. Only one round win in three seasons, yet $860 in career winnings. When it matters, Harry turns up."
+   },
+   {
+    "id": "sam",
+    "prev": null,
+    "tag": "The sharpest stats",
+    "blurb": "Highest points per game in WPC history (1.12) and four round wins, including back-to-back in 2026. Runner-up on the 2026 ladder. Everything but the trophy, for now."
+   },
+   {
+    "id": "jye",
+    "prev": null,
+    "tag": "Inaugural champion",
+    "blurb": "Won the very first WPC and still sits on $865. But 7th and 5th since are hard to ignore. Finished 2026 with a round win though, so the comeback might be on."
+   },
+   {
+    "id": "ben",
+    "prev": null,
+    "tag": "Mr Reliable",
+    "blurb": "5th, 4th, 4th: never far away, three round wins and always in the mix. Needs a big Grand Final to turn a steady record into something louder."
+   },
+   {
+    "id": "owen",
+    "prev": null,
+    "tag": "Dark horse",
+    "blurb": "Peaked as 2025 ladder runner-up, level on points with the leader. Hasn't hit those heights since, but has shown he can go on a run."
+   },
+   {
+    "id": "ryan",
+    "prev": null,
+    "tag": "The wildcard",
+    "blurb": "4th on the 2024 ladder with a round win, then a 2026 disqualification after three straight misses. Nobody knows which Ryan turns up in 2027. Maybe Ryan doesn't either."
+   }
+  ]
  }
 }

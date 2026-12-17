@@ -228,6 +228,29 @@ tr:last-child td{border-bottom:0}
   <div class="boards" id="recBoards"></div>
   <h2>Royal flushes</h2>
   <div class="feats" id="recFlush"></div>
+<style>
+.pr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:48px 0 6px}
+.pr-head h2{margin:0}
+.pr-asof{font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--felt) 14%,transparent);color:light-dark(#0f5a3e,#7fd1a8)}
+.pr{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.pr li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:18px 20px;align-items:start}
+.pr .rk{grid-row:1/4;display:grid;justify-items:center;gap:6px}
+.pr .rk b{font-family:Rye,serif;font-weight:400;font-size:40px;line-height:1;color:var(--navy)}
+.pr li:first-child{background:radial-gradient(ellipse at 10% 20%,var(--felt) 0%,var(--felt2) 90%);border-color:transparent;color:#fff}
+.pr li:first-child .rk b,.pr li:first-child .tag{color:#e9c46a}
+.pr li:first-child .blurb,.pr li:first-child .stats{color:#d5e6dc}
+.pr .nm{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.pr .tag{font-family:Rye,serif;color:var(--red);font-size:15px}
+.pr .stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);font-weight:600}
+.pr .blurb{grid-column:2;margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--ink);max-width:70ch}
+.pr .badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.pr .badge.up{color:light-dark(#178a4c,#5fd394)}.pr .badge.dn{color:var(--red)}
+.pr li:first-child .badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+@media(max-width:560px){.pr li{grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:16px}.pr .rk b{font-size:30px}.pr .blurb{grid-column:1/-1}}
+</style>
+  <div class="pr-head"><h2>Claude's All Time Power Rankings</h2><span class="pr-asof" id="prAsOf"></span></div>
+  <p class="lede" id="prNote"></p>
+  <ol class="pr" id="prList"></ol>
 </div></section>
 
 <section class="view page" id="v-wpc-settings" hidden><div class="wrap">
@@ -447,6 +470,20 @@ footer{background:var(--felt2);color:#cfe0d6;font-size:14px;padding:20px 0}
     $('recFlush').innerHTML=rf.length?rf.map(f=>{
       const s=D.seasons.find(x=>x.year===f.year),r=s?.rounds.find(x=>x.round===f.round);
       return `<div class="feat box"><span class="ic">♥</span><div><b>${flagImg(flagOf(s,f.player),'flag sm')}${esc(P[f.player].fullName)}</b><span>${esc(r?.date?fmtDate(r.date):'Date TBC')}${r?` · ${s.year} Round ${r.round}${r.venue?', '+esc(r.venue):''}`:''}</span></div></div>`}).join(''):'<p class="lede">None yet.</p>';
+    const PR=D.powerRankings;
+    if(PR&&$('prList')){
+      const champsOf=id=>done.filter(s=>s.grandFinal.winner===id).map(s=>s.year);
+      $('prAsOf').textContent=PR.asOf?`As of ${PR.asOf}`:'';
+      $('prNote').textContent=PR.note||'';
+      $('prList').innerHTML=PR.list.map((x,i)=>{
+        const rank=i+1,mv=x.prev==null?'<span class="badge">New</span>':x.prev>rank?`<span class="badge up">▲${x.prev-rank}</span>`:x.prev<rank?`<span class="badge dn">▼${rank-x.prev}</span>`:'<span class="badge">–</span>';
+        const ch=champsOf(x.id),k=c[x.id];
+        return `<li class="box"><div class="rk"><b>${rank}</b>${mv}</div>
+          <div class="nm">${flagImg(flagOf(cur,x.id))}<span>${esc(P[x.id].fullName)}</span></div>
+          <div class="tag">${esc(x.tag||'')}</div>
+          <div class="stats">${ch.length?`<span>🏆 ${ch.join(', ')}</span>`:''}<span>${k.pts} pts</span><span>${k.w} win${k.w===1?'':'s'}</span><span>${k.gp} games</span><span>${money(D.earnings[x.id]||0)}</span></div>
+          <p class="blurb">${esc(x.blurb||'')}</p></li>`}).join('');
+    }
     const ls=D.seasons.filter(s=>s.rounds.some(r=>r.finish.length)).at(-1),lr=ls?.rounds.filter(r=>r.finish.length).at(-1);
     if(lr)$('recLede').textContent=`Career records across every WPC season, up to ${ls.year} Round ${lr.round}. Grand Finals not included.`;
 
