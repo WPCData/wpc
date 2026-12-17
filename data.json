@@ -1,0 +1,738 @@
+{
+ "updated": "2026-12-17",
+ "players": [
+  {
+   "id": "ed",
+   "name": "Ed",
+   "fullName": "Edward R",
+   "flag": "au"
+  },
+  {
+   "id": "sam",
+   "name": "Sam",
+   "fullName": "Sam K",
+   "flag": "lb"
+  },
+  {
+   "id": "owen",
+   "name": "Owen",
+   "fullName": "Owen D",
+   "flag": "au"
+  },
+  {
+   "id": "ben",
+   "name": "Ben",
+   "fullName": "Ben M",
+   "flag": "tas"
+  },
+  {
+   "id": "harry",
+   "name": "Harry",
+   "fullName": "Harry C",
+   "flag": "au"
+  },
+  {
+   "id": "baden",
+   "name": "Baden",
+   "fullName": "Baden P",
+   "flag": "au"
+  },
+  {
+   "id": "ryan",
+   "name": "Ryan",
+   "fullName": "Ryan A",
+   "flag": "lk"
+  },
+  {
+   "id": "jye",
+   "name": "Jye",
+   "fullName": "Jye J",
+   "flag": "au"
+  }
+ ],
+ "scoring": {
+  "points": [
+   3,
+   2,
+   1
+  ]
+ },
+ "seasons": [
+  {
+   "year": 2024,
+   "season": 1,
+   "status": "complete",
+   "rounds": [
+    {
+     "round": 1,
+     "venue": "Little Collins Arena",
+     "date": "2024-03-22",
+     "finish": [
+      "ed",
+      "jye",
+      "owen",
+      "ben",
+      "ryan",
+      "harry",
+      "sam"
+     ],
+     "dnp": [],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "ed",
+      "jye",
+      "owen",
+      "ben",
+      "ryan",
+      "harry",
+      "sam"
+     ]
+    },
+    {
+     "round": 2,
+     "venue": "Kew",
+     "date": "2024-05-11",
+     "finish": [
+      "sam",
+      "ben",
+      "jye",
+      "owen",
+      "harry",
+      "ed"
+     ],
+     "dnp": [
+      "ryan"
+     ],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "ed",
+      "sam",
+      "jye",
+      "ben",
+      "owen",
+      "harry",
+      "ryan"
+     ]
+    },
+    {
+     "round": 3,
+     "venue": "Little Collins Arena",
+     "date": "2024-06-09",
+     "finish": [
+      "jye",
+      "ryan",
+      "harry",
+      "sam",
+      "ed"
+     ],
+     "dnp": [
+      "owen",
+      "ben"
+     ],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "jye",
+      "ed",
+      "sam",
+      "ben",
+      "harry",
+      "ryan",
+      "owen"
+     ]
+    },
+    {
+     "round": 4,
+     "venue": "The Bunker",
+     "date": null,
+     "finish": [
+      "ben",
+      "harry",
+      "sam",
+      "jye",
+      "ryan",
+      "owen",
+      "ed"
+     ],
+     "dnp": [],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "jye",
+      "ben",
+      "sam",
+      "ed",
+      "harry",
+      "ryan",
+      "owen"
+     ]
+    },
+    {
+     "round": 5,
+     "venue": "Perth",
+     "date": null,
+     "finish": [
+      "ed",
+      "jye",
+      "sam",
+      "ryan",
+      "owen",
+      "ben"
+     ],
+     "dnp": [
+      "harry"
+     ],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "jye",
+      "ed",
+      "sam",
+      "ben",
+      "harry",
+      "ryan",
+      "owen"
+     ]
+    },
+    {
+     "round": 6,
+     "venue": "Kew",
+     "date": null,
+     "finish": [
+      "ryan",
+      "harry",
+      "sam",
+      "ben",
+      "owen",
+      "ed",
+      "jye"
+     ],
+     "dnp": [],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "jye",
+      "ed",
+      "sam",
+      "ryan",
+      "ben",
+      "harry",
+      "owen"
+     ]
+    }
+   ],
+   "grandFinal": {
+    "venue": "Little Collins Arena",
+    "date": "2024-12-07",
+    "winner": "jye"
+   },
+   "finalLadder": [
+    "jye",
+    "ed",
+    "sam",
+    "ryan",
+    "ben",
+    "harry",
+    "owen"
+   ],
+   "flags": {
+    "ben": "tas",
+    "ed": "au",
+    "harry": "au",
+    "jye": "au",
+    "owen": "au",
+    "ryan": "in",
+    "sam": "au"
+   }
+  },
+  {
+   "year": 2025,
+   "season": 2,
+   "status": "complete",
+   "rounds": [
+    {
+     "round": 1,
+     "venue": "Kew",
+     "date": "2025-03-21",
+     "finish": [
+      "sam",
+      "baden",
+      "ben",
+      "ed",
+      "owen",
+      "harry",
+      "jye"
+     ],
+     "dnp": [],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "sam",
+      "baden",
+      "ben",
+      "ed",
+      "owen",
+      "harry",
+      "jye"
+     ]
+    },
+    {
+     "round": 2,
+     "venue": "Little Collins Arena",
+     "date": "2025-05-10",
+     "finish": [
+      "harry",
+      "owen",
+      "baden",
+      "ed",
+      "ben",
+      "jye"
+     ],
+     "dnp": [
+      "sam"
+     ],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "harry",
+      "sam",
+      "baden",
+      "owen",
+      "ben",
+      "ed",
+      "jye"
+     ]
+    },
+    {
+     "round": 3,
+     "venue": "Kew",
+     "date": "2025-06-27",
+     "finish": [
+      "ben",
+      "harry",
+      "baden",
+      "sam",
+      "ed",
+      "owen",
+      "jye"
+     ],
+     "dnp": [],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "harry",
+      "ben",
+      "baden",
+      "sam",
+      "owen",
+      "ed",
+      "jye"
+     ]
+    },
+    {
+     "round": 4,
+     "venue": "Little Collins Arena",
+     "date": "2025-08-08",
+     "finish": [
+      "owen",
+      "sam",
+      "ed",
+      "baden",
+      "harry",
+      "ben",
+      "jye"
+     ],
+     "dnp": [],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "harry",
+      "owen",
+      "sam",
+      "ben",
+      "baden",
+      "ed",
+      "jye"
+     ]
+    },
+    {
+     "round": 5,
+     "venue": "Kew",
+     "date": "2025-10-24",
+     "finish": [
+      "ed",
+      "owen",
+      "harry",
+      "baden",
+      "sam",
+      "jye",
+      "ben"
+     ],
+     "dnp": [],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "owen",
+      "harry",
+      "sam",
+      "ben",
+      "ed",
+      "baden",
+      "jye"
+     ]
+    },
+    {
+     "round": 6,
+     "venue": "Poker Dome",
+     "date": "2025-11-07",
+     "finish": [
+      "ed",
+      "ben",
+      "jye",
+      "owen",
+      "harry",
+      "baden",
+      "sam"
+     ],
+     "dnp": [],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "ed",
+      "owen",
+      "harry",
+      "ben",
+      "sam",
+      "baden",
+      "jye"
+     ]
+    }
+   ],
+   "grandFinal": {
+    "venue": "Kew",
+    "date": "2025-12-05",
+    "winner": "baden"
+   },
+   "finalLadder": [
+    "ed",
+    "owen",
+    "harry",
+    "ben",
+    "sam",
+    "baden",
+    "jye"
+   ],
+   "flags": {
+    "baden": "au",
+    "ben": "tas",
+    "ed": "au",
+    "harry": "au",
+    "jye": "au",
+    "owen": "au",
+    "sam": "au"
+   }
+  },
+  {
+   "year": 2026,
+   "season": 3,
+   "status": "complete",
+   "rounds": [
+    {
+     "round": 1,
+     "venue": "Kew East",
+     "date": "2026-04-11",
+     "finish": [
+      "ben",
+      "harry",
+      "ed",
+      "ryan",
+      "baden",
+      "owen",
+      "jye"
+     ],
+     "dnp": [
+      "sam"
+     ],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "ben",
+      "harry",
+      "ed",
+      "ryan",
+      "baden",
+      "owen",
+      "jye",
+      "sam"
+     ]
+    },
+    {
+     "round": 2,
+     "venue": "Kew East",
+     "date": "2026-05-31",
+     "finish": [
+      "ed",
+      "ben",
+      "baden",
+      "owen",
+      "harry",
+      "jye",
+      "sam"
+     ],
+     "dnp": [
+      "ryan"
+     ],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "ben",
+      "ed",
+      "harry",
+      "baden",
+      "owen",
+      "jye",
+      "ryan",
+      "sam"
+     ]
+    },
+    {
+     "round": 3,
+     "venue": "Diaz Dr",
+     "date": "2026-06-20",
+     "finish": [
+      "sam",
+      "baden",
+      "jye",
+      "harry",
+      "ed",
+      "ben"
+     ],
+     "dnp": [
+      "owen",
+      "ryan"
+     ],
+     "dq": [],
+     "guests": [],
+     "ladderAfter": [
+      "ben",
+      "ed",
+      "sam",
+      "baden",
+      "harry",
+      "jye",
+      "owen",
+      "ryan"
+     ]
+    },
+    {
+     "round": 4,
+     "venue": "Diaz Dr",
+     "date": "2026-07-17",
+     "finish": [
+      "sam",
+      "baden",
+      "ed",
+      "jye"
+     ],
+     "dnp": [
+      "ben",
+      "owen",
+      "harry"
+     ],
+     "dq": [
+      "ryan"
+     ],
+     "guests": [],
+     "ladderAfter": [
+      "sam",
+      "ed",
+      "ben",
+      "baden",
+      "harry",
+      "jye",
+      "owen",
+      "ryan"
+     ]
+    },
+    {
+     "round": 5,
+     "venue": "Kew",
+     "date": "2026-10-09",
+     "finish": [
+      "baden",
+      "harry",
+      "owen",
+      "ben",
+      "jye",
+      "ed",
+      "sam"
+     ],
+     "dnp": [],
+     "dq": [
+      "ryan"
+     ],
+     "guests": [],
+     "ladderAfter": [
+      "baden",
+      "sam",
+      "ben",
+      "ed",
+      "harry",
+      "jye",
+      "owen",
+      "ryan"
+     ]
+    },
+    {
+     "round": 6,
+     "venue": "Ballarat",
+     "date": "2026-11-06",
+     "finish": [
+      "jye",
+      "ed",
+      "sam",
+      "ben",
+      "owen",
+      "harry"
+     ],
+     "dnp": [
+      "baden"
+     ],
+     "dq": [
+      "ryan"
+     ],
+     "guests": [],
+     "ladderAfter": [
+      "baden",
+      "sam",
+      "ed",
+      "ben",
+      "jye",
+      "harry",
+      "owen",
+      "ryan"
+     ]
+    }
+   ],
+   "grandFinal": {
+    "venue": "Kew",
+    "date": "2026-11-14",
+    "winner": "harry"
+   },
+   "finalLadder": [
+    "baden",
+    "sam",
+    "ed",
+    "ben",
+    "jye",
+    "harry",
+    "owen",
+    "ryan"
+   ],
+   "flags": {
+    "baden": "au",
+    "ben": "tas",
+    "ed": "au",
+    "harry": "au",
+    "jye": "au",
+    "owen": "au",
+    "ryan": "lk",
+    "sam": "lb"
+   }
+  },
+  {
+   "year": 2027,
+   "season": 4,
+   "status": "upcoming",
+   "rounds": [
+    {
+     "round": 1,
+     "venue": null,
+     "date": null,
+     "finish": [],
+     "dnp": [],
+     "dq": [],
+     "guests": []
+    },
+    {
+     "round": 2,
+     "venue": null,
+     "date": null,
+     "finish": [],
+     "dnp": [],
+     "dq": [],
+     "guests": []
+    },
+    {
+     "round": 3,
+     "venue": null,
+     "date": null,
+     "finish": [],
+     "dnp": [],
+     "dq": [],
+     "guests": []
+    },
+    {
+     "round": 4,
+     "venue": null,
+     "date": null,
+     "finish": [],
+     "dnp": [],
+     "dq": [],
+     "guests": []
+    },
+    {
+     "round": 5,
+     "venue": null,
+     "date": null,
+     "finish": [],
+     "dnp": [],
+     "dq": [],
+     "guests": []
+    },
+    {
+     "round": 6,
+     "venue": null,
+     "date": null,
+     "finish": [],
+     "dnp": [],
+     "dq": [],
+     "guests": []
+    }
+   ],
+   "grandFinal": {
+    "venue": null,
+    "date": null,
+    "winner": null
+   }
+  }
+ ],
+ "earnings": {
+  "baden": 910,
+  "jye": 865,
+  "harry": 860,
+  "ed": 820,
+  "sam": 610,
+  "ben": 360,
+  "owen": 150,
+  "ryan": 150
+ },
+ "earningsNote": "Totals to post Grand Final 2026, plus winnings entered since",
+ "royalFlushes": [
+  {
+   "player": "ed",
+   "year": 2026,
+   "round": 3,
+   "date": "2026-06-20"
+  }
+ ],
+ "flagNames": {
+  "au": "Australia",
+  "tas": "Tasmania",
+  "in": "India",
+  "lk": "Sri Lanka",
+  "lb": "Lebanon"
+ }
+}

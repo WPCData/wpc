@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Poker Championship</title>
+<meta name="claude:search" content="The home site for the World Poker Championship (WPC), a poker league among friends, established 2024. A felt-green site with the WPC banner logo and a menu to the current season, championship history with past seasons and records, and settings listing players and league rules. Works like a league hub, ladder or tournament tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--felt:light-dark(#0f5a3e,#0a3a28);--felt2:light-dark(#0b4631,#072a1d);--bg:light-dark(#f5f6f2,#0c1310);--card:light-dark(#ffffff,#15201b);--ink:light-dark(#17213a,#eef2ef);--mute:light-dark(#5b6470,#9aa8a1);--line:light-dark(#dcdfd8,#26342d);--red:#d21f3c;--navy:light-dark(#1f3864,#9fb6e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #e9c46a;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--felt2);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;padding:6px 0}
+.brand img{height:44px;width:auto;display:block}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:#e6efe9;text-decoration:none;background:none;border:0;font-weight:500}
+nav a:hover,nav button:hover,nav .on{background:rgba(255,255,255,.13);color:#fff}
+.dd{position:relative}
+.dd ul{display:none;position:absolute;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--card);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-width:180px}
+.dd.open ul{display:block}
+.dd ul a{color:var(--ink);width:100%}
+.dd ul a:hover,.dd ul a.on{background:var(--bg);color:var(--ink)}
+@media(max-width:640px){header .wrap{gap:0;padding:0 12px}.brand img{height:36px}nav{margin-left:0;width:100%;flex-wrap:nowrap;justify-content:space-between;gap:0;padding-bottom:4px}nav a,nav button{padding:0 8px;font-size:15px}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="WPC home"><img src="logo.png" alt="WPC"></a>
+    <nav aria-label="Main">
+      <a href="#current-season" data-r="current-season">Current Season</a>
+      <div class="dd" id="dd">
+        <button id="ddBtn" aria-expanded="false" aria-controls="ddMenu" data-r="history">WPC History ▾</button>
+        <ul id="ddMenu">
+          <li><a href="#past-seasons" data-r="past-seasons">Past Seasons</a></li>
+          <li><a href="#records" data-r="records">WPC Records</a></li>
+        </ul>
+      </div>
+      <a href="#wpc-settings" data-r="wpc-settings">Settings</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="view" id="v-home">
+<style>
+.hero{background:radial-gradient(ellipse at 50% 45%,var(--felt) 0%,var(--felt2) 80%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"♠ ♥ ♦ ♣";position:absolute;inset:auto 0 -0.25em;text-align:center;font-size:min(30vw,300px);letter-spacing:.1em;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.hero .wrap{position:relative;display:grid;justify-items:center;text-align:center;gap:22px;padding-top:clamp(36px,7vw,72px);padding-bottom:clamp(36px,7vw,64px)}
+.hero img{width:min(100%,760px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 18px;text-align:left;min-width:200px}
+.fact small{display:block;color:#bcd6c8;font-size:13px}
+.fact b{font-size:19px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;padding:32px 0 48px}
+.tile{display:flex;gap:16px;align-items:flex-start;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.tile .suit{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:24px;background:var(--bg)}
+.tile h2{font-size:21px;color:var(--navy)}
+.tile p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.r{color:var(--red)}
+</style>
+<div class="hero">
+  <div class="wrap">
+    <img src="logo.png" alt="WPC, World Poker Championship, established 2024" width="1106" height="346">
+    <div class="facts">
+      <div class="fact"><small>Reigning champion</small><b id="fChamp">–</b></div>
+      <div class="fact"><small>Up next</small><b id="fNext">–</b></div>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="tiles">
+    <a class="tile" href="#current-season"><span class="suit r">♥</span><div><h2>Current Season</h2><p>This season's rounds, results and ladder.</p></div></a>
+    <a class="tile" href="#past-seasons"><span class="suit">♠</span><div><h2>Past Seasons</h2><p>Every completed season and its champion.</p></div></a>
+    <a class="tile" href="#records"><span class="suit r">♦</span><div><h2>WPC Records</h2><p>All-time bests, wins and milestones.</p></div></a>
+    <a class="tile" href="#wpc-settings"><span class="suit">♣</span><div><h2>Settings</h2><p>Players and league rules.</p></div></a>
+  </div>
+</div>
+</section>
+
+<style>
+.page{padding:40px 0 64px}
+.crumb{color:var(--mute);font-size:14px;margin:0 0 8px}
+.crumb a{color:var(--mute)}
+.page h1{font-size:clamp(32px,5vw,48px);color:var(--navy)}
+.page h2{font-size:24px;color:var(--navy);margin:40px 0 14px}
+.lede{color:var(--mute);margin:10px 0 0;max-width:60ch}
+.empty{margin-top:28px;padding:48px 24px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mute);background:var(--card)}
+.empty span{display:block;font-size:40px;margin-bottom:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.on-p{background:color-mix(in srgb,var(--felt) 15%,transparent);color:light-dark(#0f5a3e,#7fd1a8)}
+.dq-p{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{font-size:13px;padding:1px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(8em + 16px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="view page" id="v-current-season" hidden><div class="wrap">
+<style>
+.rd.tbc{display:flex;flex-direction:column}
+.rd.tbc .wait{flex:1;display:grid;place-items:center;margin-top:14px;min-height:110px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);font-size:15px;text-align:center;padding:12px}
+.rd.tbc .wait span{display:block;font-size:28px;line-height:1.2;color:var(--line);font-family:"Segoe UI Symbol","DejaVu Sans",Georgia,serif;letter-spacing:.15em}
+.rd.gfc{grid-column:1/-1;background:radial-gradient(ellipse at 30% 20%,var(--felt) 0%,var(--felt2) 90%);border-color:transparent;color:#fff}
+.rd.gfc h3{color:#fff}.rd.gfc .meta{color:#cfe0d6}
+.rd.gfc .wait{border-color:rgba(255,255,255,.25);color:#d5e6dc}
+.rd.gfc .wait span{color:#e9c46a}
+.rd.gfc .winner{margin-top:14px;font-family:Rye,serif;font-size:26px;display:flex;align-items:center;gap:10px}
+.cs-empty{padding:22px 24px;color:var(--mute)}
+</style>
+  <p class="crumb"><a href="#home">Home</a> / Current Season</p>
+  <h1 id="csTitle">Current Season</h1>
+  <p class="lede" id="csLede"></p>
+  <h2>Ladder</h2>
+  <div id="csLadder"></div>
+  <h2>Rounds</h2>
+  <div class="rgrid" id="csRounds"></div>
+</div></section>
+
+<section class="view page" id="v-history" hidden><div class="wrap">
+  <p class="crumb"><a href="#home">Home</a> / WPC History</p>
+  <h1>WPC History</h1>
+  <div class="tiles" style="padding-bottom:0">
+    <a class="tile" href="#past-seasons"><span class="suit">♠</span><div><h2>Past Seasons</h2><p>Every completed season and its champion.</p></div></a>
+    <a class="tile" href="#records"><span class="suit r">♦</span><div><h2>WPC Records</h2><p>All-time bests, wins and milestones.</p></div></a>
+  </div>
+</div></section>
+
+<section class="view page" id="v-past-seasons" hidden><div class="wrap">
+  <p class="crumb"><a href="#home">Home</a> / <a href="#history">WPC History</a> / Past Seasons</p>
+  <h1>Past Seasons</h1>
+<style>
+.tabs{display:flex;gap:8px;margin:24px 0 0;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--felt);border-color:var(--felt);color:#fff}
+.champ{margin-top:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 24px;border-radius:16px;background:radial-gradient(ellipse at 20% 50%,var(--felt) 0%,var(--felt2) 90%);color:#fff}
+.champ .cup{font-size:52px;line-height:1}
+.champ small{display:block;color:#bcd6c8;font-size:14px}
+.champ strong{font-family:Rye,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;display:block}
+.champ .gf{margin-left:auto;text-align:right;font-size:15px;color:#e1eee7}
+@media(max-width:600px){.champ .gf{margin-left:0;text-align:left}}
+.ladder td.num,.ladder th.num{text-align:center}
+.ladder tr.g1 td{background:color-mix(in srgb,#d4a017 18%,transparent)}.ladder tr.g2 td{background:color-mix(in srgb,#9aa3ad 18%,transparent)}.ladder tr.g3 td{background:color-mix(in srgb,#b0602a 16%,transparent)}
+.ladder tr.g1 td:first-child{box-shadow:inset 4px 0 #d4a017}.ladder tr.g2 td:first-child{box-shadow:inset 4px 0 #9aa3ad}.ladder tr.g3 td:first-child{box-shadow:inset 4px 0 #b0602a}
+.flag{width:36px;height:27px;border-radius:5px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.15);object-fit:cover}
+.flag.sm{width:22px;height:16.5px;border-radius:3px;display:inline-block;vertical-align:-3px;margin-right:6px}
+.ladder .who{display:flex;align-items:center;gap:12px;font-weight:600}
+.mv{font-weight:700;font-size:14px}.mv.up{color:light-dark(#178a4c,#5fd394)}.mv.dn{color:var(--red)}.mv.eq{color:var(--mute)}
+.ladder .pos{font-family:Rye,serif;font-size:20px;color:var(--navy);width:56px}
+.ladder .tot{font-weight:700;font-size:18px}
+@media(max-width:600px){.ladder th,.ladder td{padding:10px 6px}.ladder .who{gap:8px}.flag{width:28px;height:21px}.ladder .pos{width:36px}}
+.ladder .dq td{color:var(--mute)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.rd{padding:18px 20px}
+.rd header{all:unset;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rd h3{font-size:20px;color:var(--navy)}
+.rd .meta{color:var(--mute);font-size:14px}
+.rd ol{list-style:none;margin:12px 0 0;padding:0}
+.rd li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.rd li:first-child{border-top:0}
+.rd .p{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line)}
+.rd .w .p{background:var(--red);border-color:var(--red);color:#fff}
+.rd .s .p,.rd .t .p{background:var(--navy);border-color:var(--navy);color:var(--card)}
+.rd li em{margin-left:auto;font-style:normal;font-weight:600;font-size:14px;color:var(--mute)}
+.rd .out{margin-top:10px;font-size:14px;color:var(--mute)}
+.rd .rf{margin-top:10px;font-size:14px;font-weight:600;color:var(--red)}
+</style>
+  <div class="tabs" role="tablist" id="psTabs"></div>
+  <div id="psBody"></div>
+</div></section>
+
+<section class="view page" id="v-records" hidden><div class="wrap">
+  <p class="crumb"><a href="#home">Home</a> / <a href="#history">WPC History</a> / WPC Records</p>
+  <h1>WPC Records</h1>
+  <p class="lede" id="recLede">Career records across every WPC season. Grand Finals not included.</p>
+<style>
+.honours{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.hon{padding:20px 22px;border-radius:16px;background:radial-gradient(ellipse at 20% 30%,var(--felt) 0%,var(--felt2) 90%);color:#fff;display:flex;gap:14px;align-items:center}
+.hon .cup{font-size:40px;line-height:1}
+.hon small{display:block;color:#bcd6c8;font-size:14px}
+.hon strong{display:flex;align-items:center;gap:8px;font-family:Rye,serif;font-weight:400;font-size:24px;line-height:1.15}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.board{padding:20px 22px}
+.board h3{font-size:20px;color:var(--navy)}
+.board .note{color:var(--mute);font-size:13px;margin:4px 0 0}
+.board ol{list-style:none;margin:14px 0 0;padding:0}
+.board li{display:grid;grid-template-columns:26px 28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.board li:first-child{border-top:0}
+.board li .rk{font-family:Rye,serif;color:var(--navy);text-align:center}
+.board li .nm{font-weight:500}
+.board li .bar{grid-column:3/5;height:5px;border-radius:3px;background:var(--line);margin-top:-2px;overflow:hidden}
+.board li .bar i{display:block;height:100%;background:var(--felt)}
+.board li .v{font-weight:700;font-variant-numeric:tabular-nums}
+.board li.lead{padding-top:4px}
+.board li.lead .nm{font-weight:700;font-size:17px}
+.board li.lead .v{font-size:22px;color:var(--red)}
+.board li.lead .bar i{background:var(--red)}
+.board li .flag{width:28px;height:21px}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.feat{padding:18px 20px;display:flex;gap:14px;align-items:center}
+.feat .ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.feat b{display:block;font-size:17px}
+.feat span{color:var(--mute);font-size:14px}
+</style>
+  <h2>Champions</h2>
+  <div class="honours" id="recChamps"></div>
+  <h2>Career leaderboards</h2>
+  <div class="boards" id="recBoards"></div>
+  <h2>Royal flushes</h2>
+  <div class="feats" id="recFlush"></div>
+</div></section>
+
+<section class="view page" id="v-wpc-settings" hidden><div class="wrap">
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.rule{padding:18px 20px;display:flex;gap:14px}
+.rule .n{flex:none;font-family:Rye,serif;font-size:22px;color:var(--red);width:28px}
+.rule h3{font-family:Inter,sans-serif;font-weight:600;font-size:16px;margin:0 0 4px}
+.rule p{margin:0;color:var(--mute);font-size:15px}
+.pts{display:flex;gap:8px;margin-top:8px}
+.pts span{flex:1;text-align:center;padding:6px 0;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.pts b{display:block;font-size:20px;color:var(--ink)}
+</style>
+  <p class="crumb"><a href="#home">Home</a> / Settings</p>
+  <h1>Settings</h1>
+  <p class="lede">The players on the WPC books and the rules the site scores by.</p>
+
+  <h2>Players</h2>
+  <div class="box scroll">
+    <table class="stack">
+      <thead><tr><th>Flag</th><th>Player</th><th>Name</th><th>Seasons</th><th>Games played</th><th>Status</th></tr></thead>
+      <tbody id="plBody"><tr><td colspan="6">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>League rules</h2>
+  <div class="rules">
+    <div class="rule box"><span class="n">♠</span><div><h3>Points each night</h3><p>The top three WPC players on the night score.</p><div class="pts"><span><b>3</b>1st</span><span><b>2</b>2nd</span><span><b>1</b>3rd</span></div></div></div>
+    <div class="rule box"><span class="n">♥</span><div><h3>One-night players</h3><p>Guests can play but never score. Points go to the top three WPC players, so the best WPC player is credited with the win even if a guest finishes first.</p></div></div>
+    <div class="rule box"><span class="n">♦</span><div><h3>Did not play</h3><p>A DNP scores 0 and doesn't count as a game played. Missing three rounds in a row means disqualification for the rest of the season.</p></div></div>
+    <div class="rule box"><span class="n">♣</span><div><h3>Ladder order</h3><p>Points, then most wins, then most 2nd and 3rd places, then most games played.</p></div></div>
+    <div class="rule box"><span class="n">♠</span><div><h3>Season</h3><p>Six rounds a season. Season points set each player's starting stack for the Grand Final.</p></div></div>
+    <div class="rule box"><span class="n">♥</span><div><h3>Grand Final</h3><p>The Grand Final winner is the WPC champion. Grand Finals don't count in career records.</p></div></div>
+  </div>
+</div></section>
+
+
+
+</main>
+
+<style>
+footer{background:var(--felt2);color:#cfe0d6;font-size:14px;padding:20px 0}
+</style>
+<footer><div class="wrap" id="foot">World Poker Championship · Est. 2024</div></footer>
+
+
+<script>
+{
+  const views=['home','current-season','history','past-seasons','records','wpc-settings','admin'];
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtDate=iso=>{if(!iso)return 'TBC';const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+  const money=v=>'$'+Number(v).toLocaleString('en-AU');
+
+  // nav + routing
+  const dd=$('dd'),btn=$('ddBtn');
+  const setDD=o=>{dd.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
+  btn.addEventListener('click',e=>{e.stopPropagation();setDD(!dd.classList.contains('open'))});
+  document.addEventListener('click',()=>setDD(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setDD(false)});
+  const route=()=>{
+    let r=location.hash.slice(1);
+    if(!views.includes(r)||!$('v-'+r))r='home';
+    for(const v of views)if($('v-'+v))$('v-'+v).hidden=v!==r;
+    const hist=['history','past-seasons','records'].includes(r);
+    document.querySelectorAll('nav [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r||(a.dataset.r==='history'&&hist)));
+    setDD(false);window.scrollTo(0,0);
+  };
+  addEventListener('hashchange',route);route();
+
+  // state
+  let BASE=null,D=null,P={},pts=[3,2,1];
+  const DOCS={results:{},seasons:{}};
+  let db=null,isOwner=false,dbState='connecting';
+
+  // merge base history with saved results
+  const merged=()=>{
+    const d=structuredClone(BASE);
+    pts=d.scoring.points;
+    d.earnings={...(d.earnings||{})};
+    d.royalFlushes=[...(d.royalFlushes||[])];
+    for(const sd of Object.values(DOCS.seasons)){
+      const s=d.seasons.find(x=>x.year===sd.year);if(!s)continue;
+      if(sd.roster)s.roster=sd.roster;
+      if(sd.flags)s.flags={...(s.flags||{}),...sd.flags};
+    }
+    for(const x of Object.values(DOCS.results)){
+      const s=d.seasons.find(y=>y.year===x.year);if(!s)continue;
+      for(const [id,v] of Object.entries(x.winnings||{}))if(+v)d.earnings[id]=(d.earnings[id]||0)+ +v;
+      if(x.gf){s.grandFinal={venue:x.venue||null,date:x.date||null,winner:x.winner||null};continue}
+      const r=s.rounds.find(y=>y.round===x.round);if(!r)continue;
+      const order=x.order||[];
+      Object.assign(r,{venue:x.venue||null,date:x.date||null,order,finish:order.filter(o=>o.id).map(o=>o.id),guests:order.filter(o=>o.guest).map(o=>o.guest),dnp:x.dnp||[],dq:x.dq||[],winnings:x.winnings||{}});
+      for(const id of x.royalFlush||[])d.royalFlushes.push({player:id,year:s.year,round:r.round,date:r.date});
+    }
+    for(const s of d.seasons)s.status=s.grandFinal?.winner?'complete':(s.rounds.some(r=>r.finish.length)?'live':'upcoming');
+    return d;
+  };
+
+  const flagOf=(s,id)=>(s?.flags?.[id])||P[id]?.flag;
+  const flagImg=(code,cls='flag')=>code?`<img class="${cls}" src="flags/${esc(code)}.svg" alt="${esc(D.flagNames?.[code]||code)}" title="${esc(D.flagNames?.[code]||code)}">`:'';
+  const nm=id=>P[id]?.name||id;
+
+  // ladder
+  const rankRows=(s,rounds,useFinal)=>{
+    const t={};
+    const row=id=>t[id]??={id,pts:0,w:0,s:0,th:0,t23:0,gp:0,dq:false};
+    for(const r of rounds){
+      r.finish.forEach((id,i)=>{const x=row(id);x.gp++;x.pts+=pts[i]||0;if(i===0)x.w++;else if(i<3){x.t23++;if(i===1)x.s++;else x.th++}});
+      r.dnp.forEach(row);r.dq.forEach(id=>row(id).dq=true);
+    }
+    const rows=Object.values(t);
+    if(useFinal&&s.finalLadder){const o=s.finalLadder;rows.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
+    else rows.sort((a,b)=>a.dq-b.dq||b.pts-a.pts||b.w-a.w||b.t23-a.t23||b.gp-a.gp);
+    return rows;
+  };
+  const ladderOf=s=>{
+    const played=s.rounds.filter(r=>r.finish.length);
+    const rows=rankRows(s,played,true);
+    const pr=played.at(-2);
+    const prev=pr?(pr.ladderAfter||rankRows(s,played.slice(0,-1),false).map(x=>x.id)):null;
+    rows.forEach((x,i)=>x.mv=x.dq?null:prev&&prev.includes(x.id)?prev.indexOf(x.id)-i:0);
+    return rows;
+  };
+  const mvCell=x=>x.dq?'<span class="pill dq-p">DQ</span>':x.mv>0?`<span class="mv up">▲${x.mv}</span>`:x.mv<0?`<span class="mv dn">▼${-x.mv}</span>`:'<span class="mv eq">–</span>';
+  const ladderHTML=s=>{const lad=ladderOf(s),w=s.grandFinal?.winner;return `<div class="box scroll"><table class="ladder">
+      <thead><tr><th>Pos</th><th>Player</th><th class="num">Pts</th><th class="num">1st</th><th class="num">2nd</th><th class="num">3rd</th><th class="num">GP</th><th class="num">Mov</th></tr></thead>
+      <tbody>${lad.map((x,i)=>`<tr class="${x.dq?'dq':i<3?'g'+(i+1):''}"><td class="pos">${i+1}</td><td><span class="who">${flagImg(flagOf(s,x.id))}<span>${esc(P[x.id].fullName)}${w&&x.id===w?' 🏆':''}</span></span></td><td class="num tot">${x.pts}</td><td class="num">${x.w}</td><td class="num">${x.s}</td><td class="num">${x.th}</td><td class="num">${x.gp}</td><td class="num">${mvCell(x)}</td></tr>`).join('')}</tbody>
+    </table></div>`};
+  const flushesOf=(s,r)=>D.royalFlushes.filter(f=>f.year?f.year===s.year&&f.round===r.round:f.date&&f.date===r.date);
+  const roundCard=(s,r)=>{
+    const meta=`${esc(r.venue||'Venue TBC')} · ${esc(r.date?fmtDate(r.date):'Date TBC')}`;
+    if(!r.finish.length)return `<div class="rd box tbc"><header><h3>Round ${r.round}</h3><span class="meta">${meta}</span></header><div class="wait"><div><span>♠︎♥︎♦︎♣︎</span>Results to come</div></div></div>`;
+    const order=r.order?.length?r.order:r.finish.map(id=>({id}));
+    let k=0;
+    return `<div class="rd box"><header><h3>Round ${r.round}</h3><span class="meta">${meta}</span></header>
+      <ol>${order.map((o,i)=>{if(o.guest)return `<li class="gst"><span class="p">${i+1}</span>${esc(o.guest)} <small>one-night</small></li>`;const j=k++;return `<li class="${['w','s','t'][j]||''}"><span class="p">${i+1}</span>${flagImg(flagOf(s,o.id),'flag sm')}${esc(nm(o.id))}${pts[j]?`<em>${pts[j]} pt${pts[j]>1?'s':''}</em>`:''}</li>`}).join('')}</ol>
+      ${r.dnp.length?`<div class="out">DNP: ${r.dnp.map(id=>esc(nm(id))).join(', ')}</div>`:''}
+      ${r.dq.length?`<div class="out">Disqualified: ${r.dq.map(id=>esc(nm(id))).join(', ')}</div>`:''}
+      ${flushesOf(s,r).map(f=>`<div class="rf">♥ Royal flush: ${esc(nm(f.player))}</div>`).join('')}
+      </div>`;
+  };
+  const gfCard=s=>{const g=s.grandFinal||{};return `<div class="rd box gfc${g.winner?'':' tbc'}"><header><h3>Grand Final</h3><span class="meta">${esc(g.venue||'Venue TBC')} · ${esc(g.date?fmtDate(g.date):'Date TBC')}</span></header>${g.winner?`<div class="winner">🏆 ${flagImg(flagOf(s,g.winner),'flag sm')}${esc(P[g.winner].fullName)}</div>`:`<div class="wait"><div><span>🏆</span>Champion to be crowned</div></div>`}</div>`};
+
+  // public views
+  let sel=null;
+  const drawPast=()=>{
+    const past=D.seasons.filter(s=>s.status==='complete').reverse();
+    if(!past.length)return;
+    if(!past.some(x=>x.year===sel))sel=past[0].year;
+    const s=past.find(x=>x.year===sel),gf=s.grandFinal;
+    $('psTabs').innerHTML=past.map(x=>`<button role="tab" aria-selected="${x.year===sel}" data-y="${x.year}">${x.year}</button>`).join('');
+    $('psBody').innerHTML=`
+      <div class="champ"><span class="cup" aria-hidden="true">🏆</span><div><small>Season ${s.season} · ${s.year} champion</small><strong>${esc(P[gf.winner].fullName)}</strong></div>
+        <div class="gf">Grand Final<br>${esc(gf.venue||'TBC')} · ${esc(fmtDate(gf.date))}</div></div>
+      <h2>Final ladder</h2>${ladderHTML(s)}
+      <h2>Round by round</h2><div class="rgrid">${s.rounds.map(r=>roundCard(s,r)).join('')}</div>`;
+  };
+  $('psTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-y]');if(b){sel=+b.dataset.y;drawPast()}});
+  $('psTabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const past=D.seasons.filter(s=>s.status==='complete').reverse();const i=past.findIndex(x=>x.year===sel)+(e.key==='ArrowRight'?1:-1);if(past[i]){sel=past[i].year;drawPast();$('psTabs').querySelector('[aria-selected=true]').focus()}});
+
+  const render=()=>{
+    D=merged();
+    P=Object.fromEntries(D.players.map(p=>[p.id,p]));
+    const done=D.seasons.filter(s=>s.status==='complete');
+    const cur=D.seasons.find(s=>s.status!=='complete')||D.seasons.at(-1);
+    const last=done.at(-1);
+
+    // home
+    if(last)$('fChamp').textContent=`${P[last.grandFinal.winner].name} (${last.year})`;
+    const nextR=cur.rounds.find(r=>!r.finish.length);
+    $('fNext').textContent=cur.status==='complete'?`Season ${cur.season} complete`:nextR?`Season ${cur.season} · ${cur.year} · Round ${nextR.round} · ${nextR.date?fmtDate(nextR.date):'TBC'}`:`Season ${cur.season} · Grand Final · ${cur.grandFinal?.date?fmtDate(cur.grandFinal.date):'TBC'}`;
+
+    // current season
+    const live=cur.rounds.some(r=>r.finish.length);
+    $('csTitle').textContent=`Season ${cur.season} · ${cur.year}`;
+    $('csLede').textContent=live?'':'The new season hasn\'t started yet. Dates and venues will appear as they are locked in.';
+    $('csLadder').innerHTML=live?ladderHTML(cur):'<div class="box cs-empty">The ladder appears after Round 1.</div>';
+    $('csRounds').innerHTML=cur.rounds.map(r=>roundCard(cur,r)).join('')+gfCard(cur);
+
+    // settings: players
+    const st={};
+    for(const p of D.players)st[p.id]={seasons:[],gp:0,dq:[]};
+    for(const s of D.seasons){
+      const seen=new Set(s.roster||[]);
+      for(const r of s.rounds){
+        for(const id of r.finish){st[id].gp++;seen.add(id)}
+        for(const id of [...r.dnp,...r.dq])seen.add(id);
+        for(const id of r.dq)if(!st[id].dq.includes(s.year))st[id].dq.push(s.year);
+      }
+      for(const id of seen)st[id]?.seasons.push(s.year);
+    }
+    const rows=D.players.slice().sort((a,b)=>st[b.id].gp-st[a.id].gp||a.name.localeCompare(b.name));
+    $('plBody').innerHTML=rows.map(p=>{const s=st[p.id];return `<tr><td>${flagImg(flagOf(cur,p.id))}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.fullName)}</td><td><div class="chips">${s.seasons.map(y=>`<span>${y}</span>`).join('')}</div></td><td>${s.gp}</td><td>${s.dq.length?`<span class="pill dq-p">Disqualified ${s.dq.join(', ')}</span>`:'<span class="pill on-p">Active</span>'}</td></tr>`}).join('');
+
+    drawPast();
+
+    // records
+    const c={};
+    for(const p of D.players)c[p.id]={gp:0,pts:0,w:0,t3:0};
+    for(const s of D.seasons)for(const r of s.rounds)r.finish.forEach((id,i)=>{const x=c[id];x.gp++;x.pts+=pts[i]||0;if(i===0)x.w++;if(i<3)x.t3++});
+    const board=(title,note,get,fmt=v=>v)=>{
+      const rs=D.players.map(p=>({id:p.id,v:get(p.id)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v||P[a.id].name.localeCompare(P[b.id].name));
+      const max=rs[0]?.v||1;
+      rs.forEach((r,i)=>r.rk=i&&r.v===rs[i-1].v?rs[i-1].rk:i+1);
+      return `<div class="board box"><h3>${esc(title)}</h3>${note?`<p class="note">${esc(note)}</p>`:''}<ol>${rs.map(r=>`<li class="${r.rk===1?'lead':''}"><span class="rk">${r.rk}</span>${flagImg(flagOf(cur,r.id))}<span class="nm">${esc(P[r.id].fullName)}</span><span class="v">${esc(fmt(r.v))}</span><span class="bar"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span></li>`).join('')}</ol></div>`;
+    };
+    $('recChamps').innerHTML=done.slice().reverse().map(s=>`<div class="hon"><span class="cup" aria-hidden="true">🏆</span><div><small>Season ${s.season} · ${s.year}</small><strong>${flagImg(flagOf(s,s.grandFinal.winner),'flag sm')}${esc(P[s.grandFinal.winner].fullName)}</strong></div></div>`).join('');
+    $('recBoards').innerHTML=[
+      board('All-time points','',id=>c[id].pts),
+      board('Wins (3pt)','Includes wins when a one-night player finished first',id=>c[id].w),
+      board('Top 3 finishes','',id=>c[id].t3),
+      board('Games played','',id=>c[id].gp),
+      board('Gross career earnings',D.earningsNote||'',id=>D.earnings[id]||0,money),
+    ].join('');
+    const rf=D.royalFlushes.slice().sort((a,b)=>(b.year-a.year)||(b.round-a.round));
+    $('recFlush').innerHTML=rf.length?rf.map(f=>{
+      const s=D.seasons.find(x=>x.year===f.year),r=s?.rounds.find(x=>x.round===f.round);
+      return `<div class="feat box"><span class="ic">♥</span><div><b>${flagImg(flagOf(s,f.player),'flag sm')}${esc(P[f.player].fullName)}</b><span>${esc(r?.date?fmtDate(r.date):'Date TBC')}${r?` · ${s.year} Round ${r.round}${r.venue?', '+esc(r.venue):''}`:''}</span></div></div>`}).join(''):'<p class="lede">None yet.</p>';
+    const ls=D.seasons.filter(s=>s.rounds.some(r=>r.finish.length)).at(-1),lr=ls?.rounds.filter(r=>r.finish.length).at(-1);
+    if(lr)$('recLede').textContent=`Career records across every WPC season, up to ${ls.year} Round ${lr.round}. Grand Finals not included.`;
+
+    const stamps=Object.values(DOCS.results).map(x=>x.savedAt||'').sort();
+    $('foot').textContent=`World Poker Championship · Est. 2024 · Updated ${stamps.length?new Date(stamps.at(-1)).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):fmtDate(D.updated)}`;
+
+    renderAdmin(false);
+  };
+
+  // ---------- admin ----------
+  const ad={tab:'setup',drafts:{}};
+  const adSeason=()=>D.seasons.find(s=>s.status!=='complete')||D.seasons.at(-1);
+  const prevSeason=s=>D.seasons.filter(x=>x.year<s.year).at(-1);
+  const defaultRoster=s=>{
+    if(s.roster)return s.roster;
+    const pv=prevSeason(s);if(!pv)return D.players.map(p=>p.id);
+    const ids=new Set();for(const r of pv.rounds)[...r.finish,...r.dnp,...r.dq].forEach(i=>ids.add(i));
+    return D.players.map(p=>p.id).filter(i=>ids.has(i));
+  };
+  const rosterOf=s=>DOCS.seasons[s.year]?.roster||defaultRoster(s);
+  const docId=(s,tab)=>`${s.year}-${tab}`;
+  const savedDoc=(s,tab)=>DOCS.results[docId(s,tab)];
+  const getDraft=()=>{
+    const s=adSeason(),key=`${s.year}-${ad.tab}`;
+    if(ad.drafts[key])return ad.drafts[key];
+    let d;
+    if(ad.tab==='setup'){
+      const sd=DOCS.seasons[s.year];
+      const roster=rosterOf(s);
+      d={roster:[...roster],flags:Object.fromEntries(D.players.map(p=>[p.id,sd?.flags?.[p.id]||s.flags?.[p.id]||(prevSeason(s)?.flags?.[p.id])||p.flag]))};
+    }else if(ad.tab==='gf'){
+      const x=savedDoc(s,'gf'),g=s.grandFinal||{};
+      d={venue:x?.venue??g.venue??'',date:x?.date??g.date??'',winner:x?.winner??'',winnings:{...(x?.winnings||{})}};
+    }else{
+      const n=+ad.tab.slice(1),x=savedDoc(s,ad.tab),r=s.rounds.find(y=>y.round===n)||{};
+      d={venue:x?.venue??r.venue??'',date:x?.date??r.date??'',order:structuredClone(x?.order||[]),winnings:{...(x?.winnings||{})},royal:[...(x?.royalFlush||[])]};
+    }
+    return ad.drafts[key]=d;
+  };
+  const dropDraft=()=>{const s=adSeason();delete ad.drafts[`${s.year}-${ad.tab}`]};
+
+  const outOf=(s,n,finish)=>{
+    const roster=rosterOf(s),dnp=[],dq=[];
+    const r1=s.rounds.find(r=>r.round===n-1),r2=s.rounds.find(r=>r.round===n-2);
+    const missed=(r,id)=>r&&(r.dnp.includes(id)||r.dq.includes(id));
+    for(const id of roster){
+      if(finish.includes(id))continue;
+      if(r1?.dq.includes(id)||(missed(r1,id)&&missed(r2,id)))dq.push(id);else dnp.push(id);
+    }
+    return {dnp,dq};
+  };
+
+  const status=(msg,kind='')=>{const e=$('adStatus');if(e){e.textContent=msg;e.className='st '+kind}};
+
+  const renderAdmin=(force=true)=>{
+    if(!D||!$('v-admin'))return;
+    const gate=$('adGate'),main=$('adMain');
+    $('navAdmin').hidden=!isOwner;
+    if(!isOwner){gate.hidden=false;main.hidden=true;gate.textContent=dbState==='connecting'?'Checking access…':'The Admin page is for the WPC commissioner only.';return}
+    if(!db){gate.hidden=false;main.hidden=true;gate.textContent='Can\'t reach the results database right now. Try reloading the page.';return}
+    gate.hidden=true;main.hidden=false;
+    const s=adSeason();
+    $('adSeason').textContent=`Season ${s.season} · ${s.year}`;
+    const tabs=[['setup','Season setup'],...s.rounds.map(r=>['r'+r.round,'Round '+r.round]),['gf','Grand Final']];
+    $('adTabs').innerHTML=tabs.map(([k,l])=>{const saved=k==='setup'?!!DOCS.seasons[s.year]:!!savedDoc(s,k);return `<button role="tab" data-tab="${k}" aria-selected="${ad.tab===k}">${l}${saved?' <i aria-label="saved">✓</i>':''}</button>`}).join('');
+    if(!force&&$('adForm').dataset.tab===`${s.year}-${ad.tab}`)return;
+    drawForm();
+  };
+
+  const drawForm=()=>{
+    const s=adSeason(),d=getDraft(),f=$('adForm');
+    f.dataset.tab=`${s.year}-${ad.tab}`;
+    const roster=rosterOf(s);
+    const chip=(id,act,on)=>`<button type="button" class="pc${on?' on':''}" data-act="${act}" data-id="${esc(id)}">${flagImg(flagOf(s,id)||P[id].flag,'flag sm')}${esc(nm(id))}</button>`;
+    if(ad.tab==='setup'){
+      const opts=Object.entries(D.flagNames||{});
+      f.innerHTML=`<p class="hint">Tick who is playing in ${s.year} and set each player's flag for the season. Players not ticked won't be marked DNP.</p>
+        <div class="box scroll"><table class="adt"><thead><tr><th>Playing</th><th>Player</th><th>Flag</th></tr></thead><tbody>
+        ${D.players.map(p=>`<tr><td><input type="checkbox" id="ro-${p.id}" data-roster="${p.id}" ${d.roster.includes(p.id)?'checked':''}></td><td><label for="ro-${p.id}"><b>${esc(p.fullName)}</b></label></td><td><span class="fsel">${flagImg(d.flags[p.id])}<select id="fl-${p.id}" data-flag="${p.id}" aria-label="Flag for ${esc(p.name)}">${opts.map(([k,v])=>`<option value="${k}" ${d.flags[p.id]===k?'selected':''}>${esc(v)}</option>`).join('')}</select></span></td></tr>`).join('')}
+        </tbody></table></div>
+        <p class="hint">Need a new player or a flag that isn't listed? Ask Claude to add it.</p>
+        <div class="acts"><button type="button" class="pri" data-act="save">Save season setup</button><span id="adStatus" class="st"></span></div>`;
+      return;
+    }
+    if(ad.tab==='gf'){
+      f.innerHTML=`<div class="two"><label>Venue<input id="gVenue" value="${esc(d.venue)}" autocomplete="off"></label><label>Date<input id="gDate" type="date" value="${esc(d.date)}"></label></div>
+        <h3>Champion</h3><div class="pool">${roster.map(id=>chip(id,'winner',d.winner===id)).join('')}</div>
+        <h3>Winnings</h3><p class="hint">Optional. Added to career earnings.</p>
+        <div class="wins">${roster.map(id=>`<label>${flagImg(flagOf(s,id),'flag sm')}${esc(nm(id))}<span class="dl">$<input type="number" min="0" step="1" inputmode="decimal" id="gw-${id}" data-win="${id}" value="${esc(d.winnings[id]??'')}"></span></label>`).join('')}</div>
+        <div class="acts"><button type="button" class="pri" data-act="save">Save Grand Final</button>${savedDoc(s,'gf')?'<button type="button" class="ghost" data-act="clear">Clear Grand Final</button>':''}<span id="adStatus" class="st"></span></div>
+        <p class="hint">Saving a champion completes the season: it moves into Past Seasons and Records.</p>`;
+      return;
+    }
+    const n=+ad.tab.slice(1);
+    const finish=d.order.filter(o=>o.id).map(o=>o.id);
+    const {dnp,dq}=outOf(s,n,finish);
+    const left=roster.filter(id=>!finish.includes(id));
+    let k=0;
+    f.innerHTML=`<div class="two"><label>Venue<input id="rVenue" value="${esc(d.venue)}" autocomplete="off"></label><label>Date<input id="rDate" type="date" value="${esc(d.date)}"></label></div>
+      <h3>Finishing order</h3>
+      <p class="hint">Tap players in the order they finished. Add one-night players where they finished; they never score.</p>
+      ${d.order.length?`<ol class="ord">${d.order.map((o,i)=>{const g=!!o.guest,j=g?-1:k++;return `<li class="${g?'gst':''}"><span class="p">${i+1}</span><span class="who">${g?`${esc(o.guest)} <small>one-night</small>`:`${flagImg(flagOf(s,o.id),'flag sm')}${esc(nm(o.id))}`}</span>${g?'<span></span>':`<span class="pt">${pts[j]?pts[j]+' pt'+(pts[j]>1?'s':''):'–'}</span><span class="dl">$<input type="number" min="0" step="1" inputmode="decimal" aria-label="Winnings for ${esc(nm(o.id))}" id="rw-${o.id}" data-win="${o.id}" value="${esc(d.winnings[o.id]??'')}" placeholder="0"></span>`}<span class="mvb"><button type="button" data-act="up" data-i="${i}" aria-label="Move up" ${i?'':'disabled'}>↑</button><button type="button" data-act="down" data-i="${i}" aria-label="Move down" ${i<d.order.length-1?'':'disabled'}>↓</button><button type="button" data-act="rm" data-i="${i}" aria-label="Remove">✕</button></span></li>`}).join('')}</ol>`:''}
+      <div class="pool">${left.map(id=>chip(id,'add',false)).join('')}${left.length?'':'<span class="hint">Everyone on the roster is placed.</span>'}</div>
+      <div class="gadd"><input id="rGuest" placeholder="One-night player's name" autocomplete="off"><button type="button" data-act="guest">Add one-night player</button></div>
+      <h3>Didn't play</h3>
+      <p class="outp">${dnp.length?`DNP: ${dnp.map(id=>esc(nm(id))).join(', ')}`:'No DNPs.'}${dq.length?`<br><b>Disqualified</b> (three rounds missed): ${dq.map(id=>esc(nm(id))).join(', ')}`:''}</p>
+      <h3>Royal flush</h3>
+      <div class="pool">${roster.map(id=>chip(id,'royal',d.royal.includes(id))).join('')}</div>
+      <div class="acts"><button type="button" class="pri" data-act="save">Save Round ${n}</button>${savedDoc(s,ad.tab)?`<button type="button" class="ghost" data-act="clear">Clear Round ${n}</button>`:''}<span id="adStatus" class="st"></span></div>`;
+  };
+
+  let clearArm=0;
+  if($('v-admin')){
+  $('adTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;ad.tab=b.dataset.tab;clearArm=0;renderAdmin(true)});
+  $('adForm').addEventListener('input',e=>{
+    const t=e.target,d=getDraft();
+    if(t.id==='rVenue'||t.id==='gVenue')d.venue=t.value;
+    else if(t.id==='rDate'||t.id==='gDate')d.date=t.value;
+    else if(t.dataset.win)d.winnings[t.dataset.win]=t.value;
+    else if(t.dataset.roster){const id=t.dataset.roster;d.roster=t.checked?[...new Set([...d.roster,id])]:d.roster.filter(x=>x!==id)}
+    else if(t.dataset.flag){d.flags[t.dataset.flag]=t.value;drawForm()}
+  });
+  $('adForm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rGuest'){e.preventDefault();$('adForm').querySelector('[data-act=guest]').click()}});
+  $('adForm').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-act]');if(!b)return;
+    const s=adSeason(),d=getDraft(),a=b.dataset.act,i=+b.dataset.i,id=b.dataset.id;
+    if(a!=='clear')clearArm=0;
+    if(a==='add'){d.order.push({id});drawForm();return}
+    if(a==='guest'){const v=$('rGuest').value.trim();if(v){d.order.push({guest:v.slice(0,40)});drawForm();$('rGuest')?.focus()}return}
+    if(a==='up'&&i>0){[d.order[i-1],d.order[i]]=[d.order[i],d.order[i-1]];drawForm();return}
+    if(a==='down'&&i<d.order.length-1){[d.order[i+1],d.order[i]]=[d.order[i],d.order[i+1]];drawForm();return}
+    if(a==='rm'){const o=d.order.splice(i,1)[0];if(o?.id)delete d.winnings[o.id];drawForm();return}
+    if(a==='royal'){d.royal=d.royal.includes(id)?d.royal.filter(x=>x!==id):[...d.royal,id];drawForm();return}
+    if(a==='winner'){d.winner=d.winner===id?'':id;drawForm();return}
+    if(a==='clear'){
+      if(!clearArm){clearArm=1;b.textContent='Tap again to clear';return}
+      clearArm=0;b.disabled=true;status('Clearing…');
+      try{await db.doc('results/'+docId(s,ad.tab)).delete();dropDraft();status('Cleared.','ok');setTimeout(()=>renderAdmin(true),600)}catch(err){status('Couldn\'t clear: '+(err?.message||err),'bad');b.disabled=false}
+      return;
+    }
+    if(a==='save'){
+      const wins={};for(const[k,v]of Object.entries(d.winnings||{}))if(v!==''&&+v>0)wins[k]=Math.round(+v*100)/100;
+      let path,doc;
+      if(ad.tab==='setup'){
+        if(!d.roster.length){status('Tick at least one player.','bad');return}
+        const flags=Object.fromEntries(d.roster.map(id=>[id,d.flags[id]]));
+        path='seasons/'+s.year;doc={year:s.year,roster:D.players.map(p=>p.id).filter(x=>d.roster.includes(x)),flags,savedAt:new Date().toISOString()};
+      }else if(ad.tab==='gf'){
+        path='results/'+docId(s,'gf');doc={year:s.year,gf:true,venue:d.venue.trim(),date:d.date||'',winner:d.winner||'',winnings:wins,savedAt:new Date().toISOString()};
+      }else{
+        const n=+ad.tab.slice(1),finish=d.order.filter(o=>o.id).map(o=>o.id);
+        if(!finish.length){status('Add at least one WPC player to the finishing order.','bad');return}
+        const {dnp,dq}=outOf(s,n,finish);
+        for(const k of Object.keys(wins))if(!finish.includes(k))delete wins[k];
+        path='results/'+docId(s,ad.tab);doc={year:s.year,round:n,venue:d.venue.trim(),date:d.date||'',order:d.order,dnp,dq,winnings:wins,royalFlush:d.royal.filter(x=>rosterOf(s).includes(x)),savedAt:new Date().toISOString()};
+      }
+      b.disabled=true;status('Saving…');
+      try{await db.doc(path).set(doc);status('Saved. It\'s live on the site.','ok')}
+      catch(err){status('Couldn\'t save: '+(err?.message||err),'bad')}
+      b.disabled=false;
+    }
+  });
+
+  }
+  // keep unsaved admin entries across page updates
+  const hot=self.claude?.hot;
+  hot?.snapshot?.(()=>({tab:ad.tab,drafts:ad.drafts}));
+
+  // boot
+  const boot=data=>{
+    if(data?.drafts){ad.drafts=data.drafts;ad.tab=data.tab||'setup'}
+    fetch('data.json').then(r=>r.json()).then(b=>{BASE=b;render()}).catch(()=>{$('plBody').innerHTML='<tr><td colspan="6">Couldn\'t load the WPC data.</td></tr>'});
+    (async()=>{
+      const use=self.claude?.use;
+      if(!use){dbState='none';if(D)renderAdmin(true);return}
+      try{const u=await use('user');isOwner=(await u?.isOwner?.())??false}catch{isOwner=false}
+      try{db=await use('db')}catch{db=null}
+      dbState=db?'ready':'none';
+      if(D)renderAdmin(true);
+      if(!db)return;
+      const sub=(col,key)=>db.collection(col).onSnapshot(snap=>{
+        const o={};for(const doc of snap.docs){const v=doc.data();if(v&&v.year)o[key==='results'?`${v.year}-${v.gf?'gf':'r'+v.round}`:v.year]=v}
+        DOCS[key]=o;if(BASE)render();
+      },()=>{});
+      sub('results','results');sub('seasons','seasons');
+    })();
+  };
+  hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
