@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "players": [
   {
    "id": "ed",
@@ -845,6 +845,18 @@
    {
     "id": "owen",
     "title": "Administration and Beers"
+   }
+  ]
+ },
+ "version": "1.3.0",
+ "events": {
+  "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
+  "list": [
+   {
+    "name": "3rd Annual Summer Cash Cup",
+    "when": "January 2027",
+    "venue": "Diaz Drive",
+    "date": null
    }
   ]
  }
