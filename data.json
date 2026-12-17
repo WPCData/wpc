@@ -252,8 +252,8 @@
     "harry": "au",
     "jye": "au",
     "owen": "au",
-    "ryan": "in",
-    "sam": "au"
+    "ryan": "lk",
+    "sam": "lb"
    }
   },
   {
@@ -449,7 +449,7 @@
     "harry": "au",
     "jye": "au",
     "owen": "au",
-    "sam": "au"
+    "sam": "lb"
    }
   },
   {
@@ -848,7 +848,7 @@
    }
   ]
  },
- "version": "1.3.0",
+ "version": "1.3.1",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
