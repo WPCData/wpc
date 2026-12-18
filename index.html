@@ -167,6 +167,7 @@ tr:last-child td{border-bottom:0}
 .paper .ears{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-style:italic;color:#444444}
 .paper .mast{text-align:center;font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:800;font-style:normal;font-size:clamp(40px,9vw,96px);line-height:1;margin:8px 0 2px;letter-spacing:-.01em;color:#111}
 .paper h1,.paper h2,.paper h3,.paper h4{color:#111}
+.paper .orn,.paper .inside span{color:#111;font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans",serif;font-variant-emoji:text}
 .paper .orn{text-align:center;font-size:18px;letter-spacing:.6em;margin:2px 0 0}
 .paper .motto2{text-align:center;font-style:italic;font-size:14px;margin:0 0 10px}
 .paper .dl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:3px double #111111;border-bottom:3px double #111111;padding:6px 2px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
@@ -621,16 +622,16 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
         const lines=n=>Array.from({length:n},(_,i)=>`<span class="ph" style="width:${[100,96,92,98,88,94,70][i%7]}%"></span>`).join('');
         const sec=x=>{
           const head=`<div class="sechead"><span>${esc(x.label)}</span></div>`;
-          if(x.type==='rundown')return `<section class="gsec">${head}<div class="kicker">${esc(x.title||'')}</div><h2 class="hl big">${esc(x.headline)}</h2><div class="by">By the WPC Gazette</div><div class="cols lead3">${P_(x.body)}</div></section>`;
+          if(x.type==='rundown')return `<section class="gsec">${head}<h2 class="hl big">${esc(x.headline)}</h2><div class="by">By the WPC Gazette</div><div class="cols lead3">${P_(x.body)}</div></section>`;
           if(x.type==='interviews')return `<section class="gsec">${head}<p class="sintro">${esc(x.intro||'')}</p><div class="ivs">${(x.interviews||[]).map(v=>`<div class="iv"><h3 class="hl">${esc(v.name)}</h3><p class="ivin">${esc(v.intro||'')}</p><dl>${(v.lines||[]).map(([w,t])=>`<dt>${esc(w)}:</dt><dd>${esc(t)}</dd>`).join('')}</dl>${v.outro?`<p class="ivout">${esc(v.outro)}</p>`:''}</div>`).join('')}</div></section>`;
           if(x.type==='cartoon')return `<section class="gsec">${head}<figure class="toon"><img src="${esc(x.image)}" alt="${esc(x.alt||'')}" loading="lazy"><figcaption>${esc(x.caption_pre||'')}<em>${esc(x.caption_em||'')}</em>${esc(x.caption_post||'')}</figcaption></figure></section>`;
           if(x.type==='column')return `<section class="gsec">${head}<div class="colbox"><div class="kicker">${esc(x.title||'')}</div><h3 class="hl">${esc(x.headline||'')}</h3><div class="cols">${P_(x.body)}</div>${x.signoff?`<p class="sign">${esc(x.signoff)}</p>`:''}</div></section>`;
           return '';
         };
-        const index=secs.length?`<div class="inside"><b>Inside:</b> ${secs.map(x=>esc(x.label)).join(' <span>♦</span> ')}</div>`:'';
+        const index=secs.length?`<div class="inside"><b>Inside:</b> ${secs.map(x=>esc(x.label)).join(' <span>♦︎</span> ')}</div>`:'';
         const bodyHTML=secs.length?secs.map(sec).join(''):`<section class="gsec"><div class="sechead"><span>The Rundown</span></div><h2 class="hl big sk">Headline to come</h2><div class="cols">${lines(7)}${lines(7)}</div></section>`;
         $('gzPaper').innerHTML=`<div class="ears"><span>Est. 2024</span><span>The paper of record of the World Poker Championship</span><span>Melbourne</span></div>
-          <h1 class="mast">The WPC Gazette</h1><div class="orn" aria-hidden="true">♠♥♦♣</div><p class="motto2">Omnia aleae committe</p>
+          <h1 class="mast">The WPC Gazette</h1><div class="orn" aria-hidden="true">♠︎♥︎♦︎♣︎</div><p class="motto2">Omnia aleae committe</p>
           <div class="dl"><span>Vol. ${esc(e.volume)}</span><span>${esc(e.month)}</span><span>Price: One chip</span></div>
           ${index}${bodyHTML}
           <div class="foot2"><span>The WPC Gazette · ${esc(e.edition)}</span><span>Chief Editor: ${esc(P[D.gazetteEditor]?.fullName||'')}</span></div>`;
