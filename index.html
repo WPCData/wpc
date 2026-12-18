@@ -293,8 +293,8 @@ tr:last-child td{border-bottom:0}
   <h2>Players</h2>
   <div class="box scroll">
     <table class="stack">
-      <thead><tr><th>Flag</th><th>Player</th><th>Name</th><th>Seasons</th><th>Games played</th><th>Status</th></tr></thead>
-      <tbody id="plBody"><tr><td colspan="6">Loading…</td></tr></tbody>
+      <thead><tr><th>Flag</th><th>Player</th><th>Name</th><th>Seasons</th><th>Games played</th><th>PPG</th><th>Championships</th><th>Status</th></tr></thead>
+      <tbody id="plBody"><tr><td colspan="8">Loading…</td></tr></tbody>
     </table>
   </div>
   </div>
@@ -503,18 +503,18 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
 
     // settings: players
     const st={};
-    for(const p of D.players)st[p.id]={seasons:[],gp:0,dq:[]};
+    for(const p of D.players)st[p.id]={seasons:[],gp:0,pts:0,dq:[]};
     for(const s of D.seasons){
       const seen=new Set(s.roster||[]);
       for(const r of s.rounds){
-        for(const id of r.finish){st[id].gp++;seen.add(id)}
+        r.finish.forEach((id,i)=>{st[id].gp++;st[id].pts+=pts[i]||0;seen.add(id)});
         for(const id of [...r.dnp,...r.dq])seen.add(id);
         for(const id of r.dq)if(!st[id].dq.includes(s.year))st[id].dq.push(s.year);
       }
       for(const id of seen)st[id]?.seasons.push(s.year);
     }
     const rows=D.players.slice().sort((a,b)=>st[b.id].gp-st[a.id].gp||a.name.localeCompare(b.name));
-    $('plBody').innerHTML=rows.map(p=>{const s=st[p.id];return `<tr><td>${flagImg(flagOf(cur,p.id))}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.fullName)}</td><td><div class="chips">${s.seasons.map(y=>`<span>${y}</span>`).join('')}</div></td><td>${s.gp}</td><td>${s.dq.length?`<span class="pill dq-p">Disqualified ${s.dq.join(', ')}</span>`:'<span class="pill on-p">Active</span>'}</td></tr>`}).join('');
+    $('plBody').innerHTML=rows.map(p=>{const s=st[p.id];return `<tr><td>${flagImg(flagOf(cur,p.id))}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.fullName)}</td><td><div class="chips">${s.seasons.map(y=>`<span>${y}</span>`).join('')}</div></td><td>${s.gp}</td><td>${s.gp?(s.pts/s.gp).toFixed(2):'–'}</td><td>${(()=>{const ys=done.filter(x=>x.grandFinal.winner===p.id).map(x=>x.year);return ys.length?'🏆 '+ys.join(', '):'Nil'})()}</td><td>${s.dq.length?`<span class="pill dq-p">Disqualified ${s.dq.join(', ')}</span>`:'<span class="pill on-p">Active</span>'}</td></tr>`}).join('');
 
     drawPast();
 
@@ -766,7 +766,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
   // boot
   const boot=data=>{
     if(data?.drafts){ad.drafts=data.drafts;ad.tab=data.tab||'setup'}
-    fetch('data.json').then(r=>r.json()).then(b=>{BASE=b;render()}).catch(()=>{$('plBody').innerHTML='<tr><td colspan="6">Couldn\'t load the WPC data.</td></tr>'});
+    fetch('data.json').then(r=>r.json()).then(b=>{BASE=b;render()}).catch(()=>{$('plBody').innerHTML='<tr><td colspan="8">Couldn\'t load the WPC data.</td></tr>'});
     (async()=>{
       const use=self.claude?.use;
       if(!use){dbState='none';if(D)renderAdmin(true);return}

@@ -788,7 +788,7 @@
     "id": "sam",
     "prev": null,
     "tag": "The sharpest stats",
-    "blurb": "Highest points per game in WPC history (1.12) and four round wins, including back-to-back in 2026. Runner-up on the 2026 ladder. Everything but the trophy, for now."
+    "blurb": "Highest points per game in WPC history (1.13) and four round wins, including back-to-back in 2026. Runner-up on the 2026 ladder. Everything but the trophy, for now."
    },
    {
     "id": "jye",
@@ -848,7 +848,7 @@
    }
   ]
  },
- "version": "1.3.2",
+ "version": "1.3.3",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
