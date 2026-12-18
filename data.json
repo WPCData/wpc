@@ -848,7 +848,7 @@
    }
   ]
  },
- "version": "1.3.3",
+ "version": "1.3.4",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -923,5 +923,197 @@
    "active": true,
    "about": "The premier WPC venue, opened in 2026 with world class facilities."
   }
- ]
+ ],
+ "gazette": [
+  {
+   "id": "2026-12",
+   "edition": "December 2026 Edition",
+   "month": "December 2026",
+   "volume": "I",
+   "sections": [
+    {
+     "type": "rundown",
+     "label": "The Rundown",
+     "title": "The Rundown - December",
+     "headline": "HARRY TAKES THE CROWN AS WPC WORLD DESCENDS INTO CHAOS",
+     "body": [
+      "The World Poker Championship (WPC) has officially crowned its latest champion, with Harry emerging victorious and claiming bragging rights over the competition. While the champagne is yet to be opened, sources close to the champion suggest humility is unlikely to feature heavily in the celebrations.",
+      "Away from the felt, however, the WPC community is experiencing a period of considerable instability. Jye, following another disastrous annual WPC campaign, has reportedly been forced into taking on additional late shifts to combat his financial losses. With poor seasons and a struggling economy taking their toll, his weekly working hours have increased from a respectable two to an exhausting five. Perhaps more concerning is his enthusiasm for telling absolutely everyone about it. Economists are calling it a financial crisis; Jye is calling it a new job.",
+      "Elsewhere, Bren has welcomed a new dog, Frankie, while Ed has introduced Chaka, a black Labrador who has quickly established himself as a prolific household menace, reportedly shitting everywhere. Owen continues his desperate search for funding to purchase a PS5, with no confirmed investors to date. Baden, meanwhile, has relocated to Sydney and is currently MIA. Concerns for his welfare are growing, although there is speculation he may simply have forgotten the group exists.",
+      "Social arrangements are also taking shape, with the notorious One Night Bum, Della, expected to make an appearance at the upcoming Christmas gathering at Kew East, reportedly arriving armed with potatoes. Harry, fresh from his championship success, will also be undertaking Christmas ham preparations, adding another responsibility to an already decorated resume.",
+      "With the next cash game yet to be scheduled, the WPC community remains in a state of anticipation. Players are eagerly awaiting the opportunity to recover losses, build fortunes and, in Jye’s case, potentially fund another week of late shifts.",
+      "For now, Harry sits on the throne. The rest are left scrambling."
+     ]
+    },
+    {
+     "type": "interviews",
+     "label": "Street Talk",
+     "title": "Street Talk - December Edition",
+     "intro": "In this month's edition of Street Talk, we caught up with Trevor and Dennis.",
+     "interviews": [
+      {
+       "name": "Trevor",
+       "intro": "This month, we caught up with Trevor Bicknell, 58, outside his local Bunnings.",
+       "lines": [
+        [
+         "Reporter",
+         "Are you looking forward to Christmas, Trevor?"
+        ],
+        [
+         "Trevor",
+         "Not particularly. I've been banned from my sister's house since Easter."
+        ],
+        [
+         "Reporter",
+         "What happened there?"
+        ],
+        [
+         "Trevor",
+         "Apparently you're not allowed to bring your own microwave to a family lunch."
+        ],
+        [
+         "Reporter",
+         "Why did you bring a microwave?"
+        ],
+        [
+         "Trevor",
+         "Hers takes too long."
+        ],
+        [
+         "Reporter",
+         "Fair enough. Have you got any New Year's resolutions?"
+        ],
+        [
+         "Trevor",
+         "I'm looking at getting into the seafood industry."
+        ],
+        [
+         "Reporter",
+         "Do you have any experience?"
+        ],
+        [
+         "Trevor",
+         "I've got a pretty big esky."
+        ],
+        [
+         "Reporter",
+         "And what do you currently do for work?"
+        ],
+        [
+         "Trevor",
+         "I'm between opportunities. Have been since 2009."
+        ],
+        [
+         "Reporter",
+         "Well, Merry Christmas, Trevor."
+        ],
+        [
+         "Trevor",
+         "Have you got any loose change?"
+        ]
+       ],
+       "outro": "Trevor was last seen attempting to return a lawnmower to Bunnings without a receipt. He arrived on foot."
+      },
+      {
+       "name": "Dennis",
+       "intro": "We caught up with Dennis McCracken, 64, sitting alone at a bus stop despite having no intention of catching a bus.",
+       "lines": [
+        [
+         "Reporter",
+         "What's been happening in your life lately, Dennis?"
+        ],
+        [
+         "Dennis",
+         "Haven't wiped my arse since August."
+        ],
+        [
+         "Reporter",
+         "Any particular reason for that?"
+        ],
+        [
+         "Dennis",
+         "Chinese government. They're harvesting our personal information through toilet paper."
+        ],
+        [
+         "Reporter",
+         "How did you come to that conclusion?"
+        ],
+        [
+         "Dennis",
+         "Why do you reckon it's three-ply? One layer for you, two for Beijing."
+        ],
+        [
+         "Reporter",
+         "Have you got any evidence to support that?"
+        ],
+        [
+         "Dennis",
+         "My Facebook started recommending haemorrhoid cream. You do the maths, mate."
+        ],
+        [
+         "Reporter",
+         "Has this affected your personal relationships?"
+        ],
+        [
+         "Dennis",
+         "The missus left in September. I suspect she's involved."
+        ],
+        [
+         "Reporter",
+         "In the Chinese government's surveillance operation?"
+        ],
+        [
+         "Dennis",
+         "Can't rule anything out at this stage."
+        ],
+        [
+         "Reporter",
+         "What are your plans for Christmas?"
+        ],
+        [
+         "Dennis",
+         "I've asked the kids for a pressure washer."
+        ],
+        [
+         "Reporter",
+         "For the driveway?"
+        ],
+        [
+         "Dennis",
+         "Among other things."
+        ]
+       ],
+       "outro": "Our interview with Dennis was cut short after a change in wind direction."
+      }
+     ]
+    },
+    {
+     "type": "cartoon",
+     "label": "Cartoons",
+     "title": "Fat Sam",
+     "image": "gazette/2026-12-fat-sam.jpg",
+     "alt": "Cartoon: Fat Sam eyes a burger on the table and asks, 'you gonna eat that?'",
+     "caption_pre": "In this month's edition of ",
+     "caption_em": "Fat Sam",
+     "caption_post": ": who wants that burger?"
+    },
+    {
+     "type": "column",
+     "label": "Floyd’s Poker Tips",
+     "title": "Floyd’s Poker Tips - December Edition",
+     "headline": "Two Kings Don’t Always Guarantee a Win",
+     "body": [
+      "One of the most important things I’ve learnt throughout my years of playing poker is that being dealt two Kings doesn’t necessarily mean you’re going to win the hand.",
+      "While two Kings is generally considered a very good hand, it’s worth remembering that other players may have cards that are better than yours. For example, someone with two Aces would actually have a higher pair.",
+      "There have also been occasions where I’ve had two Kings at the beginning of a hand and still had two Kings at the end, while someone else has managed to get three of something.",
+      "My advice to anyone who finds themselves in this position is to remain aware of the fact that you could still lose, even if you think you might win.",
+      "Remember, poker is a game where the person with the best hand generally wins.",
+      "Until next month, good luck at the tables."
+     ],
+     "signoff": "— Floyd"
+    }
+   ]
+  }
+ ],
+ "gazetteEditor": "harry"
 }
