@@ -6,7 +6,7 @@
 <title>World Poker Championship</title>
 <meta name="claude:search" content="The home site for the World Poker Championship (WPC), a poker league among friends, established 2024. A felt-green site with the WPC banner logo and a menu to the current season, championship history with past seasons and records, a League page listing players and rules, and The Board. Works like a league hub, ladder or tournament tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--felt:#2b2517;--felt2:#050505;--bg:light-dark(#f4efe3,#0b0a08);--card:light-dark(#fffdf7,#16140f);--ink:light-dark(#1b170f,#f1ead8);--mute:light-dark(#6e6553,#a99f8a);--line:light-dark(#e2d8c2,#2d2819);--red:#c8102e;--navy:light-dark(#1b170f,#e0bd6c);--gold:light-dark(#9c7219,#d9b45a);--goldb:#d9b45a;--cream:#e8dfc8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -55,6 +55,8 @@ nav a,nav button{white-space:nowrap}
 .hero::before{content:"♠ ♥ ♦ ♣";color:rgba(217,180,90,.05)!important;position:absolute;inset:auto 0 -0.25em;text-align:center;font-size:min(30vw,300px);letter-spacing:.1em;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
 .hero .wrap{position:relative;display:grid;justify-items:center;text-align:center;gap:22px;padding-top:clamp(36px,7vw,72px);padding-bottom:clamp(36px,7vw,64px)}
 .hero img{width:min(100%,900px);height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 78%,transparent 100%)}
+.motto{margin:-14px 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.2vw,30px);font-weight:500;letter-spacing:.03em;color:var(--goldb)}
+.motto em{font-style:italic}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .fact{background:rgba(217,180,90,.07);border:1px solid rgba(217,180,90,.35);border-radius:12px;padding:12px 18px;text-align:left;min-width:200px}
 .fact small{display:block;color:var(--cream);font-size:13px}
@@ -70,6 +72,7 @@ nav a,nav button{white-space:nowrap}
 <div class="hero">
   <div class="wrap">
     <img src="logo.jpg" alt="WPC, World Poker Championship, established 2024" width="1400" height="461">
+    <p class="motto" lang="la"><em>Omnia aleae committe</em></p>
     <div class="facts">
       <div class="fact"><small>Reigning champion</small><b id="fChamp">–</b></div>
       <div class="fact"><small>Up next</small><b id="fNext">–</b></div>
@@ -265,8 +268,28 @@ tr:last-child td{border-bottom:0}
 </style>
   <p class="crumb"><a class="homebtn" href="#home">← Home</a> / League</p>
   <h1>League</h1>
-  <p class="lede">The players on the WPC books and the rules the site scores by.</p>
+  <p class="lede">The players on the WPC books, the venues that have hosted us and the rules the site scores by.</p>
+<style>
+.lg-tabs{margin-top:22px}
+.lg-panel h2:first-child{margin-top:28px}
+.venues{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.venue{padding:20px 22px;display:grid;gap:8px;align-content:start;border-top:3px solid var(--line)}
+.venue.on{border-top-color:var(--gold)}
+.venue .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.venue h3{font-size:20px;color:var(--navy)}
+.venue .st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.venue.on .st{background:color-mix(in srgb,var(--gold) 16%,transparent);border-color:transparent;color:var(--gold)}
+.venue .vf{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:600;color:var(--mute)}
+.venue p{margin:0;font-size:15px;line-height:1.5}
+.venue.off{background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+</style>
+  <div class="tabs lg-tabs" role="tablist" id="lgTabs">
+    <button role="tab" data-p="players" aria-selected="true">Players</button>
+    <button role="tab" data-p="venues" aria-selected="false">Venues</button>
+    <button role="tab" data-p="rules" aria-selected="false">League Rules</button>
+  </div>
 
+  <div class="lg-panel" id="lgp-players">
   <h2>Players</h2>
   <div class="box scroll">
     <table class="stack">
@@ -274,7 +297,16 @@ tr:last-child td{border-bottom:0}
       <tbody id="plBody"><tr><td colspan="6">Loading…</td></tr></tbody>
     </table>
   </div>
+  </div>
 
+  <div class="lg-panel" id="lgp-venues" hidden>
+  <h2>Active venues</h2>
+  <ul class="venues" id="vnActive"></ul>
+  <h2>Inactive venues</h2>
+  <ul class="venues" id="vnInactive"></ul>
+  </div>
+
+  <div class="lg-panel" id="lgp-rules" hidden>
   <h2>League rules</h2>
   <div class="rules">
     <div class="rule box"><span class="n">♠</span><div><h3>Points each night</h3><p>The top three WPC players on the night score.</p><div class="pts"><span><b>3</b>1st</span><span><b>2</b>2nd</span><span><b>1</b>3rd</span></div></div></div>
@@ -283,6 +315,7 @@ tr:last-child td{border-bottom:0}
     <div class="rule box"><span class="n">♣</span><div><h3>Ladder order</h3><p>Points, then most wins, then most 2nd and 3rd places, then most games played.</p></div></div>
     <div class="rule box"><span class="n">♠</span><div><h3>Season</h3><p>Six rounds a season. Season points set each player's starting stack for the Grand Final.</p></div></div>
     <div class="rule box"><span class="n">♥</span><div><h3>Grand Final</h3><p>The Grand Final winner is the WPC champion. Grand Finals don't count in career records.</p></div></div>
+  </div>
   </div>
 </div></section>
 
@@ -445,6 +478,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
       <h2>Final ladder</h2>${ladderHTML(s)}
       <h2>Round by round</h2><div class="rgrid">${s.rounds.map(r=>roundCard(s,r)).join('')}</div>`;
   };
+  $('lgTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;for(const t of $('lgTabs').children){const on=t===b;t.setAttribute('aria-selected',on);$('lgp-'+t.dataset.p).hidden=!on}});
   $('psTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-y]');if(b){sel=+b.dataset.y;drawPast()}});
   $('psTabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const past=D.seasons.filter(s=>s.status==='complete').reverse();const i=past.findIndex(x=>x.year===sel)+(e.key==='ArrowRight'?1:-1);if(past[i]){sel=past[i].year;drawPast();$('psTabs').querySelector('[aria-selected=true]').focus()}});
 
@@ -483,6 +517,22 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     $('plBody').innerHTML=rows.map(p=>{const s=st[p.id];return `<tr><td>${flagImg(flagOf(cur,p.id))}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.fullName)}</td><td><div class="chips">${s.seasons.map(y=>`<span>${y}</span>`).join('')}</div></td><td>${s.gp}</td><td>${s.dq.length?`<span class="pill dq-p">Disqualified ${s.dq.join(', ')}</span>`:'<span class="pill on-p">Active</span>'}</td></tr>`}).join('');
 
     drawPast();
+
+    // venues
+    if(D.venues&&$('vnActive')){
+      const vstat=v=>{let n=0;const gf=[],yrs=new Set();
+        for(const s of D.seasons){
+          for(const r of s.rounds)if(r.finish.length&&v.match.includes(r.venue)){n++;yrs.add(s.year)}
+          const g=s.grandFinal;if(g?.winner&&v.match.includes(g.venue)){gf.push(s.year);yrs.add(s.year)}
+        }
+        const ys=v.years||[...yrs].sort();return {games:n+gf.length,gf,ys}};
+      const span=ys=>!ys.length?'':ys.length===1?String(ys[0]):`${ys[0]}–${String(ys.at(-1)).slice(2)}`;
+      const card=v=>{const x=vstat(v);return `<li class="venue box ${v.active?'on':'off'}"><div class="top"><h3>${esc(v.name)}</h3><span class="st">${v.active?'Active':'Inactive'}</span></div>
+        <div class="vf">${v.active?'':`<span>Active ${esc(span(x.ys))}</span>`}<span>${x.games} game${x.games===1?'':'s'} hosted</span>${x.gf.length?`<span>🏆 ${x.gf.join(', ')} Grand Final${x.gf.length>1?'s':''}</span>`:''}</div>
+        <p>${esc(v.about||'')}</p></li>`};
+      $('vnActive').innerHTML=D.venues.filter(v=>v.active).map(card).join('');
+      $('vnInactive').innerHTML=D.venues.filter(v=>!v.active).map(card).join('');
+    }
 
     // other events
     if(D.events&&$('evList')){

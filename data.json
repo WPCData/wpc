@@ -517,7 +517,7 @@
     },
     {
      "round": 3,
-     "venue": "Diaz Dr",
+     "venue": "Diaz Drive",
      "date": "2026-06-20",
      "finish": [
       "sam",
@@ -546,7 +546,7 @@
     },
     {
      "round": 4,
-     "venue": "Diaz Dr",
+     "venue": "Diaz Drive",
      "date": "2026-07-17",
      "finish": [
       "sam",
@@ -576,7 +576,7 @@
     },
     {
      "round": 5,
-     "venue": "Kew",
+     "venue": "Kew East",
      "date": "2026-10-09",
      "finish": [
       "baden",
@@ -605,7 +605,7 @@
     },
     {
      "round": 6,
-     "venue": "Ballarat",
+     "venue": "Perth",
      "date": "2026-11-06",
      "finish": [
       "jye",
@@ -635,7 +635,7 @@
     }
    ],
    "grandFinal": {
-    "venue": "Kew",
+    "venue": "Kew East",
     "date": "2026-11-14",
     "winner": "harry",
     "players": [
@@ -848,7 +848,7 @@
    }
   ]
  },
- "version": "1.3.1",
+ "version": "1.3.2",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -859,5 +859,69 @@
     "date": null
    }
   ]
- }
+ },
+ "venues": [
+  {
+   "name": "Little Collins Arena",
+   "match": [
+    "Little Collins Arena"
+   ],
+   "active": false,
+   "about": "Birthplace of the WPC, hosted many games 2024-25 including the inaugural Grand Final in 2024."
+  },
+  {
+   "name": "Poker Dome",
+   "match": [
+    "Poker Dome"
+   ],
+   "active": false,
+   "about": "Located high in the streets of the Melbourne CBD, this was a one off location used at the tail end of the 2025 season following the closure of Little Collins Arena."
+  },
+  {
+   "name": "Kew",
+   "match": [
+    "Kew"
+   ],
+   "active": false,
+   "about": "A staple in 2024-25 including host of the 2025 Grand Final, its tight fit table made it a challenge for visiting players."
+  },
+  {
+   "name": "The Bunker",
+   "match": [
+    "The Bunker"
+   ],
+   "active": false,
+   "years": [
+    2024,
+    2025
+   ],
+   "about": "Active 2024-25, but did not host a game in the 2025 season."
+  },
+  {
+   "name": "Perth (Ballarat)",
+   "match": [
+    "Perth",
+    "Ballarat"
+   ],
+   "active": true,
+   "about": "The home of Jye J, has hosted 2 games and is the longest journey in the WPC, making it a tough trip when fixtured."
+  },
+  {
+   "name": "Kew East",
+   "match": [
+    "Kew East"
+   ],
+   "active": true,
+   "about": "Replaced the old Kew venue, upgraded with greater capacity, this venue hosted the 2026 Grand Final."
+  },
+  {
+   "name": "Diaz Drive",
+   "match": [
+    "Diaz Drive",
+    "Diaz Dr"
+   ],
+   "active": true,
+   "about": "The premier WPC venue, opened in 2026 with world class facilities."
+  }
+ ]
 }
