@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "players": [
   {
    "id": "ed",
@@ -235,7 +235,8 @@
      "ben",
      "harry",
      "owen"
-    ]
+    ],
+    "placings": null
    },
    "finalLadder": [
     "jye",
@@ -431,6 +432,15 @@
      "sam",
      "baden",
      "jye"
+    ],
+    "placings": [
+     "baden",
+     "jye",
+     "ben",
+     "ed",
+     "sam",
+     "owen",
+     "harry"
     ]
    },
    "finalLadder": [
@@ -646,6 +656,15 @@
      "jye",
      "harry",
      "owen"
+    ],
+    "placings": [
+     "harry",
+     "ben",
+     "jye",
+     "ed",
+     "baden",
+     "sam",
+     "owen"
     ]
    },
    "finalLadder": [
@@ -763,54 +782,54 @@
   "lb": "Lebanon"
  },
  "powerRankings": {
-  "asOf": "Post Grand Final 2026",
-  "note": "Just for fun. Claude's call, weighing championships first, then consistency, money and current form. Updated after every round.",
+  "asOf": "Post Grand Final 2026 (revised)",
+  "note": "Just for fun. Claude's call, weighing championships and Grand Final finishes first, then consistency, money and current form. Updated after every round.",
   "list": [
    {
     "id": "baden",
-    "prev": null,
+    "prev": 1,
     "tag": "The man to beat",
-    "blurb": "Never finished a season without silverware: 2025 champion, then top of the 2026 ladder. Best top-3 rate in WPC history (64%) and the most money won ($910) from just 11 games. Ruthlessly efficient."
-   },
-   {
-    "id": "ed",
-    "prev": null,
-    "tag": "Best player without a ring",
-    "blurb": "Most points (20), most wins (5) and a top-3 ladder finish every single season, plus the only royal flush on record. The regular-season king, but the Grand Final has slipped away three times. One ring away from the top spot."
-   },
-   {
-    "id": "harry",
-    "prev": null,
-    "tag": "Big-game hunter",
-    "blurb": "Sixth on the 2026 ladder, then walked into the Grand Final and took the lot. Only one round win in three seasons, yet $860 in career winnings. When it matters, Harry turns up."
-   },
-   {
-    "id": "sam",
-    "prev": null,
-    "tag": "The sharpest stats",
-    "blurb": "Highest points per game in WPC history (1.13) and four round wins, including back-to-back in 2026. Runner-up on the 2026 ladder. Everything but the trophy, for now."
+    "blurb": "2025 champion and top of the 2026 ladder, with the best top-3 rate in WPC history (64%) and the most money won ($910) from just 11 games. Finished 5th in the 2026 Grand Final, but the overall body of work is still the best in the league."
    },
    {
     "id": "jye",
-    "prev": null,
-    "tag": "Inaugural champion",
-    "blurb": "Won the very first WPC and still sits on $865. But 7th and 5th since are hard to ignore. Finished 2026 with a round win though, so the comeback might be on."
+    "prev": 5,
+    "tag": "Big-game player",
+    "blurb": "On the podium in every Grand Final played: champion in 2024, 2nd in 2025, 3rd in 2026. The regular season hasn't been kind since (7th and 5th on the ladder), but when the stacks get deep, Jye shows up. Second on the money list with $865."
+   },
+   {
+    "id": "harry",
+    "prev": 3,
+    "tag": "Reigning champion",
+    "blurb": "Went from 6th on the 2026 ladder to winning the Grand Final, a year after finishing last in the 2025 decider. Feast or famine on the big day, but he's holding the trophy. $860 in career winnings."
+   },
+   {
+    "id": "ed",
+    "prev": 2,
+    "tag": "Best player without a ring",
+    "blurb": "Most points (20), most wins (5), a top-3 ladder finish every single season and the only royal flush on record. But 4th in both the 2025 and 2026 Grand Finals tells the story: the regular-season king hasn't cracked the big day yet."
    },
    {
     "id": "ben",
-    "prev": null,
-    "tag": "Mr Reliable",
-    "blurb": "5th, 4th, 4th: never far away, three round wins and always in the mix. Needs a big Grand Final to turn a steady record into something louder."
+    "prev": 6,
+    "tag": "Knocking on the door",
+    "blurb": "The best Grand Final record without a title: 3rd in 2025, then 2nd in 2026. Add 4th on the ladder two years running and three round wins, and Mr Reliable is one big night away."
+   },
+   {
+    "id": "sam",
+    "prev": 4,
+    "tag": "Regular-season sniper",
+    "blurb": "Highest points per game in WPC history (1.13), four round wins and runner-up on the 2026 ladder. But the Grand Finals have been a different story: 5th in 2025 and 6th in 2026. Elite until the big day."
    },
    {
     "id": "owen",
-    "prev": null,
+    "prev": 7,
     "tag": "Dark horse",
-    "blurb": "Peaked as 2025 ladder runner-up, level on points with the leader. Hasn't hit those heights since, but has shown he can go on a run."
+    "blurb": "Peaked as 2025 ladder runner-up, level on points with the leader. The Grand Finals haven't gone his way (6th, then 7th), but he's shown he can go on a run."
    },
    {
     "id": "ryan",
-    "prev": null,
+    "prev": 8,
     "tag": "The wildcard",
     "blurb": "4th on the 2024 ladder with a round win, then a 2026 disqualification after three straight misses. Nobody knows which Ryan turns up in 2027. Maybe Ryan doesn't either."
    }
@@ -848,7 +867,7 @@
    }
   ]
  },
- "version": "1.3.5",
+ "version": "1.3.6",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
