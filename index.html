@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>World Poker Championship</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WPC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="claude:search" content="The home site for the World Poker Championship (WPC), a poker league among friends, established 2024. A felt-green site with the WPC banner logo and a menu to the current season, championship history with past seasons and records, a League page listing players and rules, and The Board. Works like a league hub, ladder or tournament tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,800;0,6..96,900;1,6..96,500;1,6..96,700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
@@ -88,6 +96,7 @@ nav a,nav button{white-space:nowrap}
     <a class="tile" href="#league"><span class="suit">♣</span><div><h2>League</h2><p>Players and league rules.</p></div></a>
     <a class="tile" href="#other-events"><span class="suit r">♦</span><div><h2>Other Events</h2><p>Dates for WPC-sponsored events.</p></div></a>
     <a class="tile" href="#the-board"><span class="suit">★</span><div><h2>The Board</h2><p>The four founding fathers of the WPC.</p></div></a>
+    <a class="tile" href="#game-day-timer"><span class="suit r">⏱︎</span><div><h2>Game Day Timer</h2><p>Blinds clock and level structure for game night.</p></div></a>
   </div>
 </div>
 </section>
@@ -113,6 +122,10 @@ tr:last-child td{border-bottom:0}
 .on-p{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
 .dq-p{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
+.pl-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gold) 60%,transparent);text-underline-offset:3px}
+.pl-go{color:var(--gold);font-weight:700}
+#plBody tr{cursor:pointer}
+#plBody tr:hover td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
 .chips span{font-size:13px;padding:1px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(8em + 16px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 </style>
@@ -299,6 +312,119 @@ tr:last-child td{border-bottom:0}
   <div class="ed-nav" id="gzNav"></div>
 </div></section>
 
+<section class="view page" id="v-game-day-timer" hidden><div class="wrap">
+<style>
+.gt{margin-top:22px;border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#2b2517 0%,#0b0a08 70%);color:#f1ead8;border:1px solid color-mix(in srgb,#d9b45a 45%,transparent);padding:clamp(18px,3vw,36px);text-align:center}
+.gt:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0;border:0}
+.gt .st{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(16px,2.2vw,22px);letter-spacing:.08em;color:#d9b45a;text-transform:uppercase}
+.gt .clock{font-family:Inter,system-ui,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;font-size:clamp(72px,17vw,210px);line-height:1;margin:8px 0 4px;letter-spacing:-.02em}
+.gt .clock.warn{color:#ffcf66}
+.gt .bl{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:clamp(40px,9vw,110px);line-height:1.05;color:#d9b45a}
+.gt .bl small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:clamp(13px,1.6vw,16px);letter-spacing:.06em;color:#a99f8a;text-transform:uppercase;margin-bottom:4px}
+.gt .post{margin-top:12px;font-size:clamp(14px,1.8vw,18px);color:#d8cfb8}
+.gt .post b{color:#f1ead8}
+.gt .mr{margin-top:6px;font-size:clamp(14px,1.8vw,18px);color:#d8cfb8}
+.gt .mr b{color:#d9b45a}
+.gt .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);margin:18px auto 0;max-width:760px;overflow:hidden}
+.gt .bar i{display:block;height:100%;background:#d9b45a;width:0}
+.gt .nx{margin-top:12px;font-size:clamp(14px,1.8vw,18px);color:#a99f8a}
+.gt .nx b{color:#f1ead8}
+.gt .brk{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:clamp(34px,7vw,80px);color:#d9b45a}
+.gt .note{margin-top:8px;font-size:clamp(16px,2.2vw,22px);color:#f1ead8}
+.gt .big{margin-top:22px;min-height:60px;padding:0 36px;border:0;border-radius:14px;background:#d9b45a;color:#1b170f;font:800 20px Inter,sans-serif;cursor:pointer}
+.gt .ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.gt .ctl button{min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;border:1.5px solid rgba(217,180,90,.45);background:rgba(255,255,255,.04);color:#f1ead8;font:700 15px Inter,sans-serif;cursor:pointer}
+.gt .ctl button.pri{background:#d9b45a;color:#1b170f;border-color:#d9b45a}
+.gt .ctl button:disabled{opacity:.35;cursor:default}
+.gt .ctl button.arm{background:#c8102e;border-color:#c8102e}
+.gt [hidden]{display:none!important}
+.gt .bo-guest button,.gt .bo-list button{white-space:nowrap}
+.gt .bo{margin-top:22px;padding-top:18px;border-top:1px solid rgba(217,180,90,.25);font-size:15px;color:#d8cfb8}
+.gt .bo-h{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 18px}
+.gt .bo-h #gtBOt{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d9b45a}
+.gt .bo-h b{color:#f1ead8}
+.gt .bo-h .res b:nth-of-type(n+3){color:#d9b45a}
+.gt .bo-tip{margin:8px 0 0;font-size:13px;color:#a99f8a}
+.gt .bo-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.gt .bo-list button{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid rgba(217,180,90,.45);background:rgba(255,255,255,.04);color:#f1ead8;font:700 15px Inter,sans-serif;cursor:pointer}
+.gt .bo-list button.in{background:#d9b45a;color:#1b170f;border-color:#d9b45a}
+.gt .bo-list button.out{opacity:.4;text-decoration:line-through}
+.gt .bo-list button.bust:hover{border-color:#c8102e}
+.gt .bo-list button small{font-weight:500;opacity:.75}
+.gt .bo-guest{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.gt .bo-guest input{min-height:44px;width:min(240px,60vw);padding:0 12px;border-radius:10px;border:1.5px solid rgba(217,180,90,.35);background:rgba(0,0,0,.35);color:#f1ead8;font:500 15px Inter,sans-serif}
+.gt .bo-guest button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid rgba(217,180,90,.45);background:transparent;color:#f1ead8;font:700 15px Inter,sans-serif;cursor:pointer}
+.gt .bo-win{margin-top:16px;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:clamp(24px,4vw,40px);color:#d9b45a}
+.gt .bo-out{list-style:none;margin:14px auto 0;padding:0;max-width:420px;text-align:left}
+.gt .bo-out li{display:flex;gap:10px;padding:6px 10px;border-bottom:1px solid rgba(217,180,90,.15)}
+.gt .bo-out li b{min-width:3ch;color:#d9b45a}
+.gt .bo-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.gt .bo-act button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid rgba(217,180,90,.45);background:transparent;color:#f1ead8;font:700 14px Inter,sans-serif;cursor:pointer}
+.gt .bo-act button.pri{background:#d9b45a;color:#1b170f;border-color:#d9b45a}
+.lvt td,.lvt th{white-space:nowrap}
+.lvt tr.brk td{background:color-mix(in srgb,var(--gold) 10%,var(--card));font-weight:600;color:var(--gold)}
+</style>
+  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / Game Day Timer</p>
+  <h1>Game Day Timer</h1>
+  <div class="tabs" role="tablist" id="gtTabs">
+    <button role="tab" data-p="timer" aria-selected="true">Timer</button>
+    <button role="tab" data-p="levels" aria-selected="false">Levels</button>
+  </div>
+  <div id="gtp-timer">
+    <div class="gt" id="gtBox">
+      <div class="st" id="gtStatus">Ready</div>
+      <div id="gtMain"></div>
+      <div class="ctl" id="gtCtl"></div>
+      <div class="bo" id="gtBO">
+        <div class="bo-h"><span id="gtBOt">Who's playing?</span><span class="res">Players left <b id="gtLeft">0</b> of <b id="gtIn">0</b> · Average stack <b id="gtAvgV">100,000</b> · <b id="gtAvgBB">100</b> BB</span></div>
+        <p class="bo-tip" id="gtTip"></p>
+        <div class="bo-list" id="gtBOList"></div>
+        <div class="bo-guest" id="gtGuest"><input id="gtGuestName" placeholder="One-night player's name" maxlength="20" autocomplete="off"><button type="button" data-a="guest">+ Add</button></div>
+        <div class="bo-win" id="gtWin" hidden></div>
+        <ol class="bo-out" id="gtOut"></ol>
+        <div class="bo-act" id="gtBOAct"></div>
+      </div>
+    </div>
+  </div>
+  <div id="gtp-levels" hidden>
+    <h2>Blind structure</h2>
+    <p class="lede" id="gtLapNote"></p>
+    <div class="box scroll"><table class="lvt">
+      <thead><tr><th>Level</th><th>Blinds</th><th>Post small blind</th><th>Post big blind</th><th>Min raise</th><th>Length</th><th>Starts</th></tr></thead>
+      <tbody id="gtTable"></tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="view page" id="v-player" hidden><div class="wrap">
+<style>
+.pp-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pp-h .flag{width:44px;height:auto;border-radius:4px}
+.pp-h h1{margin:0}
+.pp-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.pp-tags span{font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.pp-tags .gold{border-color:var(--gold);color:var(--gold)}
+.pp-tags .dqt{border-color:var(--red);color:var(--red)}
+.pp-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:16px}
+.pp-stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pp-stats small{display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.pp-stats b{display:block;font-family:Cinzel,Georgia,serif;font-size:26px;margin-top:2px}
+.pp-stats b.neg{color:var(--red)}
+.pp-form{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pp-form span{min-width:54px;text-align:center;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;line-height:1.25}
+.pp-form span b{display:block;font-size:17px}
+.pp-form span.f1{background:var(--gold);color:#1b170f;border-color:var(--gold)}
+.pp-form span.f2,.pp-form span.f3{border-color:var(--gold)}
+.pp-form span.fx{opacity:.55}
+.h2h td.w{color:var(--gold);font-weight:700}
+.h2h .barh{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line);min-width:90px}
+.h2h .barh i{display:block;background:var(--gold)}
+.pp-rf{margin-top:6px}
+</style>
+  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / <a href="#league">League</a> / <span id="ppCrumb"></span></p>
+  <div id="ppBody"></div>
+</div></section>
+
 <section class="view page" id="v-history" hidden><div class="wrap">
   <p class="crumb"><a class="homebtn" href="#home">← Home</a> / WPC History</p>
   <h1>WPC History</h1>
@@ -469,6 +595,7 @@ tr:last-child td{border-bottom:0}
 
   <div class="lg-panel" id="lgp-players">
   <h2>Players</h2>
+  <p class="lede">Tap a player for their full record.</p>
   <div class="box scroll">
     <table class="stack">
       <thead><tr><th>Flag</th><th>Player</th><th>Name</th><th>Seasons</th><th>Games played</th><th>PPG</th><th>Championships</th><th>Status</th></tr></thead>
@@ -549,19 +676,20 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
 
 <script>
 {
-  const views=['home','current-season','gazette','gazette-edition','history','past-seasons','records','league','the-board','other-events','admin'];
+  const views=['home','current-season','gazette','gazette-edition','game-day-timer','player','history','past-seasons','records','league','the-board','other-events','admin'];
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtDate=iso=>{if(!iso)return 'TBC';const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
   const money=v=>'$'+Number(v).toLocaleString('en-AU');
 
   // nav + routing
-  let gzSel=null,drawEdition=()=>{};
+  let gzSel=null,drawEdition=()=>{},plSel=null,drawPlayer=()=>{};
   const setDD=()=>{};
   const route=()=>{
     let r=location.hash.slice(1);
     if(r==='wpc-settings'){r='league';history.replaceState(null,'','#league')}
     if(/^gazette-\d{4}-\d{2}$/.test(r)){gzSel=r.slice(8);r='gazette-edition';drawEdition()}
+    if(/^player-[a-z0-9_-]+$/.test(r)){plSel=r.slice(7);r='player';drawPlayer()}
     if(!views.includes(r)||!$('v-'+r))r='home';
     for(const v of views)if($('v-'+v))$('v-'+v).hidden=v!==r;
     const hist=['history','past-seasons','records'].includes(r);
@@ -756,10 +884,13 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
       }
       for(const id of seen)st[id]?.seasons.push(s.year);
     }
-    const rows=D.players.slice().sort((a,b)=>st[b.id].gp-st[a.id].gp||a.name.localeCompare(b.name));
-    $('plBody').innerHTML=rows.map(p=>{const s=st[p.id];return `<tr><td>${flagImg(flagOf(cur,p.id))}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.fullName)}</td><td><div class="chips">${s.seasons.map(y=>`<span>${y}</span>`).join('')}</div></td><td>${s.gp}</td><td>${s.gp?(s.pts/s.gp).toFixed(2):'–'}</td><td>${(()=>{const ys=done.filter(x=>x.grandFinal.winner===p.id).map(x=>x.year);return ys.length?'🏆 '+ys.join(', '):'Nil'})()}</td><td>${s.dq.length?`<span class="pill dq-p">Disqualified ${s.dq.join(', ')}</span>`:'<span class="pill on-p">Active</span>'}</td></tr>`}).join('');
+    const rows=D.players.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    $('plBody').innerHTML=rows.map(p=>{const s=st[p.id];return `<tr><td>${flagImg(flagOf(cur,p.id))}</td><td><a class="pl-link" href="#player-${esc(p.id)}"><b>${esc(p.name)}</b></a></td><td><a class="pl-link" href="#player-${esc(p.id)}">${esc(p.fullName)}</a> <span class="pl-go" aria-hidden="true">›</span></td><td><div class="chips">${s.seasons.map(y=>`<span>${y}</span>`).join('')}</div></td><td>${s.gp}</td><td>${s.gp?(s.pts/s.gp).toFixed(2):'–'}</td><td>${(()=>{const ys=done.filter(x=>x.grandFinal.winner===p.id).map(x=>x.year);return ys.length?'🏆 '+ys.join(', '):'Nil'})()}</td><td>${s.dq.length?`<span class="pill dq-p">Disqualified ${s.dq.join(', ')}</span>`:'<span class="pill on-p">Active</span>'}</td></tr>`}).join('');
 
     drawPast();
+    drawPlayer();
+    if(!GT.ready&&D.timer){gtLoad();GT.ready=true;if(GT.st.phase==='run')wake(true)}
+    gtTable();gtDraw();
 
     // gazette
     {
@@ -1040,6 +1171,163 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
   });
 
   }
+  // ---------- player pages ----------
+  drawPlayer=()=>{
+    if(!D||!$('ppBody'))return;
+    const id=plSel,p=P[id];
+    if(!p){$('ppCrumb').textContent='Player';$('ppBody').innerHTML='<h1>Player not found</h1><p class="lede"><a href="#league">Back to League</a></p>';return}
+    const cur=D.seasons.find(x=>x.status!=='complete')||D.seasons.at(-1);
+    const done=D.seasons.filter(x=>x.status==='complete');
+    const BI=D.buyIns||{},bi=(k,y)=>BI[k]?.[y]??BI[k]?.default??0;
+    let gp=0,w=0,s2=0,s3=0,pt=0,spent=0,dnp=0;const dqY=[],form=[],seasons=[];
+    const h2h={};
+    const meet=(order,yr)=>{const me=order.indexOf(id);if(me<0)return;order.forEach((o,j)=>{if(o===id||!P[o])return;const h=h2h[o]??={a:0,b:0};j>me?h.a++:h.b++})};
+    for(const se of D.seasons){
+      let sp=0,sg=0,sw=0,s22=0,s33=0,seen=false;
+      for(const r of se.rounds){
+        const i=r.finish.indexOf(id);
+        if(i>=0){seen=true;gp++;sg++;pt+=pts[i]||0;sp+=pts[i]||0;if(i===0){w++;sw++}if(i===1){s2++;s22++}if(i===2){s3++;s33++}spent+=bi('round',se.year);meet(r.finish);form.push({t:ord(i+1),c:i<3?'f'+(i+1):'',l:`R${r.round} '${String(se.year).slice(2)}`})}
+        else if(r.dnp.includes(id)){seen=true;dnp++;form.push({t:'DNP',c:'fx',l:`R${r.round} '${String(se.year).slice(2)}`})}
+        else if(r.dq.includes(id)){seen=true;if(!dqY.includes(se.year))dqY.push(se.year);form.push({t:'DQ',c:'fx',l:`R${r.round} '${String(se.year).slice(2)}`})}
+      }
+      const g=se.grandFinal;let gf=null;
+      if(g&&(g.players||[]).includes(id)){spent+=bi('grandFinal',se.year);const k=g.placings?g.placings.indexOf(id):-1;gf=k>=0?ord(k+1):(g.winner===id?'1st':'Played');if(g.placings)meet(g.placings)}
+      else if(se.status==='complete'&&seen)gf='DNP';
+      if(seen||gf){let pos='–';
+        if(se.finalLadder&&se.finalLadder.includes(id))pos=ord(se.finalLadder.indexOf(id)+1);
+        else if(se.rounds.some(r=>r.finish.length)){const k=ladderOf(se).findIndex(x=>x.id===id);if(k>=0)pos=ord(k+1)+(se.status==='complete'?'':' (now)')}
+        seasons.push({y:se.year,pos,pts:sp,gp:sg,w:sw,s:s22,t:s33,gf,champ:g?.winner===id&&se.status==='complete',dq:dqY.includes(se.year)})}
+    }
+    const champs=done.filter(x=>x.grandFinal.winner===id).map(x=>x.year);
+    const gross=D.earnings?.[id]||0,net=gross-spent;
+    const pr=(D.powerRankings?.list||[]).findIndex(x=>x.id===id);
+    const rfs=(D.royalFlushes||[]).filter(f=>f.player===id);
+    const t3=w+s2+s3;
+    const f6=form.slice(-6).reverse();
+    const hr=Object.entries(h2h).sort((a,b)=>P[a[0]].name.localeCompare(P[b[0]].name));
+    $('ppCrumb').textContent=p.fullName;
+    $('ppBody').innerHTML=`
+      <div class="pp-h">${flagImg(flagOf(cur,id))}<h1>${esc(p.fullName)}</h1></div>
+      <div class="pp-tags">${champs.length?`<span class="gold">🏆 Champion ${champs.join(', ')}</span>`:'<span>No championships yet</span>'}${pr>=0?`<span>Power ranking #${pr+1}</span>`:''}${rfs.length?`<span class="gold">Royal flush ×${rfs.length}</span>`:''}${dqY.length?`<span class="dqt">Disqualified ${dqY.join(', ')}</span>`:''}</div>
+      <div class="pp-stats">
+        <div><small>Games</small><b>${gp}</b></div><div><small>Wins</small><b>${w}</b></div><div><small>2nds</small><b>${s2}</b></div><div><small>3rds</small><b>${s3}</b></div>
+        <div><small>Points</small><b>${pt}</b></div><div><small>PPG</small><b>${gp?(pt/gp).toFixed(2):'–'}</b></div><div><small>Top 3 rate</small><b>${gp?Math.round(t3/gp*100)+'%':'–'}</b></div><div><small>Missed</small><b>${dnp}</b></div>
+        <div><small>Gross earnings</small><b>${money(gross)}</b></div><div><small>Buy-ins</small><b>${money(spent)}</b></div><div><small>Net</small><b class="${net<0?'neg':''}">${net<0?'−':''}${money(Math.abs(net))}</b></div>
+      </div>
+      <h2>Form guide</h2><p class="lede">Last six rounds, most recent first.</p>
+      <div class="pp-form">${f6.length?f6.map(f=>`<span class="${f.c}"><b>${f.t}</b>${esc(f.l)}</span>`).join(''):'<span>No rounds yet</span>'}</div>
+      <h2>Season by season</h2>
+      <div class="box scroll"><table><thead><tr><th>Season</th><th>Ladder</th><th class="num">Pts</th><th class="num">1st</th><th class="num">2nd</th><th class="num">3rd</th><th class="num">GP</th><th>Grand Final</th></tr></thead>
+      <tbody>${seasons.slice().reverse().map(x=>`<tr><td><b>${x.y}</b>${x.champ?' 🏆':''}</td><td>${x.dq?'<span class="pill dq-p">DQ</span>':esc(x.pos)}</td><td class="num">${x.pts}</td><td class="num">${x.w}</td><td class="num">${x.s}</td><td class="num">${x.t}</td><td class="num">${x.gp}</td><td>${esc(x.gf||'–')}</td></tr>`).join('')}</tbody></table></div>
+      <h2>Head to head</h2><p class="lede">Every round and Grand Final they've both played: who finished higher.</p>
+      <div class="box scroll"><table class="h2h"><thead><tr><th>Against</th><th class="num">Ahead</th><th class="num">Behind</th><th>Record</th></tr></thead>
+      <tbody>${hr.map(([o,h])=>`<tr><td><a class="pl-link" href="#player-${esc(o)}">${esc(P[o].fullName)}</a></td><td class="num ${h.a>h.b?'w':''}">${h.a}</td><td class="num ${h.b>h.a?'w':''}">${h.b}</td><td><span class="barh"><i style="width:${(h.a/Math.max(1,h.a+h.b)*100).toFixed(0)}%"></i></span></td></tr>`).join('')}</tbody></table></div>
+      ${rfs.length?`<h2>Royal flushes</h2><ul class="pp-rf">${rfs.map(f=>`<li>Round ${f.round}, ${f.year}${f.date?' · '+esc(fmtDate(f.date)):''}</li>`).join('')}</ul>`:''}`;
+  };
+  document.addEventListener('click',e=>{const tr=e.target.closest('#plBody tr');if(!tr||e.target.closest('a'))return;const a=tr.querySelector('a.pl-link');if(a)location.hash=a.getAttribute('href')});
+
+  // ---------- game day timer ----------
+  const GT={st:{phase:'idle',i:0,endsAt:0,left:0,warned:false,roster:null,out:[],guests:[]},copied:0,sound:true,lock:null,arm:0,ready:false};
+  const nf=n=>Number(n).toLocaleString('en-AU');
+  const gtL=()=>D?.timer?.levels||[];
+  const gtSave=()=>{try{localStorage.setItem('wpcGameTimer',JSON.stringify(GT.st))}catch{}};
+  const gtLoad=()=>{try{const v=JSON.parse(localStorage.getItem('wpcGameTimer')||'null');if(v&&typeof v==='object')Object.assign(GT.st,v)}catch{}const s=GT.st;s.guests=Array.isArray(s.guests)?s.guests:[];s.out=Array.isArray(s.out)?s.out:[];if(!Array.isArray(s.roster))s.roster=gtDefaultRoster();delete s.inN;delete s.leftN};
+  let actx=null;
+  const beep=(n=1,f=880)=>{if(!GT.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();for(let k=0;k<n;k++){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+k*0.32;o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);o.start(t);o.stop(t+0.27)}}catch{}};
+  const wake=async on=>{try{if(on&&!GT.lock&&navigator.wakeLock){GT.lock=await navigator.wakeLock.request('screen');GT.lock.addEventListener('release',()=>{GT.lock=null})}else if(!on&&GT.lock){await GT.lock.release();GT.lock=null}}catch{}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&GT.st.phase==='run')wake(true)});
+  const fmt=ms=>{ms=Math.max(0,ms);const t=Math.ceil(ms/1000),m=Math.floor(t/60),x=t%60;return `${m}:${String(x).padStart(2,'0')}`};
+  const minR=l=>`<p class="mr">Minimum raise <b>${nf(l.bb)}</b> · pre-flop, raise to at least <b>${nf(l.bb*2)}</b></p>`;
+  const levelNo=i=>gtL().slice(0,i+1).filter(l=>l.type==='level').length;
+  const nextLevel=i=>gtL().slice(i+1).find(l=>l.type==='level');
+  const curBB=()=>{const L=gtL();let i=GT.st.i;while(i>=0&&L[i]?.type!=='level')i--;return L[Math.max(0,i)]?.bb||1000};
+  function gtAdvance(now){
+    const L=gtL(),s=GT.st;let moved=false;
+    while(s.phase==='run'&&now>=s.endsAt){
+      if(s.i>=L.length-1){s.phase='final';break}
+      s.i++;s.endsAt+=L[s.i].mins*60000;s.warned=false;moved=true;
+      if(s.endsAt<now-60000&&s.i<L.length-1)continue;
+    }
+    if(moved||s.phase==='final'){beep(3,988);gtSave()}
+  }
+  const gName=id=>P[id]?.name||GT.st.guests.find(g=>g.id===id)?.name||id;
+  const gFull=id=>P[id]?.fullName||((GT.st.guests.find(g=>g.id===id)?.name||id)+' (one-night)');
+  const gtDefaultRoster=()=>{const se=[...D.seasons].reverse().find(x=>x.rounds.some(r=>r.finish.length));if(!se)return D.players.map(p=>p.id);const ids=new Set();se.rounds.forEach(r=>r.finish.forEach(i=>ids.add(i)));return D.players.filter(p=>ids.has(p.id)&&!se.rounds.some(r=>r.dq.includes(p.id))).map(p=>p.id)};
+  const gtOrder=()=>{const s=GT.st,left=s.roster.filter(i=>!s.out.includes(i));return left.length===1?[left[0],...s.out.slice().reverse()]:null};
+  function gtBO(){
+    const s=GT.st,setup=s.phase==='idle'||(s.phase==='lap'&&!s.out.length),all=[...D.players.map(p=>p.id),...s.guests.map(g=>g.id)];
+    const ord_=gtOrder();
+    const k=JSON.stringify([setup,s.roster,s.out,s.guests,GT.copied]);
+    if($('gtBO').dataset.k===k)return;$('gtBO').dataset.k=k;
+    $('gtBOt').textContent=setup?"Who's playing?":ord_?'Result':'Bust-outs';
+    $('gtTip').textContent=setup?'Tap to add or remove players. Add any one-night players below.':ord_?'':'Tap a player when they’re knocked out.';
+    $('gtGuest').hidden=!setup;
+    $('gtBOList').innerHTML=setup
+      ?all.sort((a,b)=>gName(a).localeCompare(gName(b))).map(id=>`<button type="button" data-a="pick" data-id="${esc(id)}" class="${s.roster.includes(id)?'in':''}">${esc(gName(id))}${P[id]?'':' <small>guest</small>'}</button>`).join('')
+      :ord_?'':s.roster.filter(i=>!s.out.includes(i)).sort((a,b)=>gName(a).localeCompare(gName(b))).map(id=>`<button type="button" class="bust" data-a="bust" data-id="${esc(id)}">${esc(gName(id))}</button>`).join('');
+    const n=s.roster.length;
+    $('gtWin').hidden=!ord_;if(ord_)$('gtWin').textContent=`🏆 ${gFull(ord_[0])} wins`;
+    $('gtOut').innerHTML=s.out.map((id,j)=>`<li><b>${ord(n-j)}</b><span>${esc(gFull(id))}</span></li>`).reverse().join('');
+    $('gtBOAct').innerHTML=(s.out.length?'<button type="button" data-a="undo">↶ Undo last bust</button>':'')+(ord_?`<button type="button" class="pri" data-a="copy">${GT.copied?'✓ Copied':'Copy results'}</button>`:'');
+  }
+  function gtDraw(){
+    if(!$('gtMain')||!gtL().length)return;
+    const L=gtL(),s=GT.st,now=Date.now();
+    if(s.phase==='run')gtAdvance(now);
+    const lv=L[s.i],nxt=nextLevel(s.i),total=L.filter(l=>l.type==='level').length;
+    const rem=s.phase==='run'?s.endsAt-now:s.phase==='paused'?s.left:lv?.mins*60000;
+    if(s.phase==='run'&&!s.warned&&rem<=60000&&rem>0){s.warned=true;beep(1,660);gtSave()}
+    let status,main;
+    if(s.phase==='idle'){status='Ready';main=`<div class="bl"><small>Level 1</small>${nf(L[0].sb)} / ${nf(L[0].bb)}</div><p class="post">Starting stack <b>${nf(D.timer.stack)}</b> each</p><button type="button" class="big" data-a="start">Start game</button>`}
+    else if(s.phase==='lap'){status='First lap';main=`<div class="bl"><small>Level 1 · ${esc(D.timer.lap||'')}</small>${nf(L[0].sb)} / ${nf(L[0].bb)}</div><p class="post">Post: SB <b>${esc(L[0].postSb)}</b> · BB <b>${esc(L[0].postBb)}</b></p>${minR(L[0])}<button type="button" class="big" data-a="begin">Begin timer</button>`}
+    else if(lv.type==='break'){status=s.phase==='paused'?'Break · paused':'Break';main=`<div class="clock">${fmt(rem)}</div><div class="brk">Break</div><p class="note">${esc(lv.note||'')}</p>${nxt?`<p class="nx">Back to <b>${nf(nxt.sb)} / ${nf(nxt.bb)}</b></p>`:''}`}
+    else{const fin=s.phase==='final';status=fin?`Level ${levelNo(s.i)} · final level`:`Level ${levelNo(s.i)} of ${total}${s.phase==='paused'?' · paused':''}`;
+      main=`${fin?'<div class="clock">∞</div>':`<div class="clock${rem<=60000?' warn':''}">${fmt(rem)}</div>`}<div class="bl">${nf(lv.sb)} / ${nf(lv.bb)}</div><p class="post">Post: SB <b>${esc(lv.postSb)}</b> · BB <b>${esc(lv.postBb)}</b></p>${minR(lv)}${!fin&&lv?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,100-rem/(lv.mins*600))).toFixed(1)}%"></i></div>`:''}${fin?'<p class="nx">Blinds stay here until there’s a winner.</p>':nxt?`<p class="nx">Next: <b>${nf(nxt.sb)} / ${nf(nxt.bb)}</b>${L[s.i+1]?.type==='break'?' after the break':''}</p>`:'<p class="nx">Final level next.</p>'}`}
+    $('gtStatus').textContent=status;
+    if($('gtMain').dataset.k!==s.phase+s.i||!$('gtMain').querySelector('.clock')){$('gtMain').innerHTML=main;$('gtMain').dataset.k=s.phase+s.i}
+    else{const c=$('gtMain').querySelector('.clock');if(c&&s.phase!=='final'){c.textContent=fmt(rem);c.classList.toggle('warn',lv.type==='level'&&rem<=60000)}const b=$('gtMain').querySelector('.bar i');if(b)b.style.width=Math.min(100,Math.max(0,100-rem/(lv.mins*600))).toFixed(1)+'%'}
+    const live=s.phase==='run'||s.phase==='paused'||s.phase==='final';
+    const ck=s.phase+'|'+s.i+'|'+GT.sound+'|'+GT.arm;
+    if($('gtCtl').dataset.k!==ck){$('gtCtl').dataset.k=ck;
+      $('gtCtl').innerHTML=live?`<button type="button" data-a="prev" ${s.i?'':'disabled'} aria-label="Previous level">⏮ Level</button><button type="button" data-a="minus" ${s.phase==='final'?'disabled':''}>−1 min</button><button type="button" class="pri" data-a="${s.phase==='paused'?'resume':'pause'}" ${s.phase==='final'?'disabled':''}>${s.phase==='paused'?'▶ Resume':'❚❚ Pause'}</button><button type="button" data-a="plus" ${s.phase==='final'?'disabled':''}>+1 min</button><button type="button" data-a="next" ${s.i<L.length-1?'':'disabled'} aria-label="Next level">Level ⏭</button><button type="button" data-a="sound">${GT.sound?'🔔 Sound on':'🔕 Sound off'}</button><button type="button" data-a="full">⛶ Fullscreen</button><button type="button" data-a="reset" class="${GT.arm?'arm':''}">${GT.arm?'Tap again to reset':'Reset'}</button>`
+        :`<button type="button" data-a="sound">${GT.sound?'🔔 Sound on':'🔕 Sound off'}</button><button type="button" data-a="full">⛶ Fullscreen</button>${s.phase==='lap'?`<button type="button" data-a="reset" class="${GT.arm?'arm':''}">${GT.arm?'Tap again to reset':'Reset'}</button>`:''}`}
+    gtBO();
+    const inN=s.roster.length,leftN=inN-s.out.length;
+    $('gtIn').textContent=inN;$('gtLeft').textContent=leftN;
+    const avg=Math.round(Math.max(1,inN)*D.timer.stack/Math.max(1,leftN));$('gtAvgV').textContent=nf(avg);{const r=avg/curBB();$('gtAvgBB').textContent=r<10?r.toFixed(1):Math.round(r)}
+  }
+  function gtTable(){
+    if(!$('gtTable')||!gtL().length)return;
+    $('gtLapNote').textContent=`${D.timer.lap} Starting stack ${nf(D.timer.stack)}. Times count from when the timer begins. The minimum raise is the big blind, so pre-flop a raise must be to at least double the big blind; any re-raise must be at least the size of the last raise.`;
+    let t=0;$('gtTable').innerHTML=gtL().map(l=>{const st=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;t+=l.mins;
+      return l.type==='break'?`<tr class="brk"><td>Break</td><td colspan="4">${esc(l.note||'')}</td><td>${l.mins} min</td><td>${st}</td></tr>`
+      :`<tr><td><b>${gtL().slice(0,gtL().indexOf(l)+1).filter(x=>x.type==='level').length}</b></td><td><b>${nf(l.sb)} / ${nf(l.bb)}</b></td><td>${esc(l.postSb)}</td><td>${esc(l.postBb)}</td><td>${nf(l.bb)}</td><td>${l.mins} min</td><td>${st}</td></tr>`}).join('');
+  }
+  const gtCopyFallback=t=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch{}ta.remove()};
+  $('gtGuestName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('gtBox').querySelector('[data-a=guest]').click()}});
+  $('gtTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;for(const t of $('gtTabs').children){const on=t===b;t.setAttribute('aria-selected',on);$('gtp-'+t.dataset.p).hidden=!on}});
+  $('gtBox').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,s=GT.st,L=gtL(),now=Date.now();
+    if(a!=='reset')GT.arm=0;
+    if(a==='start'){s.phase='lap';s.i=0;beep(1,880)}
+    else if(a==='begin'){s.phase='run';s.i=0;s.endsAt=now+L[0].mins*60000;s.warned=false;beep(2,988);wake(true)}
+    else if(a==='pause'){s.left=Math.max(0,s.endsAt-now);s.phase='paused';wake(false)}
+    else if(a==='resume'){s.endsAt=now+s.left;s.phase='run';wake(true)}
+    else if(a==='plus'||a==='minus'){const d=a==='plus'?60000:-60000;if(s.phase==='run')s.endsAt=Math.max(now+1000,s.endsAt+d);else if(s.phase==='paused')s.left=Math.max(1000,s.left+d);s.warned=(s.phase==='run'?s.endsAt-now:s.left)<=60000}
+    else if(a==='prev'||a==='next'){const j=Math.min(L.length-1,Math.max(0,s.i+(a==='next'?1:-1)));s.i=j;s.warned=false;const ms=L[j].mins*60000;if(s.phase==='paused')s.left=ms;else{s.phase='run';s.endsAt=now+ms;wake(true)}}
+    else if(a==='sound'){GT.sound=!GT.sound;if(GT.sound)beep(1,880)}
+    else if(a==='full'){const el=$('gtBox');try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.()}catch{}}
+    else if(a==='reset'){if(!GT.arm){GT.arm=1;gtDraw();return}GT.arm=0;GT.copied=0;Object.assign(s,{phase:'idle',i:0,endsAt:0,left:0,warned:false,out:[]});wake(false)}
+    else if(a==='pick'){const id=b.dataset.id;s.roster=s.roster.includes(id)?s.roster.filter(x=>x!==id):[...s.roster,id]}
+    else if(a==='guest'){const v=$('gtGuestName').value.trim().slice(0,20);if(!v)return;const id='g'+Date.now().toString(36);s.guests.push({id,name:v});s.roster.push(id);$('gtGuestName').value=''}
+    else if(a==='bust'){const id=b.dataset.id;if(s.roster.includes(id)&&!s.out.includes(id)&&s.roster.length-s.out.length>1){s.out.push(id);beep(1,523)}GT.copied=0}
+    else if(a==='undo'){s.out.pop();GT.copied=0}
+    else if(a==='copy'){const o=gtOrder();if(!o)return;const L=gtL();const txt=`WPC game night · ${new Date().toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}\n`+o.map((id,j)=>`${ord(j+1)} ${gFull(id)}`).join('\n');
+      const done=()=>{GT.copied=1;gtDraw()};
+      try{navigator.clipboard.writeText(txt).then(done,()=>{gtCopyFallback(txt);done()})}catch{gtCopyFallback(txt);done()}return}
+    gtSave();$('gtMain').dataset.k='';gtDraw()});
+  setInterval(()=>{if(GT.ready&&!$('v-game-day-timer').hidden)gtDraw()},250);
+  setInterval(()=>{if(GT.ready&&GT.st.phase==='run'&&$('v-game-day-timer').hidden)gtAdvance(Date.now())},1000);
+
   // keep unsaved admin entries across page updates
   const hot=self.claude?.hot;
   hot?.snapshot?.(()=>({tab:ad.tab,drafts:ad.drafts}));

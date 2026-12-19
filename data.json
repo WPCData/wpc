@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "players": [
   {
    "id": "ed",
@@ -875,7 +875,7 @@
    }
   ]
  },
- "version": "1.4.0",
+ "version": "1.4.1",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -1303,6 +1303,110 @@
       "prev": null
      }
     ]
+   }
+  ]
+ },
+ "timer": {
+  "stack": 100000,
+  "lap": "Deal one full lap at Level 1 blinds, then begin the timer.",
+  "levels": [
+   {
+    "type": "level",
+    "sb": 500,
+    "bb": 1000,
+    "mins": 20,
+    "postSb": "500",
+    "postBb": "1,000"
+   },
+   {
+    "type": "level",
+    "sb": 800,
+    "bb": 1600,
+    "mins": 20,
+    "postSb": "500 + 3×100",
+    "postBb": "1,000 + 500 + 100"
+   },
+   {
+    "type": "level",
+    "sb": 1200,
+    "bb": 2400,
+    "mins": 20,
+    "postSb": "1,000 + 2×100",
+    "postBb": "2×1,000 + 4×100"
+   },
+   {
+    "type": "level",
+    "sb": 2000,
+    "bb": 4000,
+    "mins": 20,
+    "postSb": "2×1,000",
+    "postBb": "4×1,000"
+   },
+   {
+    "type": "break",
+    "mins": 6,
+    "note": "Colour up the 100s into 500s"
+   },
+   {
+    "type": "level",
+    "sb": 3000,
+    "bb": 6000,
+    "mins": 20,
+    "postSb": "3×1,000",
+    "postBb": "5,000 + 1,000"
+   },
+   {
+    "type": "level",
+    "sb": 5000,
+    "bb": 10000,
+    "mins": 20,
+    "postSb": "5,000",
+    "postBb": "10,000"
+   },
+   {
+    "type": "level",
+    "sb": 8000,
+    "bb": 16000,
+    "mins": 20,
+    "postSb": "5,000 + 3×1,000",
+    "postBb": "10,000 + 5,000 + 1,000"
+   },
+   {
+    "type": "break",
+    "mins": 6,
+    "note": "Colour up the 500s into 1,000s"
+   },
+   {
+    "type": "level",
+    "sb": 12000,
+    "bb": 24000,
+    "mins": 20,
+    "postSb": "10,000 + 2×1,000",
+    "postBb": "2×10,000 + 4×1,000"
+   },
+   {
+    "type": "level",
+    "sb": 20000,
+    "bb": 40000,
+    "mins": 20,
+    "postSb": "2×10,000",
+    "postBb": "25,000 + 10,000 + 5,000"
+   },
+   {
+    "type": "level",
+    "sb": 30000,
+    "bb": 60000,
+    "mins": 20,
+    "postSb": "25,000 + 5,000",
+    "postBb": "2×25,000 + 10,000"
+   },
+   {
+    "type": "level",
+    "sb": 50000,
+    "bb": 100000,
+    "mins": 20,
+    "postSb": "2×25,000",
+    "postBb": "4×25,000"
    }
   ]
  }
