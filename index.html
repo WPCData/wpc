@@ -6,7 +6,7 @@
 <title>World Poker Championship</title>
 <meta name="claude:search" content="The home site for the World Poker Championship (WPC), a poker league among friends, established 2024. A felt-green site with the WPC banner logo and a menu to the current season, championship history with past seasons and records, a League page listing players and rules, and The Board. Works like a league hub, ladder or tournament tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,800;0,6..96,900;1,6..96,500;1,6..96,700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,800;0,6..96,900;1,6..96,500;1,6..96,700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--felt:#2b2517;--felt2:#050505;--bg:light-dark(#f4efe3,#0b0a08);--card:light-dark(#fffdf7,#16140f);--ink:light-dark(#1b170f,#f1ead8);--mute:light-dark(#6e6553,#a99f8a);--line:light-dark(#e2d8c2,#2d2819);--red:#c8102e;--navy:light-dark(#1b170f,#e0bd6c);--gold:light-dark(#9c7219,#d9b45a);--goldb:#d9b45a;--cream:#e8dfc8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -81,7 +81,7 @@ nav a,nav button{white-space:nowrap}
 </div>
 <div class="wrap">
   <div class="tiles">
-    <a class="tile" href="#current-season"><span class="suit r">♥</span><div><h2>Current Season</h2><p>This season's rounds, results and ladder.</p></div></a>
+    <a class="tile" href="#current-season"><span class="suit r">♥</span><div><h2>Current Season</h2><p>This season's rounds, ladder and ClaudeBet odds.</p></div></a>
     <a class="tile" href="#gazette"><span class="suit">✎</span><div><h2>WPC Gazette</h2><p>The monthly paper of record.</p></div></a>
     <a class="tile" href="#past-seasons"><span class="suit">♠</span><div><h2>Past Seasons</h2><p>Every completed season and its champion.</p></div></a>
     <a class="tile" href="#records"><span class="suit r">♦</span><div><h2>WPC Records</h2><p>All-time bests, wins and milestones.</p></div></a>
@@ -133,10 +133,66 @@ tr:last-child td{border-bottom:0}
   <p class="crumb"><a class="homebtn" href="#home">← Home</a> / Current Season</p>
   <h1 id="csTitle">Current Season</h1>
   <p class="lede" id="csLede"></p>
-  <h2>Ladder</h2>
-  <div id="csLadder"></div>
+  <div class="tabs cs-tabs" role="tablist" id="csTabs">
+    <button role="tab" data-p="rounds" aria-selected="true">Rounds</button>
+    <button role="tab" data-p="ladder" aria-selected="false">Ladder</button>
+    <button role="tab" data-p="bet" aria-selected="false">ClaudeBet</button>
+  </div>
+  <div class="cs-panel" id="csp-rounds">
   <h2>Rounds</h2>
   <div class="rgrid" id="csRounds"></div>
+  </div>
+  <div class="cs-panel" id="csp-ladder" hidden>
+  <h2>Ladder</h2>
+  <div id="csLadder"></div>
+  </div>
+  <div class="cs-panel" id="csp-bet" hidden>
+<style>
+.cb{margin-top:26px;border-radius:18px;overflow:hidden;background:#062e2b;color:#f4fbf9;font-family:Inter,system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.cb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;background:linear-gradient(100deg,#04211f 0%,#0a3d39 100%);border-bottom:3px solid #ff5a3c}
+.cb-logo{display:flex;align-items:center;gap:10px;font-style:italic;font-weight:900;font-size:clamp(28px,5vw,38px);letter-spacing:-.03em;line-height:1;color:#fff}
+.cb-logo .chip{width:34px;height:34px;border-radius:50%;background:#ff5a3c;box-shadow:inset 0 0 0 4px #062e2b,inset 0 0 0 7px #ffd23f;flex:none}
+.cb-logo .bet{background:#ff5a3c;color:#fff;padding:2px 10px 3px 8px;border-radius:6px;transform:skew(-8deg);display:inline-block;margin-left:2px}
+.cb-live{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ffd23f;color:#062e2b;padding:5px 10px;border-radius:99px}
+.cb-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 22px 0}
+.cb-tabs::-webkit-scrollbar{display:none}
+.cb-tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#d8f3ee;font:800 14px/1 Inter,sans-serif;font-style:italic;cursor:pointer}
+.cb-tabs button[aria-selected=true]{background:#ffd23f;border-color:#ffd23f;color:#062e2b}
+.cb-row.yn{grid-template-columns:minmax(0,1fr) auto auto}
+.cb-row.yn .who{font-size:20px;font-style:italic;font-weight:900}
+.cb-mkt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:16px 22px 6px}
+.cb-mkt h3{font-family:Inter,sans-serif;font-weight:900;font-style:italic;font-size:22px;margin:0;color:#fff;letter-spacing:-.01em}
+.cb-mkt span{font-size:13px;color:#8fd6cb;font-weight:600}
+.cb-list{list-style:none;margin:0;padding:8px 14px 14px}
+.cb-row{display:grid;grid-template-columns:28px 30px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.cb-row:last-child{border-bottom:0}
+.cb-row .n{font-weight:800;color:#8fd6cb;font-size:14px;text-align:center}
+.cb-row .flag{width:30px;height:22px;border-radius:4px}
+.cb-row .who{font-weight:800;font-size:17px;color:#fff}
+.cb-row .fav{font-size:11px;font-weight:800;letter-spacing:.06em;background:#ffd23f;color:#062e2b;border-radius:4px;padding:2px 6px;margin-left:8px;vertical-align:2px}
+.cb-row .nrnb{font-size:11px;font-weight:800;letter-spacing:.06em;border:1.5px solid #8fd6cb;color:#8fd6cb;border-radius:4px;padding:1px 5px;margin-left:8px;vertical-align:2px}
+.cb-row .mv{font-size:12px;font-weight:800;min-width:64px;text-align:right}
+.cb-row .mv.in{color:#5cf2a1}.cb-row .mv.out{color:#ff8a73}.cb-row .mv.new{color:#8fd6cb}
+.cb-odds{min-width:84px;min-height:46px;border:0;border-radius:10px;background:#ff5a3c;color:#fff;font:900 19px/1 Inter,sans-serif;letter-spacing:-.01em;cursor:pointer;box-shadow:0 3px 0 #b8341c;transition:transform .08s}
+.cb-odds:active{transform:translateY(2px);box-shadow:0 1px 0 #b8341c}
+.cb-odds.on{background:#ffd23f;color:#062e2b;box-shadow:0 3px 0 #b39100}
+.cb-slip{margin:0 22px 18px;padding:13px 16px;border-radius:12px;background:#0d4a45;font-size:14px;line-height:1.5;color:#d8f3ee}
+.cb-slip b{color:#ffd23f}
+.cb-foot{padding:12px 22px 14px;background:#04211f;font-size:13px;line-height:1.4;color:#8fd6cb;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.cb-foot strong{color:#fff;font-weight:800}
+.cb-foot .r18{flex:none;width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff}
+.cb-foot .help{margin-left:auto;font-weight:700;color:#fff}
+@media(max-width:520px){.cb-row{grid-template-columns:22px 26px minmax(0,1fr) auto;gap:8px}.cb-row .mv{display:none}.cb-row .who{font-size:16px}.cb-odds{min-width:74px}}
+</style>
+  <div class="cb">
+    <div class="cb-top"><div class="cb-logo"><span class="chip" aria-hidden="true"></span><span>Claude<span class="bet">BET</span></span></div><span class="cb-live" id="cbAsOf"></span></div>
+    <div class="cb-tabs" role="tablist" id="cbTabs"></div>
+    <div class="cb-mkt"><h3 id="cbMarket"></h3><span id="cbSub"></span></div>
+    <ol class="cb-list" id="cbList"></ol>
+    <div class="cb-slip" id="cbSlip">Tap a price to add it to your bet slip.</div>
+    <div class="cb-foot"><span class="r18" aria-label="18 plus">18+</span><span><strong>Gamble Responsibly.</strong> Prices updated after every round.</span><span class="help">Gambling Help 1800 858 858</span></div>
+  </div>
+  </div>
 </div></section>
 
 <section class="view page" id="v-gazette" hidden><div class="wrap">
@@ -269,6 +325,7 @@ tr:last-child td{border-bottom:0}
 .gfr-tbc{padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .gfr-tbc p{margin:0;color:var(--mute)}
 .gfr-tbc .pill{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
+.cs-tabs{margin-top:22px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
 .rd{padding:18px 20px}
 .rd header{all:unset;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -596,6 +653,30 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
       <h2>Final ladder</h2>${ladderHTML(s)}
       <h2>Round by round</h2><div class="rgrid">${s.rounds.map(r=>roundCard(s,r)).join('')}</div>`;
   };
+  $('csTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;for(const t of $('csTabs').children){const on=t===b;t.setAttribute('aria-selected',on);$('csp-'+t.dataset.p).hidden=!on}});
+  let cbKey=null;
+  const fp=p=>'$'+Number(p).toFixed(2);
+  const cbMarket=()=>{const M=D.claudebet?.markets||[];return M.find(m=>m.key===cbKey)||M[0]};
+  function drawBet(){
+    const CB=D.claudebet;if(!CB?.markets)return;
+    const cur=D.seasons.find(s=>s.status!=='complete')||D.seasons.at(-1);
+    const m=cbMarket();cbKey=m.key;
+    $('cbAsOf').textContent=CB.asOf||'';
+    $('cbTabs').innerHTML=CB.markets.map(x=>`<button role="tab" data-k="${esc(x.key)}" aria-selected="${x.key===m.key}">${esc(x.tab)}</button>`).join('');
+    $('cbMarket').textContent=m.title||'';$('cbSub').textContent=m.sub||'';
+    const rows=m.yesno?m.odds:m.odds.slice().sort((a,b)=>a.price-b.price);
+    const mvT=x=>x.prev==null?'<span class="mv new">Opening</span>':x.price<x.prev?'<span class="mv in">▼ Firming</span>':x.price>x.prev?'<span class="mv out">▲ Drifting</span>':'<span class="mv new">–</span>';
+    $('cbList').innerHTML=rows.map((x,i)=>m.yesno
+      ?`<li class="cb-row yn"><span class="who">${esc(x.label)}</span>${mvT(x)}<button class="cb-odds" data-id="${esc(x.id)}" aria-label="${esc(x.label)} at ${fp(x.price)}">${fp(x.price)}</button></li>`
+      :`<li class="cb-row"><span class="n">${i+1}</span>${flagImg(flagOf(cur,x.id))}<span class="who">${esc(P[x.id]?.fullName||x.id)}${i===0?'<span class="fav">FAV</span>':''}${x.tag?`<span class="nrnb" title="Non-runner, no bet: void if he doesn't take part">${esc(x.tag)}</span>`:''}</span>${mvT(x)}<button class="cb-odds" data-id="${esc(x.id)}" aria-label="${esc(P[x.id]?.fullName||x.id)} at ${fp(x.price)}">${fp(x.price)}</button></li>`).join('');
+    $('cbSlip').textContent='Tap a price to add it to your bet slip.';
+  }
+  $('cbTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;cbKey=b.dataset.k;drawBet()});
+  $('cbList').addEventListener('click',e=>{const b=e.target.closest('.cb-odds');if(!b)return;const on=!b.classList.contains('on');$('cbList').querySelectorAll('.cb-odds.on').forEach(x=>x.classList.remove('on'));const slip=$('cbSlip');
+    if(!on){slip.textContent='Tap a price to add it to your bet slip.';return}
+    b.classList.add('on');const m=cbMarket(),x=m.odds.find(o=>o.id===b.dataset.id);const ret=(10*x.price).toFixed(2);
+    const pick=m.yesno?`<b>${esc(x.label)}</b>, ${esc(m.title.replace(/\?$/,'').replace(/^Will there be/,'there will'+(x.id==='yes'?'':' not')+' be'))}`:`<b>${esc(P[x.id].fullName)}</b>: ${esc(m.key==='champion'?'to win the '+(D.trophy||'Jenkin Cup'):m.key==='ladder'?'to finish top of the ladder':'to pay for the engraving')}`;
+    slip.innerHTML=`Bet slip: ${pick} @ <b>${fp(x.price)}</b>. $10 returns <b>$${ret}</b>.${x.tag==='NRNB'?' Void if he doesn\'t take part.':''}`});
   $('lgTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;for(const t of $('lgTabs').children){const on=t===b;t.setAttribute('aria-selected',on);$('lgp-'+t.dataset.p).hidden=!on}});
   $('psTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-y]');if(b){sel=+b.dataset.y;drawPast()}});
   $('psTabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const past=D.seasons.filter(s=>s.status==='complete').reverse();const i=past.findIndex(x=>x.year===sel)+(e.key==='ArrowRight'?1:-1);if(past[i]){sel=past[i].year;drawPast();$('psTabs').querySelector('[aria-selected=true]').focus()}});
@@ -618,6 +699,10 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     $('csLede').textContent=live?'':'The new season hasn\'t started yet. Dates and venues will appear as they are locked in.';
     $('csLadder').innerHTML=live?ladderHTML(cur):'<div class="box cs-empty">The ladder appears after Round 1.</div>';
     $('csRounds').innerHTML=cur.rounds.map(r=>roundCard(cur,r)).join('')+gfCard(cur);
+
+    // claudebet
+    drawBet();
+
 
     // settings: players
     const st={};

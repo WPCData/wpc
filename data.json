@@ -875,7 +875,7 @@
    }
   ]
  },
- "version": "1.3.8",
+ "version": "1.3.9",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -1143,5 +1143,167 @@
   }
  ],
  "gazetteEditor": "harry",
- "trophy": "Jenkin Cup"
+ "trophy": "Jenkin Cup",
+ "claudebet": {
+  "season": 2027,
+  "asOf": "Pre Round 1",
+  "markets": [
+   {
+    "key": "champion",
+    "tab": "Champion",
+    "title": "2027 Jenkin Cup winner",
+    "sub": "Outright · Grand Final winner",
+    "odds": [
+     {
+      "id": "jye",
+      "price": 4.5,
+      "prev": null
+     },
+     {
+      "id": "baden",
+      "price": 5.0,
+      "prev": null
+     },
+     {
+      "id": "harry",
+      "price": 5.5,
+      "prev": null
+     },
+     {
+      "id": "ben",
+      "price": 6.0,
+      "prev": null
+     },
+     {
+      "id": "ed",
+      "price": 7.0,
+      "prev": null
+     },
+     {
+      "id": "sam",
+      "price": 8.0,
+      "prev": null
+     },
+     {
+      "id": "owen",
+      "price": 15.0,
+      "prev": null
+     },
+     {
+      "id": "ryan",
+      "price": 34.0,
+      "prev": null,
+      "tag": "NRNB"
+     }
+    ]
+   },
+   {
+    "key": "ladder",
+    "tab": "Top of the ladder",
+    "title": "2027 minor premiership",
+    "sub": "Finish top of the regular-season ladder",
+    "odds": [
+     {
+      "id": "ed",
+      "price": 3.8,
+      "prev": null
+     },
+     {
+      "id": "sam",
+      "price": 4.8,
+      "prev": null
+     },
+     {
+      "id": "baden",
+      "price": 6.0,
+      "prev": null
+     },
+     {
+      "id": "ben",
+      "price": 7.0,
+      "prev": null
+     },
+     {
+      "id": "harry",
+      "price": 8.0,
+      "prev": null
+     },
+     {
+      "id": "jye",
+      "price": 10.0,
+      "prev": null
+     },
+     {
+      "id": "owen",
+      "price": 11.0,
+      "prev": null
+     }
+    ]
+   },
+   {
+    "key": "engraving",
+    "tab": "Engraving",
+    "title": "To pay for the engraving",
+    "sub": "Finish last on the 2027 ladder",
+    "odds": [
+     {
+      "id": "owen",
+      "price": 2.75,
+      "prev": null
+     },
+     {
+      "id": "jye",
+      "price": 4.5,
+      "prev": null
+     },
+     {
+      "id": "baden",
+      "price": 6.0,
+      "prev": null
+     },
+     {
+      "id": "harry",
+      "price": 7.0,
+      "prev": null
+     },
+     {
+      "id": "ben",
+      "price": 9.0,
+      "prev": null
+     },
+     {
+      "id": "sam",
+      "price": 11.0,
+      "prev": null
+     },
+     {
+      "id": "ed",
+      "price": 21.0,
+      "prev": null
+     }
+    ]
+   },
+   {
+    "key": "royal",
+    "tab": "Royal flush",
+    "title": "Will there be a royal flush in 2027?",
+    "sub": "Any WPC round or the Grand Final",
+    "yesno": true,
+    "odds": [
+     {
+      "id": "no",
+      "label": "No",
+      "price": 1.01,
+      "prev": null
+     },
+     {
+      "id": "yes",
+      "label": "Yes",
+      "price": 12.0,
+      "prev": null
+     }
+    ]
+   }
+  ]
+ }
 }
