@@ -236,7 +236,15 @@
      "harry",
      "owen"
     ],
-    "placings": null
+    "placings": [
+     "jye",
+     "ben",
+     "harry",
+     "ed",
+     "ryan",
+     "sam",
+     "owen"
+    ]
    },
    "finalLadder": [
     "jye",
@@ -793,7 +801,7 @@
    },
    {
     "id": "jye",
-    "prev": 5,
+    "prev": 2,
     "tag": "Big-game player",
     "blurb": "On the podium in every Grand Final played: champion in 2024, 2nd in 2025, 3rd in 2026. The regular season hasn't been kind since (7th and 5th on the ladder), but when the stacks get deep, Jye shows up. Second on the money list with $865."
    },
@@ -801,37 +809,37 @@
     "id": "harry",
     "prev": 3,
     "tag": "Reigning champion",
-    "blurb": "Went from 6th on the 2026 ladder to winning the Grand Final, a year after finishing last in the 2025 decider. Feast or famine on the big day, but he's holding the trophy. $860 in career winnings."
-   },
-   {
-    "id": "ed",
-    "prev": 2,
-    "tag": "Best player without a ring",
-    "blurb": "Most points (20), most wins (5), a top-3 ladder finish every single season and the only royal flush on record. But 4th in both the 2025 and 2026 Grand Finals tells the story: the regular-season king hasn't cracked the big day yet."
+    "blurb": "3rd in the 2024 Grand Final, last in 2025, then champion in 2026 after finishing 6th on the ladder. Feast or famine on the big day, but he's holding the trophy. $860 in career winnings."
    },
    {
     "id": "ben",
-    "prev": 6,
-    "tag": "Knocking on the door",
-    "blurb": "The best Grand Final record without a title: 3rd in 2025, then 2nd in 2026. Add 4th on the ladder two years running and three round wins, and Mr Reliable is one big night away."
+    "prev": 5,
+    "tag": "Always on the podium",
+    "blurb": "On the Grand Final podium all three years (2nd, 3rd, 2nd) without ever taking the title. Add 4th on the ladder two years running and three round wins, and Mr Reliable is one big night away from the trophy."
+   },
+   {
+    "id": "ed",
+    "prev": 4,
+    "tag": "Best player without a ring",
+    "blurb": "Most points (20), most wins (5), a top-3 ladder finish every single season and the only royal flush on record. But 4th in all three Grand Finals tells the story: the regular-season king can't crack the big day."
    },
    {
     "id": "sam",
-    "prev": 4,
+    "prev": 6,
     "tag": "Regular-season sniper",
-    "blurb": "Highest points per game in WPC history (1.13), four round wins and runner-up on the 2026 ladder. But the Grand Finals have been a different story: 5th in 2025 and 6th in 2026. Elite until the big day."
+    "blurb": "Highest points per game in WPC history (1.13), four round wins and runner-up on the 2026 ladder. But the Grand Finals have been a different story: 6th, 5th, then 6th. Elite until the big day."
    },
    {
     "id": "owen",
     "prev": 7,
     "tag": "Dark horse",
-    "blurb": "Peaked as 2025 ladder runner-up, level on points with the leader. The Grand Finals haven't gone his way (6th, then 7th), but he's shown he can go on a run."
+    "blurb": "Peaked as 2025 ladder runner-up, level on points with the leader. The Grand Finals haven't gone his way (7th, 6th, 7th), but he's shown he can go on a run."
    },
    {
     "id": "ryan",
     "prev": 8,
     "tag": "The wildcard",
-    "blurb": "4th on the 2024 ladder with a round win, then a 2026 disqualification after three straight misses. Nobody knows which Ryan turns up in 2027. Maybe Ryan doesn't either."
+    "blurb": "4th on the 2024 ladder with a round win and 5th in that year's Grand Final, then a 2026 disqualification after three straight misses. Nobody knows which Ryan turns up in 2027. Maybe Ryan doesn't either."
    }
   ]
  },
@@ -867,7 +875,7 @@
    }
   ]
  },
- "version": "1.3.6",
+ "version": "1.3.7",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
