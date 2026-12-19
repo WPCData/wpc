@@ -74,7 +74,7 @@ nav a,nav button{white-space:nowrap}
     <img src="logo.jpg" alt="WPC, World Poker Championship, established 2024" width="1400" height="461">
     <p class="motto" lang="la"><em>Omnia aleae committe</em></p>
     <div class="facts">
-      <div class="fact"><small>Reigning champion</small><b id="fChamp">–</b></div>
+      <div class="fact"><small>Jenkin Cup holder</small><b id="fChamp">–</b></div>
       <div class="fact"><small>Up next</small><b id="fNext">–</b></div>
     </div>
   </div>
@@ -272,6 +272,7 @@ tr:last-child td{border-bottom:0}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
 .rd{padding:18px 20px}
 .rd header{all:unset;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rd .vet{display:inline-block;vertical-align:4px;margin-left:8px;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
 .rd h3{font-size:20px;color:var(--navy)}
 .rd .meta{color:var(--mute);font-size:14px}
 .rd ol{list-style:none;margin:12px 0 0;padding:0}
@@ -293,6 +294,11 @@ tr:last-child td{border-bottom:0}
   <h1>WPC Records</h1>
   <p class="lede" id="recLede">Career records across every WPC season. Grand Finals not included.</p>
 <style>
+.golden{margin-top:14px;padding:18px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border:1px solid color-mix(in srgb,var(--goldb) 55%,transparent)}
+.golden .gi{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 35% 30%,#f6e3a1,#c9a24a 60%,#8c6a1f);color:#1b170f;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.golden h3{font-size:18px;color:var(--gold);margin:0}
+.golden p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.golden p b{color:var(--ink)}
 .honours{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 .hon{padding:20px 22px;border-radius:16px;background:radial-gradient(ellipse at 20% 30%,var(--felt) 0%,var(--felt2) 90%);color:#fff;border:1px solid color-mix(in srgb,var(--goldb) 45%,transparent);display:flex;gap:14px;align-items:center}
 .hon .cup{font-size:40px;line-height:1}
@@ -322,8 +328,9 @@ tr:last-child td{border-bottom:0}
 .feat b{display:block;font-size:17px}
 .feat span{color:var(--mute);font-size:14px}
 </style>
-  <h2>Champions</h2>
+  <h2>Jenkin Cup winners</h2>
   <div class="honours" id="recChamps"></div>
+  <div class="golden box" id="recGolden"></div>
   <h2>Career leaderboards</h2>
   <div class="boards" id="recBoards"></div>
   <h2>Royal flushes</h2>
@@ -409,7 +416,7 @@ tr:last-child td{border-bottom:0}
   <div class="rules">
     <div class="rule box"><span class="n">♠</span><div><h3>Points each night</h3><p>The top three WPC players on the night score.</p><div class="pts"><span><b>3</b>1st</span><span><b>2</b>2nd</span><span><b>1</b>3rd</span></div></div></div>
     <div class="rule box"><span class="n">♥</span><div><h3>One-night players</h3><p>Guests can play but never score. Points go to the top three WPC players, so the best WPC player is credited with the win even if a guest finishes first.</p></div></div>
-    <div class="rule box"><span class="n">♦</span><div><h3>Did not play</h3><p>A DNP scores 0 and doesn't count as a game played. Missing three rounds in a row means disqualification for the rest of the season.</p></div></div>
+    <div class="rule box"><span class="n">♦</span><div><h3>Did not play</h3><p>A DNP scores 0 and doesn't count as a game played. Missing two rounds in a row triggers a Board review, which can mean point reductions or fines. Missing three in a row means disqualification for the rest of the season.</p></div></div>
     <div class="rule box"><span class="n">♣</span><div><h3>Ladder order</h3><p>Points, then most wins, then most 2nd and 3rd places, then most games played.</p></div></div>
     <div class="rule box"><span class="n">♠</span><div><h3>Season</h3><p>Six rounds a season. Season points set each player's starting stack for the Grand Final.</p></div></div>
     <div class="rule box"><span class="n">♥</span><div><h3>Grand Final</h3><p>The Grand Final winner is the WPC champion. Grand Finals don't count in career records.</p></div></div>
@@ -552,10 +559,11 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
   const flushesOf=(s,r)=>D.royalFlushes.filter(f=>f.year?f.year===s.year&&f.round===r.round:f.date&&f.date===r.date);
   const roundCard=(s,r)=>{
     const meta=`${esc(r.venue||'Venue TBC')} · ${esc(r.date?fmtDate(r.date):'Date TBC')}`;
-    if(!r.finish.length)return `<div class="rd box tbc"><header><h3>Round ${r.round}</h3><span class="meta">${meta}</span></header><div class="wait"><div><span>♠︎♥︎♦︎♣︎</span>Results to come</div></div></div>`;
+    const vet=r.date&&r.date.slice(5,7)==='04'?'<span class="vet">Veterans Round</span>':'';
+    if(!r.finish.length)return `<div class="rd box tbc"><header><h3>Round ${r.round}${vet}</h3><span class="meta">${meta}</span></header><div class="wait"><div><span>♠︎♥︎♦︎♣︎</span>Results to come</div></div></div>`;
     const order=r.order?.length?r.order:r.finish.map(id=>({id}));
     let k=0;
-    return `<div class="rd box"><header><h3>Round ${r.round}</h3><span class="meta">${meta}</span></header>
+    return `<div class="rd box"><header><h3>Round ${r.round}${vet}</h3><span class="meta">${meta}</span></header>
       <ol>${order.map((o,i)=>{if(o.guest)return `<li class="gst"><span class="p">${i+1}</span>${esc(o.guest)} <small>one-night</small></li>`;const j=k++;return `<li class="${['w','s','t'][j]||''}"><span class="p">${i+1}</span>${flagImg(flagOf(s,o.id),'flag sm')}${esc(nm(o.id))}${pts[j]?`<em>${pts[j]} pt${pts[j]>1?'s':''}</em>`:''}</li>`}).join('')}</ol>
       ${r.dnp.length?`<div class="out">DNP: ${r.dnp.map(id=>esc(nm(id))).join(', ')}</div>`:''}
       ${r.dq.length?`<div class="out">Disqualified: ${r.dq.map(id=>esc(nm(id))).join(', ')}</div>`:''}
@@ -582,7 +590,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     const s=past.find(x=>x.year===sel),gf=s.grandFinal;
     $('psTabs').innerHTML=past.map(x=>`<button role="tab" aria-selected="${x.year===sel}" data-y="${x.year}">${x.year}</button>`).join('');
     $('psBody').innerHTML=`
-      <div class="champ"><span class="cup" aria-hidden="true">🏆</span><div><small>Season ${s.season} · ${s.year} champion</small><strong>${esc(P[gf.winner].fullName)}</strong></div>
+      <div class="champ"><span class="cup" aria-hidden="true">🏆</span><div><small>Season ${s.season} · ${s.year} · Jenkin Cup winner</small><strong>${esc(P[gf.winner].fullName)}</strong></div>
         <div class="gf">Grand Final<br>${esc(gf.venue||'TBC')} · ${esc(fmtDate(gf.date))}</div></div>
       <h2>Grand Final result</h2>${gfResultHTML(s)}
       <h2>Final ladder</h2>${ladderHTML(s)}
@@ -711,6 +719,12 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
       return `<div class="board box"><h3>${esc(title)}</h3>${note?`<p class="note">${esc(note)}</p>`:''}<ol>${rs.map(r=>`<li class="${r.rk===1?'lead':''}"><span class="rk">${r.rk}</span>${flagImg(flagOf(cur,r.id))}<span class="nm">${esc(P[r.id].fullName)}</span><span class="v${r.v<0?' neg':''}">${esc(fmt(r.v))}</span><span class="bar"><i class="${r.v<0?'neg':''}" style="width:${(Math.abs(r.v)/max*100).toFixed(1)}%"></i></span></li>`).join('')}</ol></div>`;
     };
     $('recChamps').innerHTML=done.slice().reverse().map(s=>`<div class="hon"><span class="cup" aria-hidden="true">🏆</span><div><small>Season ${s.season} · ${s.year}</small><strong>${flagImg(flagOf(s,s.grandFinal.winner),'flag sm')}${esc(P[s.grandFinal.winner].fullName)}</strong></div></div>`).join('');
+    {
+      const rounds=s=>s.rounds.length,maxPts=s=>rounds(s)*pts[0];
+      const golden=done.filter(s=>{const w=s.grandFinal.winner;const t=rankRows(s,s.rounds,false).find(x=>x.id===w);return t&&t.pts===maxPts(s)});
+      let best=[],bv=-1;for(const s of done)for(const x of rankRows(s,s.rounds,false)){if(x.pts>bv){bv=x.pts;best=[]}if(x.pts===bv)best.push(`${P[x.id].fullName} (${s.year})`)}
+      $('recGolden').innerHTML=`<span class="gi" aria-hidden="true">★</span><div><h3>The Golden Season</h3><p>Win every round of a season, then the Grand Final, and your name goes on the Jenkin Cup in gold.</p><p>${golden.length?`<b>Achieved:</b> ${golden.map(s=>esc(P[s.grandFinal.winner].fullName)+' ('+s.year+')').join(', ')}`:`<b>Never achieved.</b> Best season so far: ${bv} of ${maxPts(done.at(-1)||{rounds:[1,2,3,4,5,6]})} points, by ${esc(best.join(' and '))}.`}</p></div>`;
+    }
     $('recBoards').innerHTML=[
       board('All-time points','',id=>c[id].pts),
       board('Wins (3pt)','Includes wins when a one-night player finished first',id=>c[id].w),

@@ -855,7 +855,7 @@
   }
  },
  "board": {
-  "intro": "Every league needs its founders. In 2024, four men started the World Poker Championship, and they still run it today. They set the rules, keep the books and make sure the cards keep getting dealt. These are the four founding fathers of the WPC.",
+  "intro": "Every league needs its founders. On Thursday 4 January 2024, in Melbourne, four men founded the Board of the World Poker Championship, and they still run it today. They set the rules, keep the books and make sure the cards keep getting dealt. These are the four founding fathers of the WPC.",
   "members": [
    {
     "id": "sam",
@@ -875,7 +875,7 @@
    }
   ]
  },
- "version": "1.3.7",
+ "version": "1.3.8",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -1142,5 +1142,6 @@
    ]
   }
  ],
- "gazetteEditor": "harry"
+ "gazetteEditor": "harry",
+ "trophy": "Jenkin Cup"
 }
