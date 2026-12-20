@@ -5,49 +5,57 @@
    "id": "ed",
    "name": "Ed",
    "fullName": "Edward R",
-   "flag": "au"
+   "flag": "au",
+   "represents": "Geelong, Australia"
   },
   {
    "id": "sam",
    "name": "Sam",
    "fullName": "Sam K",
-   "flag": "lb"
+   "flag": "lb",
+   "represents": "Beirut, Lebanon"
   },
   {
    "id": "owen",
    "name": "Owen",
    "fullName": "Owen D",
-   "flag": "au"
+   "flag": "au",
+   "represents": "Melbourne, Australia"
   },
   {
    "id": "ben",
    "name": "Ben",
    "fullName": "Ben M",
-   "flag": "tas"
+   "flag": "tas",
+   "represents": "Somewhere in Tasmania"
   },
   {
    "id": "harry",
    "name": "Harry",
    "fullName": "Harry C",
-   "flag": "au"
+   "flag": "au",
+   "represents": "Melbourne, Australia"
   },
   {
    "id": "baden",
    "name": "Baden",
    "fullName": "Baden P",
-   "flag": "au"
+   "flag": "au",
+   "represents": "Sydney, Australia"
   },
   {
    "id": "ryan",
    "name": "Ryan",
    "fullName": "Ryan A",
-   "flag": "lk"
+   "flag": "lk",
+   "represents": "Baghdad, Sri Lanka"
   },
   {
    "id": "jye",
    "name": "Jye",
    "fullName": "Jye J",
-   "flag": "au"
+   "flag": "au",
+   "represents": "Ballarat, Australia"
   }
  ],
  "scoring": {
@@ -888,7 +896,7 @@
    }
   ]
  },
- "version": "1.4.7",
+ "version": "1.4.8",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [

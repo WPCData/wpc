@@ -506,6 +506,7 @@ tr:last-child td{border-bottom:0}
 .pp-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .pp-h .flag{width:44px;height:auto;border-radius:4px}
 .pp-h h1{margin:0}
+.pp-rep{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .pp-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .pp-tags span{font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
 .pp-tags .gold{border-color:var(--gold);color:var(--gold)}
@@ -1282,7 +1283,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     const hr=Object.entries(h2h).sort((a,b)=>P[a[0]].name.localeCompare(P[b[0]].name));
     $('ppCrumb').textContent=p.fullName;
     $('ppBody').innerHTML=`
-      <div class="pp-h">${flagImg(flagOf(cur,id))}<h1>${esc(p.fullName)}</h1></div>
+      <div class="pp-h">${flagImg(flagOf(cur,id))}<div><h1>${esc(p.fullName)}</h1>${p.represents?`<p class="pp-rep">Representing ${esc(p.represents)}</p>`:''}</div></div>
       <div class="pp-tags">${champs.length?`<span class="gold">🏆 Champion ${champs.join(', ')}</span>`:'<span>No championships yet</span>'}${pr>=0?`<span>Power ranking #${pr+1}</span>`:''}${rfs.length?`<span class="gold">Royal flush ×${rfs.length}</span>`:''}${dqY.length?`<span class="dqt">Disqualified ${dqY.join(', ')}</span>`:''}</div>
       <div class="pp-stats">
         <div><small>Games</small><b>${gp}</b></div><div><small>Wins</small><b>${w}</b></div><div><small>2nds</small><b>${s2}</b></div><div><small>3rds</small><b>${s3}</b></div>
