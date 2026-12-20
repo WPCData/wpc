@@ -56,6 +56,23 @@ pre,.scroll{overflow-x:auto}
 @keyframes imot{to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes iline{to{width:70%}}
 @keyframes ispark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+/* ---- Australia Day theme ---- */
+#intro[data-theme=australia] .rays{background:repeating-conic-gradient(from 0deg,rgba(0,132,61,0) 0deg 7deg,rgba(0,150,70,.2) 9deg,rgba(0,132,61,0) 11deg 13deg,rgba(255,205,0,.2) 15deg,rgba(255,205,0,0) 17deg 18deg)}
+#intro[data-theme=australia] .aura{background:radial-gradient(circle,rgba(255,215,60,.5) 0%,rgba(0,140,65,.28) 26%,rgba(0,90,40,.12) 44%,transparent 66%)}
+#intro .chase{position:absolute;left:0;right:0;bottom:max(54px,11vh);height:clamp(90px,17vw,170px);z-index:4;pointer-events:none}
+#intro .slog{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-family:'Barlow Condensed','Arial Narrow',Inter,sans-serif;font-style:italic;font-weight:800;font-size:clamp(19px,5.6vw,58px);line-height:1;white-space:nowrap;letter-spacing:.01em;text-transform:uppercase;color:#ffcd00;-webkit-text-stroke:2px #00843d;paint-order:stroke fill;text-shadow:0 3px 0 #00843d,0 0 24px rgba(255,205,0,.55);clip-path:inset(0 100% 0 0)}
+#intro .runner{position:absolute;bottom:0;left:0;will-change:transform}
+#intro .runner svg{display:block;width:100%;height:auto;overflow:visible}
+#intro .rc{width:clamp(80px,14vw,140px)}
+#intro .rk{width:clamp(78px,13vw,130px)}
+#intro .rc .lg1,#intro .rc .lg2{transform-box:view-box;transform-origin:62px 94px}
+#intro .rc .lg1{animation:ileg .3s ease-in-out infinite alternate}
+#intro .rc .lg2{animation:ileg .3s ease-in-out infinite alternate-reverse}
+#intro .rc .bd{animation:ibob .15s ease-in-out infinite alternate}
+@keyframes ileg{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+@keyframes ibob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+#intro .rk svg{animation:ihop .4s ease-in-out infinite}
+@keyframes ihop{0%,100%{transform:translateY(0) rotate(4deg)}50%{transform:translateY(-38%) rotate(-10deg)}}
 /* ---- Christmas theme ---- */
 #intro .flake{position:absolute;top:-4vh;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);z-index:4;pointer-events:none;animation:ifall linear infinite}
 @keyframes ifall{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),110vh)}}
@@ -64,7 +81,7 @@ pre,.scroll{overflow-x:auto}
 #intro .santa{position:absolute;left:0;top:0;width:clamp(150px,26vw,260px);z-index:5;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 10px rgba(255,220,140,.6))}
 #intro .trail{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe7a8;box-shadow:0 0 8px 2px rgba(255,210,120,.9);z-index:4;pointer-events:none;animation:itrail .9s ease-out forwards}
 @keyframes itrail{to{opacity:0;transform:translateY(14px) scale(.3)}}
-@media (prefers-reduced-motion:reduce){#intro .rays,#intro .ring,#intro .sp,#intro .flash,#intro .flake,#intro .santa,#intro .trail{display:none}#intro img,#intro .mot,#intro .aura{animation:imot .6s ease-out forwards}#intro .pile{height:14px;animation:none}}
+@media (prefers-reduced-motion:reduce){#intro .rays,#intro .ring,#intro .sp,#intro .flash,#intro .flake,#intro .santa,#intro .trail,#intro .fw,#intro .roo{display:none}#intro img,#intro .mot,#intro .aura{animation:imot .6s ease-out forwards}#intro .pile{height:14px;animation:none}}
 </style>
 <div class="rays"></div><div class="aura"></div><div class="flash"></div><div class="ring"></div>
 <div class="core"><div class="lw"><img src="logo-cut.webp" alt="" width="1100" height="347"></div><p class="mot" lang="la">Omnia aleae committe</p></div>
@@ -74,7 +91,7 @@ pre,.scroll{overflow-x:auto}
   // ===== Seasonal themes =====
   // Each theme runs automatically between its dates every year (MM-DD, inclusive). Otherwise the default plays.
   // Set THEME_OVERRIDE to a theme name (or 'default') to force one regardless of the date.
-  var THEMES=[{name:'christmas',from:'12-15',to:'01-01'}], THEME_OVERRIDE='';
+  var THEMES=[{name:'christmas',from:'12-15',to:'12-31'},{name:'australia',from:'01-26',to:'01-26'}], THEME_OVERRIDE='';
   var nd=new Date(),md=String(nd.getMonth()+1).padStart(2,'0')+'-'+String(nd.getDate()).padStart(2,'0'),THEME='default';
   for(var ti=0;ti<THEMES.length;ti++){var T=THEMES[ti];if(T.from<=T.to?(md>=T.from&&md<=T.to):(md>=T.from||md<=T.to)){THEME=T.name;break}}
   if(THEME_OVERRIDE)THEME=THEME_OVERRIDE;
@@ -128,6 +145,63 @@ pre,.scroll{overflow-x:auto}
       requestAnimationFrame(frame);
     }
   }
+  if(THEME==='australia'&&!reduce){
+    END=4600;
+    var C=document.createElement('div');C.className='chase';
+    C.innerHTML='<div class="slog">Chuck a shrimp on the barbie</div>'+
+    '<div class="runner rk"><svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg">'+
+      '<path d="M34 88 Q8 96 2 114 Q22 106 42 100Z" fill="#b5733a"/>'+
+      '<path d="M30 92 Q20 58 52 46 Q74 38 88 50 Q96 60 94 78 Q92 96 74 102 Z" fill="#c68642"/>'+
+      '<path d="M58 60 Q74 56 84 66 Q88 84 76 96 Q64 96 60 84 Z" fill="#ecc89f"/>'+
+      '<ellipse cx="62" cy="88" rx="17" ry="14" fill="#b5733a"/>'+
+      '<path d="M58 98 L62 110 L102 113 Q107 108 100 105 L78 103 L72 94Z" fill="#a0632f"/>'+
+      '<path d="M88 64 q8 2 10 8 l-3 2 q-3-5-8-6z M84 70 q8 3 9 9 l-3 1 q-2-5-7-7z" fill="#a0632f"/>'+
+      '<path d="M86 50 Q92 34 104 32 Q118 32 122 42 Q124 48 116 50 Q106 54 96 54Z" fill="#c68642"/>'+
+      '<path d="M90 36 Q84 18 92 10 Q98 22 96 34Z M98 34 Q98 14 108 8 Q110 22 102 34Z" fill="#b5733a"/><path d="M91 30 Q88 20 92 15 Q95 23 94 30Z M101 30 Q102 18 107 13 Q107 23 103 30Z" fill="#e8a3a0"/>'+
+      '<circle cx="122" cy="43" r="2.6" fill="#2a1a10"/>'+
+      '<ellipse cx="106" cy="38" rx="5" ry="5.5" fill="#fff"/><circle cx="104" cy="38" r="2.6" fill="#2a1a10"/><circle cx="103.2" cy="37" r=".9" fill="#fff"/>'+
+      '<path d="M114 48 q3 3 7 1" stroke="#2a1a10" stroke-width="1.4" fill="none"/>'+
+      '<path d="M76 30 q-4-6 0-10 M68 34 q-5-4-3-9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>'+
+    '</svg></div>'+
+    '<div class="runner rc"><svg viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">'+
+      '<g class="lg2"><path d="M55 92 h14 l-2 28 h-10z" fill="#e7e1cf"/><path d="M57 118 h10 l1 23 h9 v6 h-21z" fill="#1d1d1d"/></g>'+
+      '<g class="bd">'+
+        '<path d="M48 52 Q42 80 36 106 L50 103 L54 96 h24 L80 52 Q64 45 48 52Z" fill="#c8102e"/>'+
+        '<path d="M36 106 L50 103 L52 98 L44 99Z" fill="#fff"/>'+
+        '<path d="M52 56 L76 94 M76 56 L52 94" stroke="#fff" stroke-width="4.5"/>'+
+        '<circle cx="64" cy="75" r="3" fill="#e9c46a" stroke="#fff" stroke-width="1.2"/>'+
+        '<path d="M48 52 Q64 45 80 52 L78 58 Q64 52 50 58Z" fill="#1f3a8a"/>'+
+        '<path d="M42 86 L118 66" stroke="#7a4a24" stroke-width="5" stroke-linecap="round"/>'+
+        '<path d="M60 82 L124 64" stroke="#6b7280" stroke-width="2.4"/>'+
+        '<path d="M124 63 L140 58 L125 66Z" fill="#d1d5db" stroke="#9ca3af" stroke-width=".8"/>'+
+        '<path d="M72 58 Q84 66 84 78" stroke="#c8102e" stroke-width="9" stroke-linecap="round" fill="none"/>'+
+        '<path d="M66 60 Q90 62 100 72" stroke="#a50d25" stroke-width="8" stroke-linecap="round" fill="none"/>'+
+        '<rect x="80" y="74" width="8" height="5" rx="2" fill="#fff" transform="rotate(-15 84 76)"/>'+
+        '<circle cx="86" cy="78" r="4.4" fill="#f2c9a0"/><circle cx="102" cy="72" r="4.4" fill="#f2c9a0"/>'+
+        '<path d="M50 38 q-8 2-8 9 q4-3 8-3z" fill="#f4f4f4"/><circle cx="46" cy="47" r="3" fill="#1d1d1d"/>'+
+        '<circle cx="64" cy="38" r="11" fill="#f2c9a0"/>'+
+        '<circle cx="74" cy="40" r="3" fill="#e8a07a"/>'+
+        '<ellipse cx="68" cy="35" rx="2" ry="2.4" fill="#2a1a10"/>'+
+        '<path d="M64 31 l7-2" stroke="#2a1a10" stroke-width="1.6" stroke-linecap="round"/>'+
+        '<ellipse cx="70" cy="45" rx="3.2" ry="2.6" fill="#7a1f1f"/>'+
+        '<path d="M44 30 Q62 10 86 24 Q74 28 66 26 Q54 26 44 30Z" fill="#1d1d1d"/>'+
+        '<path d="M44 30 Q54 26 66 26 Q74 28 86 24" stroke="#e9c46a" stroke-width="1.6" fill="none"/>'+
+        '<circle cx="62" cy="20" r="2.2" fill="#e9c46a"/>'+
+      '</g>'+
+      '<g class="lg1"><path d="M57 92 h14 l-2 28 h-10z" fill="#f4f1e8"/><path d="M59 118 h10 l1 23 h9 v6 h-21z" fill="#262626"/></g>'+
+    '</svg></div>';
+    el.appendChild(C);
+    var SL=C.querySelector('.slog'),RK=C.querySelector('.rk'),RC=C.querySelector('.rc'),c0=null,CST=1050,CDUR=2700;
+    function chase(ts){
+      if(!el.isConnected)return;if(c0===null)c0=ts;var e=ts-c0-CST;
+      var W=innerWidth,t=Math.max(0,Math.min(1,e/CDUR)),gap=W<600?W*.34:W*.24;
+      var sx=-RC.offsetWidth-gap+(W+RC.offsetWidth+gap*2+RK.offsetWidth)*t;
+      RC.style.transform='translateX('+sx+'px)';RK.style.transform='translateX('+(sx+RC.offsetWidth+gap*.55)+'px)';
+      var rev=Math.max(0,Math.min(100,(sx+RC.offsetWidth*.25)/W*100));SL.style.clipPath='inset(0 '+(100-rev)+'% 0 0)';
+      if(t<1)requestAnimationFrame(chase);else{C.querySelectorAll('.runner').forEach(function(n){n.remove()});SL.style.clipPath='none'}
+    }
+    requestAnimationFrame(chase);
+  }
   var done=false;function end(){if(done)return;done=true;el.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){el.remove()},700)}
   setTimeout(end,END);
 })();
@@ -172,6 +246,19 @@ nav a,nav button{white-space:nowrap}
 .xpeek{display:none;position:absolute;left:50%;top:-14.8%;width:19%;transform:translateX(-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 html[data-theme=christmas] .xpeek{display:block}
 html[data-theme=christmas] .hlogo{margin-top:clamp(14px,4vw,34px)}
+.xbog{display:none;position:absolute;right:-1%;bottom:-24%;width:24%;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+html[data-theme=australia] .xbog{display:block}
+@media(max-width:600px){.xbog{width:30%;right:-4%;bottom:-26%}}
+.xbog .bg-tongs{transform-box:view-box;transform-origin:128px 98px;animation:bgflip 1.4s ease-in-out infinite}
+.xbog .bg-wave{transform-box:view-box;transform-origin:184px 96px;animation:bgwave 5s ease-in-out infinite}
+.xbog .bg-snags{animation:bgsizzle .5s steps(2) infinite}
+.xbog .bg-smoke circle{animation:bgsmoke 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.xbog .bg-smoke circle:nth-child(2){animation-delay:.8s}.xbog .bg-smoke circle:nth-child(3){animation-delay:1.6s}
+@keyframes bgflip{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(6deg)}}
+@keyframes bgwave{0%,50%{transform:rotate(118deg)}58%{transform:rotate(0)}63%{transform:rotate(-14deg)}68%{transform:rotate(10deg)}73%{transform:rotate(-14deg)}78%{transform:rotate(10deg)}83%{transform:rotate(0)}92%,100%{transform:rotate(118deg)}}
+@keyframes bgsizzle{0%{transform:translateY(0)}100%{transform:translateY(-.6px)}}
+@keyframes bgsmoke{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.75}100%{opacity:0;transform:translateY(-60px) scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.xbog *{animation:none!important}}
 .xpeek .pk-head{animation:pkbob 4s ease-in-out infinite;transform-origin:100px 100px}
 .xpeek .pk-eyes{animation:pklook 5s ease-in-out infinite}
 @keyframes pkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
@@ -225,7 +312,31 @@ html[data-theme=christmas] .hlogo{margin-top:clamp(14px,4vw,34px)}
 <div class="hero">
   <div class="wrap">
     <a class="powered" href="https://sbet123.web.app" target="_blank" rel="noopener">Powered by <span class="sbet-mark" aria-label="SBet"><span class="s"><i>S</i></span><span class="b">BET</span></span></a>
-    <div class="hlogo"><img src="logo.jpg" alt="WPC, World Poker Championship, established 2024" width="1400" height="461"><svg class="xpeek" viewBox="0 0 200 120" aria-hidden="true">
+    <div class="hlogo"><img src="logo.jpg" alt="WPC, World Poker Championship, established 2024" width="1400" height="461"><svg class="xbog" viewBox="0 0 220 200" aria-hidden="true">
+<g class="bg-smoke"><circle cx="50" cy="96" r="7" fill="#d6d3cc"/><circle cx="66" cy="92" r="6" fill="#d6d3cc"/><circle cx="82" cy="96" r="7" fill="#d6d3cc"/></g>
+<path d="M14 120 h96 l-6 12 h-84z" fill="#2f2f2f"/><rect x="10" y="112" width="104" height="10" rx="3" fill="#3d3d3d"/>
+<path d="M24 132 l-6 60 M100 132 l6 60 M30 160 h64" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+<g class="bg-snags"><rect x="22" y="104" width="22" height="8" rx="4" fill="#8b3a1f"/><rect x="48" y="104" width="22" height="8" rx="4" fill="#7a3119"/><rect x="74" y="104" width="22" height="8" rx="4" fill="#8b3a1f"/><path d="M26 107 h4 M52 107 h4 M78 107 h4" stroke="#5a2410" stroke-width="1.5"/></g>
+<rect x="30" y="99" width="18" height="6" rx="2" fill="#9b4a2a"/><path d="M30 101 h18" stroke="#6b2e18" stroke-width="1"/>
+<path d="M138 172 l-4 22 h-14 v-4 h8 l2-18z M172 172 l4 22 h14 v-4 h-8 l-2-18z" fill="#f2c9a0"/>
+<path d="M118 192 h18 M174 192 h18" stroke="#1f3a8a" stroke-width="4" stroke-linecap="round"/>
+<path d="M128 140 h56 l4 34 h-26 l-4-14 l-4 14 h-28z" fill="#c9a66b"/>
+<path d="M124 92 Q120 120 126 144 Q156 156 186 144 Q192 120 186 92 Q156 82 124 92Z" fill="#012169"/>
+<path d="M126 94 Q154 86 184 94" stroke="#f2c9a0" stroke-width="0" fill="none"/>
+<g><rect x="132" y="98" width="22" height="14" fill="#012169"/><path d="M132 98 L154 112 M154 98 L132 112" stroke="#fff" stroke-width="3"/><path d="M132 98 L154 112 M154 98 L132 112" stroke="#c8102e" stroke-width="1.2"/><path d="M143 98 v14 M132 105 h22" stroke="#fff" stroke-width="4"/><path d="M143 98 v14 M132 105 h22" stroke="#c8102e" stroke-width="2"/></g>
+<g fill="#fff"><circle cx="143" cy="126" r="3"/><circle cx="170" cy="104" r="2"/><circle cx="162" cy="116" r="2"/><circle cx="176" cy="118" r="2"/><circle cx="170" cy="132" r="2.2"/><circle cx="166" cy="124" r="1.2"/></g>
+<path d="M126 92 Q122 84 130 82 M186 92 Q190 84 182 82" stroke="#f2c9a0" stroke-width="8" stroke-linecap="round" fill="none"/>
+<g class="bg-tongs"><path d="M128 98 Q110 104 96 100" stroke="#f2c9a0" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="94" cy="100" r="6" fill="#f2c9a0"/><path d="M92 100 L60 104 M92 102 L62 108" stroke="#9ca3af" stroke-width="2.4" stroke-linecap="round"/></g>
+<g class="bg-wave"><path d="M184 96 Q200 80 202 58" stroke="#f2c9a0" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="202" cy="54" r="7" fill="#f2c9a0"/><rect x="196" y="36" width="12" height="18" rx="3" fill="#2e7d32"/><rect x="196" y="40" width="12" height="5" fill="#c9a66b"/></g>
+<rect x="149" y="76" width="14" height="10" fill="#f2c9a0"/>
+<path d="M136 50 Q134 82 148 88 Q140 70 144 54Z M176 50 Q180 80 166 88 Q174 70 170 54Z" fill="#e8c35a"/>
+<circle cx="156" cy="60" r="20" fill="#f2c9a0"/>
+<path d="M136 52 Q138 34 156 32 Q176 32 178 52 Q170 42 156 44 Q142 42 136 52Z" fill="#e8c35a"/>
+<path d="M138 56 h36 v6 q-2 6 -8 6 h-6 q-4 0 -4-4 q0 4 -4 4 h-6 q-6 0 -8-6z" fill="#111"/><path d="M142 58 h8 M162 58 h8" stroke="#4fc3f7" stroke-width="1.6" opacity=".8"/>
+<circle cx="156" cy="70" r="3" fill="#e8907a"/>
+<path d="M146 74 Q156 70 166 74 Q162 78 156 76 Q150 78 146 74Z" fill="#a0632f"/>
+<path d="M148 80 Q156 86 164 80" stroke="#7a1f1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg><svg class="xpeek" viewBox="0 0 200 120" aria-hidden="true">
 <g class="pk-head">
 <path d="M58 100 C58 70 76 52 100 52 C124 52 142 70 142 100 Z" fill="#f2c9a0"/>
 <path d="M62 100 C66 92 76 88 84 90 C90 84 110 84 116 90 C124 88 134 92 138 100 Z" fill="#fff"/>
