@@ -861,7 +861,7 @@
     "id": "sam",
     "titles": [
      "Chief WPC Engineer",
-     "SBet Treasurer"
+     "SBet CEO & Co Treasurer"
     ]
    },
    {
@@ -869,7 +869,8 @@
     "titles": [
      "Chief Planner",
      "Chief of Finance",
-     "Assistant to the Editor of WPC Gazette"
+     "Assistant to the Editor of WPC Gazette",
+     "SBet Co Treasurer"
     ]
    },
    {
@@ -887,7 +888,7 @@
    }
   ]
  },
- "version": "1.4.3",
+ "version": "1.4.4",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
