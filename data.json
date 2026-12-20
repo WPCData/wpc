@@ -888,7 +888,7 @@
    }
   ]
  },
- "version": "1.4.5",
+ "version": "1.4.6",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -1341,6 +1341,46 @@
    "bg": "#1c1a16",
    "fg": "#f1ead8",
    "accent": "#d9b45a"
+  },
+  {
+   "brand": "Rent-a-Bum",
+   "tag": "Staffing",
+   "head": "Short a player? Hire a one-night bum.",
+   "body": "Scores zero points. Takes your money home anyway.",
+   "cta": "Book a bum",
+   "bg": "#fff3d6",
+   "fg": "#3a2a00",
+   "accent": "#e07b00"
+  },
+  {
+   "brand": "Former Champions Anonymous",
+   "tag": "Support group",
+   "head": "Peaked in 2024? You're not alone.",
+   "body": "Meets Tuesdays. Jye runs the group.",
+   "cta": "Find a meeting",
+   "bg": "#e9eef2",
+   "fg": "#1d2b36",
+   "accent": "#3f6e8c"
+  },
+  {
+   "brand": "Regular Season Specialists",
+   "tag": "Coaching",
+   "head": "Dominate March to November. Disappear in December.",
+   "body": "Ask Sam how.",
+   "cta": "Learn the method",
+   "bg": "#14213d",
+   "fg": "#f5f5f5",
+   "accent": "#fca311"
+  },
+  {
+   "brand": "The Bunker Real Estate",
+   "tag": "For lease",
+   "head": "Retro poker room, original features.",
+   "body": "Natural light not included.",
+   "cta": "Inspect now",
+   "bg": "#2f2f2f",
+   "fg": "#eeeeee",
+   "accent": "#d71920"
   }
  ]
 }

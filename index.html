@@ -1148,7 +1148,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
       <button type="button" class="cta" style="background:${esc(a.accent||'#ffcc00')};color:${esc(a.bg||'#111')}">${esc(a.cta||'Learn more')}</button>
       <span class="x" aria-hidden="true">✕</span><span class="adtag">Ad <i>i</i></span><span class="fake">Nice try. This ad is not real.</span></div>`).join('');
     adI=0;clearInterval(adT);
-    if(A.length>1)adT=setInterval(()=>{if(document.hidden||bar.matches(':hover'))return;const n=bar.children;n[adI].classList.remove('on','peek');n[adI].setAttribute('aria-hidden','true');adI=(adI+1)%n.length;n[adI].classList.add('on');n[adI].setAttribute('aria-hidden','false')},7000);
+    if(A.length>1)adT=setInterval(()=>{if(document.hidden||bar.matches(':hover'))return;const n=bar.children;n[adI].classList.remove('on','peek');n[adI].setAttribute('aria-hidden','true');adI=(adI+1)%n.length;n[adI].classList.add('on');n[adI].setAttribute('aria-hidden','false')},10000);
   }
   document.addEventListener('click',e=>{const c=e.target.closest('.ad .cta,.ad .x');if(!c)return;const ad=c.closest('.ad');ad.classList.add('peek');setTimeout(()=>ad.classList.remove('peek'),2200)});
 
