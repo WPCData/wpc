@@ -859,23 +859,35 @@
   "members": [
    {
     "id": "sam",
-    "title": "Chief WPC Engineer"
+    "titles": [
+     "Chief WPC Engineer",
+     "SBet Treasurer"
+    ]
    },
    {
     "id": "ed",
-    "title": "Chief Planner and Deputy Engineer"
+    "titles": [
+     "Chief Planner",
+     "Chief of Finance",
+     "Assistant to the Editor of WPC Gazette"
+    ]
    },
    {
     "id": "harry",
-    "title": "Head of Strategy and Marketing"
+    "titles": [
+     "Head of Strategy and Marketing",
+     "Chief Editor of the WPC Gazette"
+    ]
    },
    {
     "id": "owen",
-    "title": "Administration and Beers"
+    "titles": [
+     "Administration and Beers"
+    ]
    }
   ]
  },
- "version": "1.4.2",
+ "version": "1.4.3",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
