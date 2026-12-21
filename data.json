@@ -896,15 +896,25 @@
    }
   ]
  },
- "version": "1.5.1",
+ "version": "1.5.2",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
    {
     "name": "3rd Annual Summer Cash Cup",
-    "when": "January 2027",
+    "when": null,
     "venue": "Diaz Drive",
-    "date": null
+    "date": "2027-01-09",
+    "logo": "summer",
+    "sponsor": "SBet"
+   },
+   {
+    "name": "2nd Annual Winter Cash Carnival",
+    "when": "Q3 2027",
+    "venue": null,
+    "date": null,
+    "logo": "winter",
+    "sponsor": "SBet"
    }
   ]
  },
