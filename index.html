@@ -371,8 +371,7 @@ html[data-theme=australia] .xbog{display:block}
     <a class="tile" href="#current-season"><span class="suit r">♥</span><div><h2>Current Season</h2><p>This season's rounds and ladder.</p></div></a>
     <a class="tile sbet" href="https://sbet123.web.app" target="_blank" rel="noopener"><span class="suit" aria-hidden="true">S</span><div><h2>SBet <span class="ext" aria-hidden="true">↗</span></h2><p>The boys' book. Place your bets on the WPC.</p></div></a>
     <a class="tile" href="#gazette"><span class="suit">✎</span><div><h2>WPC Gazette</h2><p>The monthly paper of record.</p></div></a>
-    <a class="tile" href="#past-seasons"><span class="suit">♠</span><div><h2>Past Seasons</h2><p>Every completed season and its champion.</p></div></a>
-    <a class="tile" href="#records"><span class="suit r">♦</span><div><h2>WPC Records</h2><p>All-time bests, wins and milestones.</p></div></a>
+    <a class="tile" href="#history"><span class="suit">♠</span><div><h2>WPC History</h2><p>Past seasons, champions and all-time records.</p></div></a>
     <a class="tile" href="#league"><span class="suit">♣</span><div><h2>League</h2><p>Players and league rules.</p></div></a>
     <a class="tile" href="#other-events"><span class="suit r">♦</span><div><h2>Other Events</h2><p>Dates for WPC-sponsored events.</p></div></a>
     <a class="tile" href="#the-board"><span class="suit">★</span><div><h2>The Board</h2><p>The four founding fathers of the WPC.</p></div></a>
@@ -387,6 +386,7 @@ html[data-theme=australia] .xbog{display:block}
 .crumb a{color:var(--mute)}
 .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
 .crumb .homebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-right:6px;border-radius:99px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.crumb button.homebtn{font:inherit;cursor:pointer;background:none}
 .crumb .homebtn:hover{background:var(--felt2);color:var(--goldb);border-color:var(--goldb)}
 .page h1{font-size:clamp(32px,5vw,48px);color:var(--navy)}
 .page h2{font-size:24px;color:var(--navy);margin:40px 0 14px}
@@ -423,7 +423,7 @@ tr:last-child td{border-bottom:0}
 .rd.gfc .winner{color:var(--goldb);margin-top:14px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:26px;display:flex;align-items:center;gap:10px}
 .cs-empty{padding:22px 24px;color:var(--mute)}
 </style>
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / Current Season</p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / Current Season</p>
   <h1 id="csTitle">Current Season</h1>
   <p class="lede" id="csLede"></p>
   <div class="tabs cs-tabs" role="tablist" id="csTabs">
@@ -455,7 +455,7 @@ tr:last-child td{border-bottom:0}
 .gz-item .new{display:inline-block;font-family:'Libre Caslon Text',Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.08em;background:#111111;color:#ffffff;padding:2px 8px;border-radius:2px;margin-left:10px;vertical-align:4px}
 @media(max-width:520px){.gz-item a{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / WPC Gazette</p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / WPC Gazette</p>
   <h1>WPC Gazette</h1>
   <p class="lede">The monthly paper of record of the World Poker Championship. Every edition lives here, newest first.</p>
   <p class="gz-ed">Chief Editor: <b id="gzEditor"></b></p>
@@ -523,7 +523,7 @@ tr:last-child td{border-bottom:0}
 .ed-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
 .ed-nav a{font-weight:600;color:var(--gold)}
 </style>
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / <a href="#gazette">WPC Gazette</a> / <span id="gzCrumb"></span></p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / <a href="#gazette">WPC Gazette</a> / <span id="gzCrumb"></span></p>
   <article class="paper" id="gzPaper"></article>
   <div class="ed-nav" id="gzNav"></div>
 </div></section>
@@ -580,7 +580,7 @@ tr:last-child td{border-bottom:0}
 .lvt td,.lvt th{white-space:nowrap}
 .lvt tr.brk td{background:color-mix(in srgb,var(--gold) 10%,var(--card));font-weight:600;color:var(--gold)}
 </style>
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / Game Day Timer</p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / Game Day Timer</p>
   <h1>Game Day Timer</h1>
   <div class="tabs" role="tablist" id="gtTabs">
     <button role="tab" data-p="timer" aria-selected="true">Timer</button>
@@ -638,24 +638,22 @@ tr:last-child td{border-bottom:0}
 .h2h .barh i{display:block;background:var(--gold)}
 .pp-rf{margin-top:6px}
 </style>
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / <a href="#league">League</a> / <span id="ppCrumb"></span></p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / <a href="#league">League</a> / <span id="ppCrumb"></span></p>
   <div id="ppBody"></div>
 </div></section>
 
 <section class="view page" id="v-history" hidden><div class="wrap">
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / WPC History</p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / WPC History</p>
   <h1>WPC History</h1>
-  <div class="tiles" style="padding-bottom:0">
-    <a class="tile" href="#past-seasons"><span class="suit">♠</span><div><h2>Past Seasons</h2><p>Every completed season and its champion.</p></div></a>
-    <a class="tile" href="#records"><span class="suit r">♦</span><div><h2>WPC Records</h2><p>All-time bests, wins and milestones.</p></div></a>
+  <div class="tabs hist-tabs" role="tablist" id="histTabs">
+    <button role="tab" data-p="past-seasons" aria-selected="true">Past Seasons</button>
+    <button role="tab" data-p="records" aria-selected="false">WPC Records</button>
   </div>
-</div></section>
-
-<section class="view page" id="v-past-seasons" hidden><div class="wrap">
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / <a href="#history">WPC History</a> / Past Seasons</p>
-  <h1>Past Seasons</h1>
+  <div id="hp-past-seasons">
 <style>
 .tabs{display:flex;gap:8px;margin:24px 0 0;overflow-x:auto;padding-bottom:4px}
+.hist-tabs{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+.hist-tabs button[aria-selected=true]{background:var(--gold);color:#1b170f;border-color:var(--gold)}
 .tabs button{flex:none;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
 .tabs button[aria-selected=true]{background:var(--felt2);border-color:var(--goldb);color:var(--goldb)}
 .champ{margin-top:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 24px;border-radius:16px;background:radial-gradient(ellipse at 20% 50%,var(--felt) 0%,var(--felt2) 90%);color:#fff;border:1px solid color-mix(in srgb,var(--goldb) 45%,transparent)}
@@ -703,11 +701,8 @@ tr:last-child td{border-bottom:0}
 </style>
   <div class="tabs" role="tablist" id="psTabs"></div>
   <div id="psBody"></div>
-</div></section>
-
-<section class="view page" id="v-records" hidden><div class="wrap">
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / <a href="#history">WPC History</a> / WPC Records</p>
-  <h1>WPC Records</h1>
+</div>
+  <div id="hp-records" hidden>
   <p class="lede" id="recLede">Career records across every WPC season. Grand Finals not included.</p>
 <style>
 .golden{margin-top:14px;padding:18px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border:1px solid color-mix(in srgb,var(--goldb) 55%,transparent)}
@@ -774,7 +769,12 @@ tr:last-child td{border-bottom:0}
   <div class="pr-head"><h2>Claude's All Time Power Rankings</h2><span class="pr-asof" id="prAsOf"></span></div>
   <p class="lede" id="prNote"></p>
   <ol class="pr" id="prList"></ol>
+</div>
 </div></section>
+
+
+
+
 
 <section class="view page" id="v-league" hidden><div class="wrap">
 <style>
@@ -787,7 +787,7 @@ tr:last-child td{border-bottom:0}
 .pts span{flex:1;text-align:center;padding:6px 0;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px}
 .pts b{display:block;font-size:20px;color:var(--ink)}
 </style>
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / League</p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / League</p>
   <h1>League</h1>
   <p class="lede">The players on the WPC books, the venues that have hosted us and the rules the site scores by.</p>
 <style>
@@ -842,7 +842,7 @@ tr:last-child td{border-bottom:0}
 </div></section>
 
 <section class="view page" id="v-the-board" hidden><div class="wrap">
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / The Board</p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / The Board</p>
   <h1>The Board</h1>
 <style>
 .bd-intro{margin:22px 0 0;padding:26px 28px;border-radius:16px;background:radial-gradient(ellipse at 20% 20%,var(--felt) 0%,var(--felt2) 90%);border:1px solid color-mix(in srgb,var(--goldb) 45%,transparent);color:var(--cream);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
@@ -876,7 +876,7 @@ tr:last-child td{border-bottom:0}
 .ev .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;color:var(--mute);font-size:15px}
 .ev .tbc{font-weight:600;color:var(--gold)}
 </style>
-  <p class="crumb"><a class="homebtn" href="#home">← Home</a> / Other Events</p>
+  <p class="crumb"><button type="button" class="homebtn backbtn">← Back</button><a class="homebtn" href="#home">⌂ Home</a> / Other Events</p>
   <h1>Other Events</h1>
   <p class="lede" id="evIntro"></p>
   <ol class="evs" id="evList"></ol>
@@ -894,7 +894,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
 
 <script>
 {
-  const views=['home','current-season','gazette','gazette-edition','game-day-timer','player','history','past-seasons','records','league','the-board','other-events','admin'];
+  const views=['home','current-season','gazette','gazette-edition','game-day-timer','player','history','league','the-board','other-events','admin'];
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtDate=iso=>{if(!iso)return 'TBC';const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
@@ -903,17 +903,29 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
   // nav + routing
   let gzSel=null,drawEdition=()=>{},plSel=null,drawPlayer=()=>{};
   const setDD=()=>{};
+  const histTab=p=>{const T=$('histTabs');if(!T)return;for(const t of T.children){const on=t.dataset.p===p;t.setAttribute('aria-selected',on);$('hp-'+t.dataset.p).hidden=!on}};
+  $('histTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;histTab(b.dataset.p);history.replaceState(null,'','#'+b.dataset.p);if(NAV.length)NAV[NAV.length-1].h='#'+b.dataset.p});
   const route=()=>{
     let r=location.hash.slice(1);
     if(r==='wpc-settings'){r='league';history.replaceState(null,'','#league')}
+    if(r==='past-seasons'||r==='records'){histTab(r);r='history'}else if(r==='history')histTab('past-seasons');
     if(/^gazette-\d{4}-\d{2}$/.test(r)){gzSel=r.slice(8);r='gazette-edition';drawEdition()}
     if(/^player-[a-z0-9_-]+$/.test(r)){plSel=r.slice(7);r='player';drawPlayer()}
     if(!views.includes(r)||!$('v-'+r))r='home';
     for(const v of views)if($('v-'+v))$('v-'+v).hidden=v!==r;
-    const hist=['history','past-seasons','records'].includes(r);
+    const hist=r==='history';
     document.querySelectorAll('nav [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r||(a.dataset.r==='history'&&hist)));
-    setDD(false);window.scrollTo(0,0);
+    setDD(false);
+    const h=location.hash||'#home',st=NAV;
+    if(st.length>1&&st[st.length-2].h===h){const prev=st.pop()&&st[st.length-1];requestAnimationFrame(()=>window.scrollTo(0,prev.y||0))}
+    else if(!st.length||st[st.length-1].h!==h){st.push({h,y:0});window.scrollTo(0,0)}
   };
+  const NAV=[];
+  addEventListener('scroll',()=>{if(NAV.length)NAV[NAV.length-1].y=window.scrollY},{passive:true});
+  const PARENT={player:'#league','gazette-edition':'#gazette'};
+  document.addEventListener('click',e=>{const b=e.target.closest('.backbtn');if(!b)return;
+    if(NAV.length>1){history.back();return}
+    const v=document.querySelector('.view:not([hidden])')?.id?.slice(2)||'home';location.hash=PARENT[v]||'#home'});
   addEventListener('hashchange',route);route();
 
   // state
