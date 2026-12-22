@@ -280,7 +280,7 @@ html[data-theme=australia] .xbog{display:block}
 .adbar{position:relative;margin-top:24px;border-radius:12px;overflow:hidden;min-height:76px;box-shadow:0 2px 10px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.12)}
 .adbar+.tiles{padding-top:20px}
 .ad{position:absolute;inset:0;display:flex;align-items:center;gap:16px;padding:10px 70px 10px 14px;opacity:0;transition:opacity .6s;font-family:Inter,system-ui,sans-serif;pointer-events:none}
-.ad.on{opacity:1;pointer-events:auto}
+.ad.on{opacity:1;pointer-events:auto;cursor:pointer}
 .ad .lg{flex:none;width:46px;height:46px;border-radius:9px;display:grid;place-items:center;font:900 22px/1 Inter,sans-serif;letter-spacing:-.04em}
 .ad .br{flex:none;display:grid;line-height:1.15;min-width:0;max-width:190px}
 .ad .br b{font-size:14px;font-weight:800}
@@ -1496,16 +1496,17 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     const A=(D.ads||[]).filter(a=>a&&a.head),bar=$('adBar');if(!bar)return;
     const k=JSON.stringify(A);if(k===adKey)return;adKey=k;
     bar.hidden=!A.length;if(!A.length)return;
-    bar.innerHTML=A.map((a,i)=>`<div class="ad${i===0?' on':''}" style="background:${esc(a.bg||'#fff')};color:${esc(a.fg||'#111')}" aria-hidden="${i!==0}">
+    bar.innerHTML=A.map((a,i)=>`<div class="ad${i===0?' on':''}" data-app="${esc(a.app||'')}" style="background:${esc(a.bg||'#fff')};color:${esc(a.fg||'#111')}" aria-hidden="${i!==0}">
       <span class="lg" style="background:${esc(a.accent||'#ffcc00')};color:${esc(a.bg||'#111')}">${esc((a.brand||'?').replace(/[^A-Za-z]/g,'').slice(0,1))}</span>
       <span class="br"><b>${esc(a.brand||'')}</b><small>${esc(a.tag||'Sponsored')}</small></span>
       <span class="cp"><em class="mb">${esc(a.brand||'')} · ${esc(a.tag||'Sponsored')}</em><strong>${esc(a.head)}</strong><span>${esc(a.body||'')}</span></span>
       <button type="button" class="cta" style="background:${esc(a.accent||'#ffcc00')};color:${esc(a.bg||'#111')}">${esc(a.cta||'Learn more')}</button>
       <span class="x" aria-hidden="true">✕</span><span class="adtag">Ad <i>i</i></span><span class="fake">Nice try. This ad is not real.</span></div>`).join('');
-    adI=0;clearInterval(adT);
-    if(A.length>1)adT=setInterval(()=>{if(document.hidden||bar.matches(':hover'))return;const n=bar.children;n[adI].classList.remove('on','peek');n[adI].setAttribute('aria-hidden','true');adI=(adI+1)%n.length;n[adI].classList.add('on');n[adI].setAttribute('aria-hidden','false')},10000);
+    adI=0;clearInterval(adT);bar._hold=false;
+    if(!bar._hl){bar._hl=1;bar.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')bar._hold=true});bar.addEventListener('pointerleave',()=>{bar._hold=false})}
+    if(A.length>1)adT=setInterval(()=>{if(document.hidden||bar._hold)return;const n=bar.children;n[adI].classList.remove('on','peek');n[adI].setAttribute('aria-hidden','true');adI=(adI+1)%n.length;n[adI].classList.add('on');n[adI].setAttribute('aria-hidden','false')},10000);
   }
-  document.addEventListener('click',e=>{const c=e.target.closest('.ad .cta,.ad .x');if(!c)return;const ad=c.closest('.ad');ad.classList.add('peek');setTimeout(()=>ad.classList.remove('peek'),2200)});
+  document.addEventListener('click',e=>{const ad=e.target.closest('.ad.on');if(!ad)return;if(e.target.closest('.x')){ad.classList.add('peek');setTimeout(()=>ad.classList.remove('peek'),2200);return}const k=ad.dataset.app;if(k&&window.WPCAdApp)WPCAdApp.open(k)});
 
   const EVLOGO={summer:"<svg class=\"evlogo\" viewBox=\"0 0 120 120\" aria-hidden=\"true\"><defs><path id=\"est\" d=\"M9 60 A51 51 0 0 1 111 60\"/><path id=\"esb\" d=\"M3 60 A57 57 0 0 0 117 60\"/><clipPath id=\"esc\"><circle cx=\"60\" cy=\"60\" r=\"48\"/></clipPath></defs><circle cx=\"60\" cy=\"60\" r=\"59\" fill=\"#0d0c0a\" stroke=\"#d9b45a\" stroke-width=\"1.6\"/><text font-family=\"Cinzel,Georgia,serif\" font-weight=\"700\" font-size=\"7.2\" letter-spacing=\"1.6\" fill=\"#d9b45a\" text-anchor=\"middle\"><textPath href=\"#est\" startOffset=\"50%\">WPC \u00b7 PRESENTS</textPath></text><text font-family=\"Cinzel,Georgia,serif\" font-weight=\"700\" font-size=\"7.2\" letter-spacing=\"1.6\" fill=\"#d9b45a\" text-anchor=\"middle\"><textPath href=\"#esb\" startOffset=\"50%\">3RD ANNUAL \u00b7 2027</textPath></text><defs><radialGradient id=\"esg\" cx=\"50%\" cy=\"40%\" r=\"62%\"><stop offset=\"0\" stop-color=\"#ffe08a\"/><stop offset=\".55\" stop-color=\"#f59e0b\"/><stop offset=\"1\" stop-color=\"#c2410c\"/></radialGradient></defs><g clip-path=\"url(#esc)\"><rect width=\"120\" height=\"120\" fill=\"url(#esg)\"/><line x1=\"60\" y1=\"52\" x2=\"112.0\" y2=\"52.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"105.0\" y2=\"78.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"86.0\" y2=\"97.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"60.0\" y2=\"104.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"34.0\" y2=\"97.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"15.0\" y2=\"78.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"8.0\" y2=\"52.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"15.0\" y2=\"26.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"34.0\" y2=\"7.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"60.0\" y2=\"0.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"86.0\" y2=\"7.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"105.0\" y2=\"26.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><path d=\"M0 84 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H0Z\" fill=\"#0e7490\"/><path d=\"M0 90 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" stroke=\"#7dd3fc\" stroke-width=\"1.4\" fill=\"none\"/></g><g fill=\"#1b170f\"><path d=\"M45 34 h30 v5 q0 19 -15 23 q-15 -4 -15 -23z\"/><rect x=\"57\" y=\"61\" width=\"6\" height=\"8\"/><rect x=\"49\" y=\"68\" width=\"22\" height=\"5\" rx=\"2\"/></g><path d=\"M45 38 q-10 0 -8 9 q2 6 10 6 M75 38 q10 0 8 9 q-2 6 -10 6\" stroke=\"#1b170f\" stroke-width=\"3\" fill=\"none\"/><text x=\"60\" y=\"54\" text-anchor=\"middle\" font-family=\"Cinzel,Georgia,serif\" font-weight=\"800\" font-size=\"15\" fill=\"#ffd76a\">$</text><path d=\"M6 76 h108 l-6 7 l6 7 H6 l6 -7z\" fill=\"#c8102e\" stroke=\"#d9b45a\" stroke-width=\"1.2\"/><text x=\"60\" y=\"86.4\" text-anchor=\"middle\" font-family=\"Cinzel,Georgia,serif\" font-weight=\"800\" font-size=\"8.4\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">SUMMER CASH CUP</text></svg>",winter:"<svg class=\"evlogo\" viewBox=\"0 0 120 120\" aria-hidden=\"true\"><defs><path id=\"ewt\" d=\"M9 60 A51 51 0 0 1 111 60\"/><path id=\"ewb\" d=\"M3 60 A57 57 0 0 0 117 60\"/><clipPath id=\"ewc\"><circle cx=\"60\" cy=\"60\" r=\"48\"/></clipPath></defs><circle cx=\"60\" cy=\"60\" r=\"59\" fill=\"#0d0c0a\" stroke=\"#d9b45a\" stroke-width=\"1.6\"/><text font-family=\"Cinzel,Georgia,serif\" font-weight=\"700\" font-size=\"7.2\" letter-spacing=\"1.6\" fill=\"#d9b45a\" text-anchor=\"middle\"><textPath href=\"#ewt\" startOffset=\"50%\">WPC \u00b7 PRESENTS</textPath></text><text font-family=\"Cinzel,Georgia,serif\" font-weight=\"700\" font-size=\"7.2\" letter-spacing=\"1.6\" fill=\"#d9b45a\" text-anchor=\"middle\"><textPath href=\"#ewb\" startOffset=\"50%\">2ND ANNUAL \u00b7 2027</textPath></text><defs><linearGradient id=\"ewg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1e3f\"/><stop offset=\".65\" stop-color=\"#1e6091\"/><stop offset=\"1\" stop-color=\"#7cc4f0\"/></linearGradient></defs><g clip-path=\"url(#ewc)\"><rect width=\"120\" height=\"120\" fill=\"url(#ewg)\"/><g transform=\"translate(28 34) scale(1)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(92 30) scale(1.2)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(86 58) scale(0.7)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(24 60) scale(0.8)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(44 24) scale(0.6)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(76 22) scale(0.7)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(100 46) scale(0.6)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><ellipse cx=\"60\" cy=\"96\" rx=\"70\" ry=\"20\" fill=\"#eef6ff\"/></g><path d=\"M60 44 V32\" stroke=\"#d9b45a\" stroke-width=\"1.6\"/><path d=\"M60 32 l10 3.5 l-10 3.5z\" fill=\"#d9b45a\"/><path d=\"M60 44 L36 76 L44 76Z\" fill=\"#c8102e\"/><path d=\"M60 44 L44 76 L52 76Z\" fill=\"#f8fafc\"/><path d=\"M60 44 L52 76 L60 76Z\" fill=\"#c8102e\"/><path d=\"M60 44 L60 76 L68 76Z\" fill=\"#f8fafc\"/><path d=\"M60 44 L68 76 L76 76Z\" fill=\"#c8102e\"/><path d=\"M60 44 L76 76 L84 76Z\" fill=\"#f8fafc\"/><circle cx=\"40\" cy=\"76\" r=\"4\" fill=\"#c8102e\"/><circle cx=\"48\" cy=\"76\" r=\"4\" fill=\"#f8fafc\"/><circle cx=\"56\" cy=\"76\" r=\"4\" fill=\"#c8102e\"/><circle cx=\"64\" cy=\"76\" r=\"4\" fill=\"#f8fafc\"/><circle cx=\"72\" cy=\"76\" r=\"4\" fill=\"#c8102e\"/><circle cx=\"80\" cy=\"76\" r=\"4\" fill=\"#f8fafc\"/><path d=\"M55 76 v-12 q5 -6 10 0 v12z\" fill=\"#0b1e3f\"/><text x=\"60\" y=\"73\" text-anchor=\"middle\" font-family=\"Cinzel,Georgia,serif\" font-weight=\"800\" font-size=\"8\" fill=\"#d9b45a\">$</text><path d=\"M6 80 h108 l-6 7 l6 7 H6 l6 -7z\" fill=\"#1d4ed8\" stroke=\"#d9b45a\" stroke-width=\"1.2\"/><text x=\"60\" y=\"90.2\" text-anchor=\"middle\" font-family=\"Cinzel,Georgia,serif\" font-weight=\"800\" font-size=\"7.2\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">WINTER CASH CARNIVAL</text></svg>"};
   let evN=0;const evLogo=k=>{const v=EVLOGO[k];if(!v)return'';const n=++evN;return v.replace(/id="(e[sw])/g,'id="$1'+n).replace(/#(e[sw])/g,'#$1'+n)};
@@ -1766,5 +1767,375 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
   hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>
+<!--ADAPPS--><style>
+#adApp{position:fixed;inset:0;z-index:9000;display:none;background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+#adApp.on{display:grid;place-items:center}
+#adApp .aa-frame{width:min(480px,100vw);height:min(860px,100dvh);display:flex;flex-direction:column;background:var(--ab);color:var(--af);border-radius:clamp(0px,(100vw - 480px)*999,22px);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:aaIn .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes aaIn{from{transform:translateY(40px) scale(.96);opacity:0}}
+#adApp .aa-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:color-mix(in srgb,var(--ab) 80%,#000);border-bottom:2px solid var(--aa)}
+#adApp .aa-title{font:800 15px Inter,sans-serif;letter-spacing:.01em}
+#adApp .aa-exit{min-height:36px;padding:0 14px;border-radius:99px;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 13px Inter,sans-serif;cursor:pointer}
+#adApp .aa-body{flex:1;overflow:auto;padding:20px 18px calc(24px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif}
+#adApp.aa-loading .aa-body{padding:0;display:grid}
+#adApp .aa-h{font:800 24px/1.15 Inter,sans-serif;margin:4px 0 6px;color:inherit}
+#adApp .aa-sub{margin:0 0 14px;font-size:15px;opacity:.85;line-height:1.45}
+#adApp .aa-fine{font-size:11.5px;opacity:.6;margin:14px 0 0;line-height:1.4}
+#adApp .aa-q{font-weight:700;font-size:17px;margin:16px 0 10px}
+#adApp .aa-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:16px;border:0;border-radius:14px;background:var(--aa);color:var(--ab);font:800 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+#adApp .aa-btn:disabled{opacity:.4;cursor:default}
+#adApp .aa-btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+#adApp .aa-return{background:transparent;color:inherit;border:2px solid var(--aa)}
+#adApp .aa-opts{display:grid;gap:8px}
+#adApp .aa-opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);cursor:pointer}
+#adApp .aa-opt:has(input:checked){border-color:var(--aa);background:color-mix(in srgb,var(--aa) 14%,transparent)}
+#adApp .aa-opt input{accent-color:var(--aa);width:18px;height:18px}
+#adApp .aa-shake{animation:aaShake .4s}
+@keyframes aaShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#adApp .aa-prog{height:6px;border-radius:99px;background:color-mix(in srgb,currentColor 15%,transparent);overflow:hidden}
+#adApp .aa-prog i{display:block;height:100%;background:var(--aa)}
+#adApp .aa-bill{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15px}
+#adApp .aa-bill td{padding:9px 2px;border-bottom:1px dashed color-mix(in srgb,currentColor 25%,transparent)}
+#adApp .aa-bill td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#adApp .aa-bill tr.sub td{font-weight:700}
+#adApp .aa-bill tr.tot td{font-weight:800;font-size:19px;border-bottom:0;padding-top:14px;color:var(--aa)}
+#adApp .aa-center{display:grid;justify-items:center;text-align:center}
+#adApp .aa-emoji{font-size:64px;margin:20px 0 6px}
+#adApp .aa-ticket{display:grid;gap:2px;margin:10px 0 14px;padding:16px 28px;border:2px dashed var(--aa);border-radius:14px}
+#adApp .aa-ticket small{font-size:12px;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-top:6px}
+#adApp .aa-ticket b{font-size:28px;color:var(--aa)}
+#adApp .aa-cards{display:grid;gap:10px}
+#adApp .aa-card{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:16px;border-radius:14px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;cursor:pointer;font-family:inherit}
+#adApp .aa-card b{font-size:17px}
+#adApp .aa-card .pr{grid-row:span 2;font-size:22px;font-weight:800;color:var(--aa);align-self:center}
+#adApp .aa-card small{font-size:13px;opacity:.75}
+#adApp .aa-mini{min-width:62px;min-height:38px;border-radius:10px;border:0;background:var(--aa);color:var(--ab);font:800 13px Inter,sans-serif;cursor:pointer}
+#adApp .aa-lab{display:grid;gap:6px;margin:12px 0;font-weight:700;font-size:14px}
+#adApp .aa-lab select{min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;font:500 15px Inter,sans-serif}
+#adApp .aa-lab select option{color:#111}
+#adApp .aa-note{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--aa) 15%,transparent);font-size:14px}
+/* ---- loading screens ---- */
+.ld{display:grid;place-items:center;align-content:center;gap:22px;padding:30px;text-align:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--aa) 22%,var(--ab)),var(--ab) 70%)}
+.ld-msg{font:700 16px Inter,sans-serif;min-height:2.6em;max-width:300px}
+.ld-bar{width:min(280px,70vw);height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;background:var(--aa);border-radius:99px}
+.ld-art{min-height:120px;display:grid;place-items:center}
+/* slackington gavel */
+.gavel{width:150px}.gavel .gv{transform-origin:62px 72px;animation:gvl .6s ease-in infinite}
+@keyframes gvl{0%,100%{transform:rotate(-38deg)}55%{transform:rotate(0)}60%{transform:rotate(-4deg)}}
+.calc{font:900 54px Inter,sans-serif;color:var(--aa);animation:cbl .5s steps(2) infinite}@keyframes cbl{50%{opacity:.3}}
+/* ed cards */
+.cards{display:flex;gap:6px;perspective:600px}
+.cd{width:44px;height:64px;border-radius:7px;background:#fff;color:#111;display:grid;place-items:center;align-content:center;font:800 16px Georgia,serif;box-shadow:0 4px 10px rgba(0,0,0,.4);animation:cflip 2s ease-in-out infinite;animation-delay:calc(var(--i)*.15s);backface-visibility:hidden}
+.cd span{font-size:20px;line-height:1}
+@keyframes cflip{0%,40%{transform:rotateY(180deg);background:#8b1a2b;color:transparent}60%,100%{transform:rotateY(0)}}
+.queue{font-size:30px;letter-spacing:-6px;animation:qmove 1.2s linear infinite}@keyframes qmove{to{transform:translateX(-20px)}}
+/* baden plane */
+.runway{position:relative;width:240px;height:110px}
+.runway i{position:absolute;left:0;right:0;bottom:16px;height:4px;background:repeating-linear-gradient(90deg,currentColor 0 18px,transparent 18px 30px);opacity:.4}
+.runway .plane{position:absolute;left:-30px;bottom:18px;font-size:44px;color:var(--aa);animation:takeoff 2.4s ease-in infinite}
+@keyframes takeoff{0%{transform:translate(0,0) rotate(0)}55%{transform:translate(150px,0) rotate(0)}100%{transform:translate(300px,-90px) rotate(-22deg)}}
+.seatmap{display:grid;gap:5px;margin-top:6px;justify-content:center}
+.seatmap .sh,.seatmap .sr{display:grid;grid-template-columns:26px repeat(3,34px) 18px repeat(3,34px);gap:5px;align-items:center;justify-items:center}
+.seatmap .sh{grid-template-columns:repeat(3,34px) 18px repeat(3,34px);margin-left:31px;font-size:12px;font-weight:700;opacity:.6}
+.seatmap .no{font-size:11px;opacity:.6}
+.seatmap .st{width:34px;height:34px;border-radius:8px 8px 5px 5px;display:grid;place-items:center;font:700 12px Inter,sans-serif}
+.seatmap .st.no{background:color-mix(in srgb,currentColor 12%,transparent);opacity:.45;font-size:13px}
+.seatmap .st.ok{background:var(--aa);color:#fff;border:0;cursor:pointer}
+.aa-extras{display:grid;gap:8px}
+.aa-ex{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px;border-radius:12px;border:1.5px solid color-mix(in srgb,currentColor 20%,transparent);cursor:pointer}
+.aa-ex input{width:18px;height:18px;accent-color:var(--aa)}
+.aa-ex b{display:block;font-size:14.5px}.aa-ex small{font-size:12.5px;opacity:.7}
+.aa-ex em{font-style:normal;font-weight:800;color:var(--aa)}
+.aa-ex.na{opacity:.5;cursor:not-allowed}
+.bpass{margin:4px 0 0;border-radius:18px;background:#fff;color:#062a4f;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.bp-top{display:flex;justify-content:space-between;padding:14px 18px;background:#e4002b;color:#fff;font-size:13px;letter-spacing:.12em}
+.bp-route{display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
+.bp-route b{font-size:38px;font-weight:900}.bp-route small{display:block;font-size:11px;text-transform:uppercase;opacity:.6}
+.bp-route span{font-size:28px;color:#e4002b}
+.bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding:0 22px 16px}
+.bp-grid small{display:block;font-size:11px;text-transform:uppercase;opacity:.6}.bp-grid b{font-size:18px}.bp-grid em{font-size:12px;color:#e4002b;font-style:normal;margin-left:4px}
+.bp-bar{height:54px;margin:0 22px;background:repeating-linear-gradient(90deg,#062a4f 0 2px,transparent 2px 4px,#062a4f 4px 7px,transparent 7px 9px,#062a4f 9px 10px,transparent 10px 13px)}
+.bp-fine{font-size:11.5px;padding:10px 22px 16px;opacity:.7;margin:0}
+/* owen beer */
+.beer .glass{position:relative;width:74px;height:110px;border:4px solid rgba(255,255,255,.8);border-top:0;border-radius:0 0 12px 12px;overflow:hidden}
+.beer .liq{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#f6b93b,#e58e26);animation:pour 3.6s ease-in forwards}
+.beer .foam{position:absolute;left:-4px;right:-4px;bottom:0;height:18px;background:#fff8e7;border-radius:10px;transform:translateY(18px);animation:foam 3.6s ease-in forwards}
+@keyframes pour{to{height:82%}}@keyframes foam{0%{transform:translateY(18px);bottom:0}100%{bottom:76%;transform:none}}
+.shop{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:14px;background:color-mix(in srgb,currentColor 6%,transparent)}
+.item .ic{font-size:28px}.item b{display:block;font-size:15px}.item small{display:block;font-size:12.5px;opacity:.7}.item span{font-weight:800;color:var(--aa)}
+.track{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
+.track li{position:relative;padding:12px 0 12px 34px;opacity:.35;font-weight:600;transition:opacity .3s}
+.track li::before{content:"";position:absolute;left:6px;top:14px;width:14px;height:14px;border-radius:50%;border:2px solid var(--aa)}
+.track li::after{content:"";position:absolute;left:13px;top:30px;width:2px;height:calc(100% - 18px);background:color-mix(in srgb,var(--aa) 50%,transparent)}
+.track li:last-child::after{display:none}
+.track li.on{opacity:1}.track li.on::before{background:var(--aa)}
+/* rsvp */
+.mbspin{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:900 48px Inter,sans-serif;color:var(--aa);border:6px solid color-mix(in srgb,var(--aa) 30%,transparent);border-top-color:var(--aa);animation:mb 1.6s ease-in-out infinite}
+@keyframes mb{0%{transform:rotate(0)}40%{transform:rotate(200deg)}55%{transform:rotate(140deg)}100%{transform:rotate(360deg)}}
+.ld-rsvp .ld-bar i{transition:width .4s ease}
+.aa-ev{display:grid;gap:2px;padding:16px 22px;margin:8px 0 6px;border-radius:16px;background:color-mix(in srgb,var(--aa) 14%,transparent)}
+.aa-ev small{font-size:12px;text-transform:uppercase;letter-spacing:.1em;opacity:.7}.aa-ev b{font-size:20px}.aa-ev span{font-size:13px;opacity:.7}
+.rsvp-b{display:grid;gap:0;width:100%}
+/* sbet */
+.sbet-big{display:inline-flex;align-items:center;gap:6px;font-family:'Barlow Condensed','Arial Narrow',Inter,sans-serif;font-style:italic;font-weight:800;font-size:56px;line-height:1;text-transform:uppercase}
+.sbet-big .s{display:inline-grid;place-items:center;background:#c6f432;color:#2a1872;border-radius:.28em .18em .28em .18em;transform:skew(-10deg);width:1.15em;height:1.15em}
+.sbet-big .s i{transform:skew(10deg);font-style:italic}.sbet-big .b{color:#fff}
+.ld-sbet .sbet-big{animation:sbp 1s ease-in-out infinite}@keyframes sbp{50%{transform:scale(1.08)}}
+.chipsx{display:flex;gap:6px;margin-top:16px}
+.chipsx i{width:22px;height:22px;border-radius:50%;border:3px dashed #2a1872;box-shadow:0 0 0 2px currentColor;animation:chb 1s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+@keyframes chb{50%{transform:translateY(-14px)}}
+/* gazette */
+.press .paper{width:200px;padding:12px;background:#fff;color:#111;border:1px solid #111;display:grid;gap:6px;text-align:center;animation:spinpaper 3.4s cubic-bezier(.2,.8,.3,1) forwards;font-family:'Bodoni Moda',Georgia,serif}
+.press .paper b{font-size:14px;letter-spacing:.06em;border-bottom:2px solid #111;padding-bottom:4px}
+.press .paper i{font-size:22px;font-weight:900;font-style:normal}
+.press .paper span{height:5px;background:#bbb}
+@keyframes spinpaper{0%{transform:scale(.05) rotate(0)}70%{transform:scale(1.05) rotate(1080deg)}100%{transform:scale(1) rotate(1080deg)}}
+/* engraving */
+.plaqueld{display:flex;gap:4px;padding:14px 18px;border-radius:8px;background:linear-gradient(#f6e3a1,#b8902f);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.4)}
+.plaqueld span{font:800 26px Cinzel,Georgia,serif;color:#3a2a08;opacity:0;animation:eng .3s forwards}
+.plaqueld span:nth-child(1){animation-delay:.3s}.plaqueld span:nth-child(2){animation-delay:.7s}.plaqueld span:nth-child(3){animation-delay:1.1s}.plaqueld span:nth-child(4){animation-delay:1.5s}.plaqueld span:nth-child(5){animation-delay:1.9s}.plaqueld span:nth-child(6){animation-delay:2.3s}.plaqueld span:nth-child(7){animation-delay:2.7s}
+@keyframes eng{0%{opacity:0;transform:scale(1.6)}100%{opacity:1;transform:none}}
+.ooo{margin:30px 0 6px;padding:22px;border-radius:16px;border:2px solid var(--aa);background:color-mix(in srgb,var(--aa) 10%,transparent);text-align:left;width:100%}
+.ooo-h{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--aa);margin-bottom:10px}
+.ooo p{margin:6px 0;font-size:17px}
+/* bum */
+.alarm{font-size:72px;animation:ring .15s linear infinite}@keyframes ring{0%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}100%{transform:rotate(-14deg)}}
+.zzz{position:relative;height:40px;width:80px}
+.zzz i{position:absolute;left:30px;bottom:0;font:800 22px Inter,sans-serif;font-style:normal;opacity:0;animation:zz 2.2s ease-out infinite}
+.zzz i:nth-child(2){animation-delay:.7s}.zzz i:nth-child(3){animation-delay:1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(30px,-60px) scale(1.3)}}
+.bumdeck{position:relative;min-height:420px}
+.bumcard{border-radius:20px;overflow:hidden;background:#fff;color:#3a2a00;box-shadow:0 10px 30px rgba(0,0,0,.18);position:relative}
+.bumcard.vip{box-shadow:0 0 0 3px var(--aa),0 10px 30px rgba(0,0,0,.18)}
+.bumcard .face svg,.face.big svg{display:block;width:100%;height:auto}
+.face.big{width:160px;border-radius:50%;overflow:hidden;margin:20px 0 4px}
+.bumcard .vipb{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:99px;background:var(--aa);color:#fff;font:800 12px Inter,sans-serif}
+.bumcard .bi{padding:14px 16px 16px}
+.bumcard .bi b{font-size:21px}.bumcard .bi small{display:block;font-size:13px;opacity:.7;margin-top:2px}
+.bumcard .bi p{margin:8px 0 10px;font-size:14.5px}
+.bumcard .bs{display:flex;flex-wrap:wrap;gap:6px}
+.bumcard .bs span{font-size:12px;padding:4px 9px;border-radius:99px;background:#fff3d6}
+.bumbtn{display:flex;justify-content:center;gap:28px;margin-top:16px}
+.bumbtn .round{width:66px;height:66px;border-radius:50%;border:0;font-size:28px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.bumbtn .no{background:#fff;color:#c8102e}.bumbtn .yes{background:var(--aa);color:#fff}
+/* fca */
+.circle{position:relative;width:150px;height:150px}
+.circle i{position:absolute;left:62px;top:62px;width:26px;height:26px;border-radius:6px;background:var(--aa);transform:rotate(calc(var(--i)*45deg)) translate(62px) rotate(calc(var(--i)*-45deg));opacity:0;animation:chair .4s forwards;animation-delay:calc(var(--i)*.35s)}
+@keyframes chair{to{opacity:.8}}
+.room{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px;border-radius:999px;margin:10px 0;background:color-mix(in srgb,var(--aa) 10%,transparent);font-size:30px}
+.chat{max-height:220px;overflow:auto;padding:12px;border-radius:12px;background:#fff;color:#1d2b36}
+.chat p{margin:0 0 8px;font-size:14.5px;animation:aaIn .3s}
+/* rss */
+.cal12{display:flex;gap:4px}
+.cal12 span{width:26px;height:34px;border-radius:6px;display:grid;place-items:center;font:800 13px Inter,sans-serif;background:var(--aa);color:var(--ab);opacity:0;animation:mon .25s forwards;animation-delay:calc(var(--i)*.22s)}
+.cal12 span.dec{animation:mon .25s forwards 1.98s,vanish .6s forwards 2.8s}
+@keyframes mon{to{opacity:1}}@keyframes vanish{to{opacity:0;transform:scale(.2) rotate(30deg)}}
+.plan td:last-child{font-weight:700}
+/* bunker */
+.ld-bunker{background:#000}
+.torch{position:relative;width:100%;height:220px;display:grid;place-items:center;overflow:hidden}
+.torch span{font:900 34px Inter,sans-serif;letter-spacing:.2em;color:#eee;-webkit-mask-image:radial-gradient(circle 70px at var(--tx,0%) 50%,#000 60%,transparent 100%);mask-image:radial-gradient(circle 70px at var(--tx,0%) 50%,#000 60%,transparent 100%);animation:torch 2.6s ease-in-out infinite alternate}
+@property --tx{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes torch{from{--tx:0%}to{--tx:100%}}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:-4px 0 14px}
+.gal figure{margin:0}.gal .blk{aspect-ratio:4/3;background:#000;border-radius:8px}
+.gal figcaption{font-size:11.5px;opacity:.7;margin-top:3px}
+.feat{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.ld *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+<script>
+// ===== WPC fake ad mini-apps =====
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money=n=>'$'+Number(n).toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+  let root,body,tm=[];
+  const later=(f,ms)=>{const t=setTimeout(f,ms);tm.push(t);return t};
+  function clearT(){tm.forEach(clearTimeout);tm=[]}
+
+  function shell(){
+    if(root)return;
+    root=document.createElement('div');root.id='adApp';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
+    root.innerHTML='<div class="aa-frame"><div class="aa-bar"><span class="aa-title"></span><button type="button" class="aa-exit">✕ Exit</button></div><div class="aa-body"></div></div>';
+    document.body.appendChild(root);body=root.querySelector('.aa-body');
+    root.querySelector('.aa-exit').addEventListener('click',close);
+    root.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&cur){e.preventDefault();cur.go(b.dataset.go,b)}if(e.target.closest('.aa-return'))close()});
+  }
+  let cur=null;
+  function open(key){
+    const A=APPS[key];if(!A)return;shell();clearT();cur=A;
+    root.style.setProperty('--ab',A.bg);root.style.setProperty('--af',A.fg);root.style.setProperty('--aa',A.ac);
+    root.className='on aa-'+key;root.querySelector('.aa-title').textContent=A.name;
+    document.documentElement.style.overflow='hidden';
+    const bar=$('adBar');if(bar)bar._hold=true;
+    A.state={};loading(A,()=>A.go('start'));
+  }
+  function close(){if(!root)return;clearT();root.className='';body.innerHTML='';cur=null;document.documentElement.style.overflow='';const bar=$('adBar');if(bar)bar._hold=false}
+  const RET='<button type="button" class="aa-btn aa-return">Return to WPC App</button>';
+  const set=h=>{body.innerHTML=h;body.scrollTop=0};
+
+  // ---------- loading screens ----------
+  function loading(A,done){
+    const L=A.load;root.classList.add('aa-loading');
+    set(`<div class="ld ld-${A.key}"><div class="ld-art">${L.art}</div><div class="ld-msg" aria-live="polite">${esc(L.msgs[0])}</div>${L.noBar?'':'<div class="ld-bar"><i></i></div>'}</div>`);
+    const msg=body.querySelector('.ld-msg'),bar=body.querySelector('.ld-bar i');
+    const total=L.ms||3600,n=L.msgs.length;
+    L.msgs.forEach((m,i)=>later(()=>{msg.textContent=m},i*total/n));
+    if(bar){if(L.prog)L.prog(bar,total,later);else{bar.style.transition=`width ${total}ms linear`;requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width='100%'))}}
+    if(L.extra)L.extra(body,later);
+    later(()=>{root.classList.remove('aa-loading');done()},total+300);
+  }
+
+  // ---------- helpers ----------
+  const opts=(name,list)=>list.map((o,i)=>`<label class="aa-opt"><input type="radio" name="${name}" value="${i}"><span>${esc(o)}</span></label>`).join('');
+  const head=(t,s)=>`<h2 class="aa-h">${t}</h2>${s?`<p class="aa-sub">${s}</p>`:''}`;
+
+  // ---------- Rent-a-Bum profiles ----------
+  const BUMS=(()=>{
+    const names=['Dazza K','Shazza M','Bevan T','Kylie R','Trent W','Mick O','Lachie P','Brooke S','Gazza H','Tayla F','Wayne B','Jacko D','Rhys N','Chantelle V','Darren L','Nathan G','Kev M','Brayden C','Stacey J','Dean A','Corey P','Jodie W','Hamish R','Bree T','Luke S','Kirra M','Josh F','Shane D','Tegan B','Robbo K','Callum H','Nikki O','Steve J','Mitch L','Jess C','Bluey R','Ricko T','Danni P','Zac W','Fiona G','Pete M','Ash D','Gav S','Mel B','Tom H','Riley K','Lou F','Craig N'];
+    const jobs=['Professional napper','Freelance couch tester','Former Uber Eats driver (once)','Self-described "crypto guy"','Trainee bouncer at a library','Part-time ghost','Retired at 24','Influencer (11 followers)','Bunnings sausage sizzle volunteer','Unemployed by choice','Dog walker (no dogs)','Aspiring DJ','Trivia night ringer','Golf caddie (fired)','Professional "just looking" shopper','Uni student (year 9 of 3)'];
+    const hooks=['Will bring their own chips. Will eat everyone else\'s.','Thinks a flush is a toilet thing.','Has never folded in their life. Literally or poker.','Asks "what beats what" every single hand.','Plays every hand like it\'s the World Series.','Brings a deck of Uno "just in case".','Calls every bet. Every. Single. One.','Takes 4 minutes to decide to fold 7-2.','Will tell you their cards. Every hand.','Keeps a lucky rock in their pocket. It isn\'t lucky.','Shuffles like a toddler.','Says "all in" to sound cool, then panics.','Only plays on vibes.','Wears sunnies indoors. Still can\'t bluff.','Has a poker face. It\'s just the wrong one.','Will leave at 10pm because of "an early start".','Brought a calculator. Doesn\'t know why.','Has strong opinions about the snacks.','Refuses to sit next to the dealer.','Keeps calling the chips "tokens".'];
+    const avail=['Fri nights','Most nights','Whenever Mum says','After 9pm','Weekends, hungover','Only if there\'s pizza','Every 2nd Tuesday','When the footy isn\'t on'];
+    const out=[];
+    for(let i=0;i<48;i++)out.push({n:names[i],age:19+((i*7)%26),job:jobs[i%jobs.length],bio:hooks[(i*3)%hooks.length],av:avail[i%avail.length],r:(3.1+((i*13)%19)/10).toFixed(1)});
+    out.splice(6,0,{n:'Sam L',age:null,job:'Returning one-night legend',bio:'Has graced the WPC felt before. Knows the house rules. Scored 0 points, as tradition demands.',av:'Ask nicely',r:'4.9',vip:1});
+    out.splice(19,0,{n:'Jordan D',age:null,job:'Returning one-night legend',bio:'A familiar face from WPC nights past. Fully briefed on the 3-2-1 system. Zero points, maximum vibes.',av:'Ask nicely',r:'4.9',vip:1});
+    return out;
+  })();
+  const face=i=>{const sk=['#f2c9a0','#e0ac80','#c68642','#8d5524','#f5d5b8','#a86b3c'][i%6],hr=['#2a1a10','#e8c35a','#7a4a24','#111','#b5651d','#9ca3af','#c2410c'][(i*3)%7],bg=['#fde68a','#bfdbfe','#fecaca','#bbf7d0','#e9d5ff','#fed7aa'][(i*5)%6];
+    const style=i%4,acc=(i*7)%5;
+    return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><ellipse cx="50" cy="104" rx="38" ry="28" fill="${['#1f3a8a','#c8102e','#2f7d32','#444','#7c3aed'][i%5]}"/><rect x="43" y="66" width="14" height="12" fill="${sk}"/><circle cx="50" cy="48" r="24" fill="${sk}"/>`+
+      (style===0?`<path d="M26 44 Q28 20 50 20 Q72 20 74 44 Q66 32 50 32 Q34 32 26 44Z" fill="${hr}"/>`:style===1?`<path d="M26 46 Q24 18 50 18 Q76 18 74 46 L74 60 Q70 40 50 36 Q30 40 26 60Z" fill="${hr}"/>`:style===2?`<path d="M30 34 Q50 14 70 34 Q50 28 30 34Z" fill="${hr}"/>`:`<rect x="22" y="26" width="56" height="12" rx="6" fill="${['#c8102e','#1f3a8a','#111','#2f7d32'][i%4]}"/><rect x="48" y="34" width="34" height="6" rx="3" fill="${['#c8102e','#1f3a8a','#111','#2f7d32'][i%4]}"/>`)+
+      (acc===0?`<rect x="32" y="42" width="15" height="9" rx="3" fill="#111"/><rect x="53" y="42" width="15" height="9" rx="3" fill="#111"/><path d="M47 46h6" stroke="#111" stroke-width="2"/>`:`<circle cx="41" cy="47" r="2.6" fill="#2a1a10"/><circle cx="59" cy="47" r="2.6" fill="#2a1a10"/>`)+
+      (acc===2?`<path d="M40 60 Q50 55 60 60 Q56 64 50 62 Q44 64 40 60Z" fill="${hr}"/>`:'')+`<path d="M42 62 Q50 ${acc===3?58:68} 58 62" stroke="#7a1f1f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`};
+
+  // ---------- the apps ----------
+  const APPS={
+    slack:{name:'Slackington & Partners',bg:'#0b2d5c',fg:'#fff',ac:'#ffcc00',
+      load:{ms:4200,msgs:['Consulting our lawyers…','Billing you for this loading screen ($450)…','Searching for loopholes…','Drafting excuses on your behalf…','Charging for the excuses…'],
+        art:'<svg viewBox="0 0 120 90" class="gavel"><rect x="10" y="74" width="100" height="10" rx="3" fill="#ffcc00"/><rect x="34" y="66" width="52" height="10" rx="3" fill="#c9a227"/><g class="gv"><rect x="40" y="16" width="44" height="18" rx="5" fill="#8b5a2b"/><rect x="36" y="14" width="8" height="22" rx="3" fill="#6b4220"/><rect x="80" y="14" width="8" height="22" rx="3" fill="#6b4220"/><rect x="58" y="32" width="8" height="40" rx="3" fill="#a0632f"/></g></svg>'},
+      go(step,b){const S=this.state;
+        const Q=[['How many hours did you work this week?',['Under 5 (heroic)','Exactly 5 (heroic)','I opened my laptop once','What is "work"?']],
+                 ['Has anyone ever asked you to "just quickly" do something?',['Yes, and I\'m still recovering','Twice. In one week.','I can\'t talk about it','I\'d rather not relive it']],
+                 ['Did your boss make eye contact with you this week?',['Yes, it was traumatic','Almost','I wore sunnies to avoid it','I don\'t have a boss, I have a "Kevin"']],
+                 ['On a scale of 1 to 10, how comfortable is your office chair?',['1, it\'s a milk crate','4, it squeaks emotionally','7, but I deserve 10','My chair is my bed']],
+                 ['Have you experienced a case of the Mondays?',['Every Monday','Also on Tuesdays','I\'m having one right now','I am the case of the Mondays']]];
+        if(step==='start'){S.q=0;return this.go('q')}
+        if(step==='q'){const [t,o]=Q[S.q];return set(`${head(`Free Claim Check`,`Question ${S.q+1} of ${Q.length}`)}<div class="aa-prog"><i style="width:${S.q/Q.length*100}%"></i></div><p class="aa-q">${esc(t)}</p><div class="aa-opts">${opts('q',o)}</div><button type="button" class="aa-btn" data-go="next">Next</button><p class="aa-fine">No win, no shift.</p>`)}
+        if(step==='next'){if(!body.querySelector('input:checked')){body.querySelector('.aa-opts').classList.add('aa-shake');return later(()=>body.querySelector('.aa-opts')?.classList.remove('aa-shake'),500)}
+          S.q++;if(S.q<Q.length)return this.go('q');
+          return loading({key:'slack2',load:{ms:3000,msgs:['Reviewing your case…','A senior partner is gasping…','Calculating compensation…','Deducting our fees…'],art:'<div class="calc">$$$</div>'}},()=>this.go('result'))}
+        if(step==='result')return set(`${head('Great news!','You are entitled to compensation.')}<table class="aa-bill"><tr><td>Emotional damages</td><td>${money(48000)}</td></tr><tr><td>"Just quickly" damages</td><td>${money(22500)}</td></tr><tr><td>Chair-related suffering</td><td>${money(13500)}</td></tr><tr class="sub"><td>Total claim</td><td>${money(84000)}</td></tr><tr><td>Slackington legal fees (95%)</td><td>−${money(79800)}</td></tr><tr><td>Admin fee</td><td>−${money(3200)}</td></tr><tr><td>Fee for telling you about the fee</td><td>−${money(995.80)}</td></tr><tr class="tot"><td>Your payout</td><td>${money(4.20)}</td></tr></table><p class="aa-sub">Payable in 2031, by cheque, to the wrong address.</p>${RET}`)}},
+
+    edmc:{name:"Ed's Royal Flush Masterclass",bg:'#4a0d1a',fg:'#fff4e6',ac:'#f2c14e',
+      load:{ms:4000,msgs:['Ed is warming up his story…','Rewinding to Round 3, 2026…','Re-shuffling the deck for dramatic effect…','Ed has started telling it again…'],
+        art:'<div class="cards">'+['10','J','Q','K','A'].map((c,i)=>`<div class="cd" style="--i:${i}"><b>${c}</b><span>♠</span></div>`).join('')+'</div>'},
+      go(step){
+        if(step==='start')return set(`<div class="aa-center"><div class="aa-emoji">🚫</div>${head('All places are full','Demand for the story of that one hand has been unprecedented.')}<p class="aa-sub">12 modules · 1 hand · 0 new information</p><button type="button" class="aa-btn" data-go="queue">Join queue</button></div>`);
+        if(step==='queue')return loading({key:'edq',load:{ms:2600,msgs:['Adding you to the queue…','Checking the queue…','The queue is long…','Very long…'],art:'<div class="queue">'+'🧍'.repeat(9)+'</div>'}},()=>this.go('done'));
+        if(step==='done')return set(`<div class="aa-center"><div class="aa-emoji">✅</div>${head("You're on the waiting list!")}<div class="aa-ticket"><small>Queue position</small><b>#4,812</b><small>Projected enrolment</small><b>Q3 2034</b></div><p class="aa-sub">Ed will be in touch. He will tell you about the hand.</p>${RET}</div>`)}},
+
+    baden:{name:'Baden Air',bg:'#e8f4ff',fg:'#062a4f',ac:'#e4002b',
+      load:{ms:4200,msgs:['Checking for Baden…','Removing legroom…','Charging for oxygen…','Folding up the tray tables (sold separately)…','Preparing for take-off…'],
+        art:'<div class="runway"><span class="plane">✈︎</span><i></i></div>'},
+      go(step,b){const S=this.state;
+        if(step==='start')return set(`${head('Melbourne → Sydney','Select your fare. Nothing is included.')}<div class="aa-cards">${[['Basic','49','Nothing included'],['Basic Plus','49','Still nothing included, but the word "Plus"'],['Baden Max','1,999','A window seat (the window is painted on)']].map((f,i)=>`<button type="button" class="aa-card" data-go="fare" data-i="${i}"><b>${f[0]}</b><span class="pr">$${f[1]}</span><small>${f[2]}</small></button>`).join('')}</div><p class="aa-fine">Fares exclude seats, bags, food, water, air, seatbelts and Baden.</p>`);
+        if(step==='fare'){S.fare=[49,49,1999][+b.dataset.i];return this.go('seat')}
+        if(step==='seat'){let g='<div class="seatmap"><div class="sh"><span>A</span><span>B</span><span>C</span><span></span><span>D</span><span>E</span><span>F</span></div>';for(let r=14;r<=30;r++){g+=`<div class="sr"><span class="no">${r}</span>`+['A','B','C','','D','E','F'].map(c=>c===''?'<span class="aisle"></span>':(c==='B'||c==='E')?`<button type="button" class="st ok" data-go="pick" data-s="${r}${c}">${c}</button>`:`<span class="st no" title="Reserved for Baden's bag">✕</span>`).join('')+'</div>'}g+='</div>';
+          return set(`${head('Choose your seat','Good news: every available seat is a middle seat.')}${g}<p class="aa-fine">Window and aisle seats are reserved for Baden's carry-on.</p>`)}
+        if(step==='pick'){S.seat=b.dataset.s;S.x={};return this.go('extras')}
+        if(step==='extras'){const X=this.X;return set(`${head('Customise your journey',`Seat ${esc(S.seat)} (middle) selected. Seat fee: $64.`)}<div class="aa-extras">${X.map((x,i)=>`<label class="aa-ex ${x.na?'na':''}"><input type="checkbox" data-i="${i}" ${x.na?'disabled':''}><span><b>${esc(x.n)}</b><small>${esc(x.d)}</small></span><em>${x.na?'N/A':money(x.p)}</em></label>`).join('')}</div><button type="button" class="aa-btn" data-go="sum">Continue</button>`)}
+        if(step==='sum'){S.sel=[...body.querySelectorAll('.aa-ex input:checked')].map(c=>this.X[+c.dataset.i]);const t=S.fare+64+S.sel.reduce((a,x)=>a+x.p,0)+87.5+19.99;S.tot=t;
+          return set(`${head('Your trip')}<table class="aa-bill"><tr><td>Fare</td><td>${money(S.fare)}</td></tr><tr><td>Seat ${esc(S.seat)} (middle)</td><td>${money(64)}</td></tr>${S.sel.map(x=>`<tr><td>${esc(x.n)}</td><td>${money(x.p)}</td></tr>`).join('')}<tr><td>Fee for having fees</td><td>${money(87.5)}</td></tr><tr><td>Card surcharge (even if you don't use a card)</td><td>${money(19.99)}</td></tr><tr class="tot"><td>Total</td><td>${money(t)}</td></tr></table><p class="aa-q">How would you like to pay?</p><div class="aa-opts">${opts('pay',["Put it on Owen's tab",'IOU (signed in crayon)','SBet credit','3 easy instalments of "later"'])}</div><button type="button" class="aa-btn" data-go="pay">Book flight</button>`)}
+        if(step==='pay')return loading({key:'bpay',load:{ms:2800,msgs:['Processing payment…','Finding a hidden fee…','Found one…','Issuing boarding pass…'],art:'<div class="runway"><span class="plane">✈︎</span><i></i></div>'}},()=>this.go('pass'));
+        if(step==='pass')return set(`<div class="bpass"><div class="bp-top"><b>BADEN AIR</b><span>BOARDING PASS</span></div><div class="bp-route"><div><small>From</small><b>MEL</b></div><span>✈︎</span><div><small>To</small><b>SYD</b></div></div><div class="bp-grid"><div><small>Seat</small><b>${esc(S.seat)}</b><em>middle</em></div><div><small>Gate</small><b>TBC</b></div><div><small>Boards</small><b>Eventually</b></div><div><small>Baden</small><b>Not guaranteed</b></div></div><div class="bp-bar"></div><p class="bp-fine">Food, water, armrests and dignity not included. Total paid: ${money(S.tot)}</p></div>${RET}`)},
+      X:[{n:'Carry-on bag (7kg)',d:'Must fit under the seat in front. There is no seat in front.',p:389},{n:'Checked bag (20kg)',d:'Arrives at Sydney, Perth or nowhere',p:1240},{n:'Breathing (recommended)',d:'Cabin air on a per-breath basis',p:12},{n:'Seatbelt',d:'Hire only, must be returned',p:45},{n:'Armrest (1 of 2)',d:'The middle seat gets neither',p:29},{n:'Water',d:'Per sip',p:18},{n:'Food',d:'Not included. Not available. Not for sale.',p:0,na:1},{n:'Window view',d:'Painted on',p:240},{n:'Priority boarding',d:'You board after Baden',p:96}]},
+
+    owen:{name:"Owen's Bottle-O",bg:'#13361f',fg:'#f4f1e4',ac:'#e9a23b',
+      load:{ms:4000,msgs:['Cracking a cold one…','Owen is doing admin…','Owen is "quality checking" the stock…','Pouring…','Wiping up the overflow…'],
+        art:'<div class="beer"><div class="glass"><i class="liq"></i><i class="foam"></i></div></div>'},
+      P:[['Board-Approved Six Pack','Approved unanimously by 1 of 4 Board members',24],['The Stubby (single)','For the minimalist',4.5],['Goon of Fortune 4L','Spin responsibly',14],['Owen\'s Reserve','He drank it. You\'re paying for the bottle',89],['Esky (pre-loaded)','Contents may have been sampled',65],['Bag of Ice','The only thing Owen won\'t drink',5],['Grand Final Slab (30)','Exclusively for Grand Final IV',59],['Lemonade','For whoever\'s driving (no one)',3]],
+      go(step,b){const S=this.state;S.c=S.c||{};
+        const cnt=()=>Object.values(S.c).reduce((a,b)=>a+b,0),tot=()=>Object.entries(S.c).reduce((a,[i,n])=>a+this.P[i][2]*n,0);
+        if(step==='start'||step==='shop')return set(`${head('Shop',"Free delivery to the felt.")}<div class="shop">${this.P.map((p,i)=>`<div class="item"><div class="ic">${['🍺','🍺','🍷','🥃','🧊','🧊','📦','🍋'][i]}</div><div class="it"><b>${esc(p[0])}</b><small>${esc(p[1])}</small><span>${money(p[2])}</span></div><button type="button" class="aa-mini" data-go="add" data-i="${i}">${S.c[i]?'×'+S.c[i]:'Add'}</button></div>`).join('')}</div><button type="button" class="aa-btn" data-go="cart" ${cnt()?'':'disabled'}>View cart (${cnt()}) · ${money(tot())}</button>`);
+        if(step==='add'){const i=b.dataset.i;S.c[i]=(S.c[i]||0)+1;return this.go('shop')}
+        if(step==='cart')return set(`${head('Checkout')}<table class="aa-bill">${Object.entries(S.c).map(([i,n])=>`<tr><td>${n} × ${esc(this.P[i][0])}</td><td>${money(this.P[i][2]*n)}</td></tr>`).join('')}<tr><td>Owen's "handling" fee</td><td>${money(7)}</td></tr><tr class="tot"><td>Total</td><td>${money(tot()+7)}</td></tr></table><p class="aa-q">Delivery</p><div class="aa-opts">${opts('d',['Owen on foot (ETA 3 hours)','Owen in an Uber he expenses to the WPC','Owen on a Lime scooter (ETA unknown)'])}</div><p class="aa-q">Payment</p><div class="aa-opts">${opts('p',["Put it on Owen's tab",'Pay Owen in beers','IOU'])}</div><button type="button" class="aa-btn" data-go="order">Place order</button>`);
+        if(step==='order')return loading({key:'oo',load:{ms:2600,msgs:['Sending order to Owen…','Owen has seen your order…','Owen is thirsty…','Order confirmed!'],art:'<div class="beer"><div class="glass"><i class="liq"></i><i class="foam"></i></div></div>'}},()=>this.go('track'));
+        if(step==='track'){const st=['Order received','Owen is doing admin','Owen is sampling your order','Out for delivery','Delivered (mostly full)'];set(`${head('Tracking your order','Order #OB-'+(1000+Math.floor(Math.random()*8999)))}<ol class="track">${st.map((s,i)=>`<li data-i="${i}">${esc(s)}</li>`).join('')}</ol><div class="tr-ret" hidden>${RET}</div>`);
+          st.forEach((s,i)=>later(()=>{const li=body.querySelector(`.track li[data-i="${i}"]`);if(li)li.classList.add('on');if(i===st.length-1)body.querySelector('.tr-ret').hidden=false},600+i*1100));}}},
+
+    rsvp:{name:'RSVP Maybe™',bg:'#f3eefe',fg:'#2d1b5e',ac:'#7b4ee0',
+      load:{ms:3800,msgs:['Maybe loading…','Probably loading…','Might load…','Running late, be there soon…','Nearly there (not really)…'],
+        art:'<div class="mbspin">?</div>',prog:(bar,total,later)=>{const w=[20,45,30,60,40,85,70,100];w.forEach((v,i)=>later(()=>bar.style.width=v+'%',i*total/w.length))}},
+      go(step,b){const S=this.state;
+        if(step==='start'){S.t=0;return this.draw()}
+        if(step==='ans'){S.t++;S.last=b.dataset.a;return this.draw()}},
+      draw(){const S=this.state,msgs=['','We\'ve noted your response as: Maybe.','Did you mean "Maybe"? We\'ve put you down as Maybe.','Response locked in: Maybe. Everyone has been told you\'ll "see how you go".'];
+        set(`<div class="aa-center"><div class="aa-ev"><small>You're invited</small><b>WPC Season 4 · Round 1</b><span>Venue TBC · Date TBC</span></div>${head('Are you coming?')}<div class="rsvp-b"><button type="button" class="aa-btn" data-go="ans" data-a="yes">✅ Yes</button><button type="button" class="aa-btn ghost" data-go="ans" data-a="no">❌ No</button><button type="button" class="aa-btn ghost" data-go="ans" data-a="maybe">🤷 Maybe</button></div>${S.t?`<div class="aa-note">${S.last!=='maybe'?`You pressed <b>${S.last==='yes'?'Yes':'No'}</b>. `:''}${esc(msgs[Math.min(S.t,3)])}</div>`:''}${S.t>=3?`<p class="aa-sub">Trusted by Ryan.</p>${RET}`:''}</div>`)}},
+
+    sbet:{name:'SBet',bg:'#2a1872',fg:'#fff',ac:'#c6f432',
+      load:{ms:3400,msgs:['Shuffling up…','Consulting the CEO (also the Treasurer)…','Counting the kitty…','No house, no cut…'],
+        art:'<div class="sbet-big"><span class="s"><i>S</i></span><span class="b">BET</span></div><div class="chipsx">'+['#c6f432','#fff','#c6f432','#fff','#c6f432'].map((c,i)=>`<i style="--i:${i};background:${c}"></i>`).join('')+'</div>'},
+      go(step){if(step==='start')return set(`<div class="aa-center"><div class="sbet-big"><span class="s"><i>S</i></span><span class="b">BET</span></div>${head("You're heading to SBet","The boys' book. No house, no cut.")}<a class="aa-btn" href="https://sbet123.web.app" target="_blank" rel="noopener">Continue to SBet ↗</a>${RET}<p class="aa-fine">18+ only. Gamble responsibly.</p></div>`)}},
+
+    gazette:{name:'The WPC Gazette',bg:'#f4f1e8',fg:'#111',ac:'#111',
+      load:{ms:3800,msgs:['Starting the printing press…','Inking…','Hot off the press…','EXTRA! EXTRA!'],
+        art:'<div class="press"><div class="paper"><b>THE WPC GAZETTE</b><i>AD SALES SOAR</i><span></span><span></span><span></span></div></div>'},
+      go(step){const S=this.state;
+        const what=['A used left shoe','My cousin\'s ute (doesn\'t run)','1 × ticket to the 2024 Grand Final (expired)','A haunted esky','Lost: dignity. Reward offered','Half a sandwich (ham)','My services as a professional folder','A slightly cursed deck of cards','Tutoring: how to lose at poker','A treadmill (clothes rack)'];
+        const where=['Front page','Back page','Next to the crossword','Hidden inside Floyd\'s Poker Tips','In the cartoon (drawn into Fat Sam\'s hand)'];
+        if(step==='start')return set(`${head('Advertise in the Gazette','The WPC\'s paper of record. Readership: everyone who opens the app.')}<label class="aa-lab">What would you like to advertise?<select id="gzW">${what.map(w=>`<option>${esc(w)}</option>`).join('')}</select></label><label class="aa-lab">Placement<select id="gzP">${where.map(w=>`<option>${esc(w)}</option>`).join('')}</select></label><label class="aa-lab">Size<select id="gzS"><option>Classified (tiny)</option><option>Quarter page</option><option>Full page</option><option>Entire edition</option></select></label><button type="button" class="aa-btn" data-go="quote">Get a quote</button>`);
+        if(step==='quote'){S.w=$('gzW').value;S.p=$('gzP').value;const base={'Front page':48000,'Back page':22000,'Next to the crossword':31500}[S.p]||39999;S.l=[[`"${S.w}" · ${S.p}`,base],['Editorial integrity surcharge',9999],['Chief Editor\'s coffee fund',14],['Black and white ink (premium)',2400],['Proofreading (by Ed)',650],['Font licence (Bodoni, obviously)',1200]];S.t=S.l.reduce((a,x)=>a+x[1],0);
+          return set(`${head('Your quote')}<table class="aa-bill">${S.l.map(([a,v])=>`<tr><td>${esc(a)}</td><td>${money(v)}</td></tr>`).join('')}<tr class="tot"><td>Total (excl. GST)</td><td>${money(S.t)}</td></tr></table><button type="button" class="aa-btn" data-go="submit">Submit enquiry</button>`)}
+        if(step==='submit')return set(`<div class="aa-center"><div class="aa-emoji">📰</div>${head('Enquiry received')}<p class="aa-sub">Your enquiry has been forwarded to the Office of the Chief Editor. Expect a reply within 6–8 business years.</p>${RET}</div>`)}},
+
+    engrave:{name:'Jenkin Cup Engraving Co.',bg:'#1c1a16',fg:'#f1ead8',ac:'#d9b45a',
+      load:{ms:3600,msgs:['Sharpening the chisel…','Engraving…','Polishing…','Checking the staff roster…'],
+        art:'<div class="plaqueld"><span>L</span><span>O</span><span>A</span><span>D</span><span>I</span><span>N</span><span>G</span></div>'},
+      go(step){if(step==='start')return set(`<div class="aa-center"><div class="ooo"><div class="ooo-h">📅 Out of office</div><p><b>Jye is currently on annual leave.</b></p><p>He will return soon.</p><p class="aa-fine">For urgent engraving enquiries, please wait.</p></div>${RET}</div>`)}},
+
+    bum:{name:'Rent-a-Bum',bg:'#fff3d6',fg:'#3a2a00',ac:'#e07b00',
+      load:{ms:4000,msgs:['Waking up the bums…','Hitting snooze…','Finding their pants…','Locating a second shoe…','Bums are ready (ish)…'],
+        art:'<div class="alarm">⏰</div><div class="zzz"><i>z</i><i>z</i><i>z</i></div>'},
+      go(step){const S=this.state;
+        if(step==='start'){S.i=0;S.seen=0;return this.card()}
+        if(step==='nope'){this.swipe(-1);return}
+        if(step==='hire'){this.swipe(1,true);return}},
+      card(){const S=this.state,p=BUMS[S.i%BUMS.length];
+        set(`${head('Available bums near you',`${BUMS.length} bums online`)}<div class="bumdeck"><div class="bumcard ${p.vip?'vip':''}"><div class="face">${face(S.i)}</div>${p.vip?'<span class="vipb">⭐ WPC Veteran</span>':''}<div class="bi"><b>${esc(p.n)}${p.age?`, ${p.age}`:''}</b><small>${esc(p.job)}</small><p>${esc(p.bio)}</p><div class="bs"><span>Points scored: <b>0</b></span><span>Rating: <b>${p.r}★</b></span><span>Available: <b>${esc(p.av)}</b></span></div></div></div></div><div class="bumbtn"><button type="button" class="round no" data-go="nope" aria-label="Pass">✕</button><button type="button" class="round yes" data-go="hire" aria-label="Hire">♥</button></div><p class="aa-fine">${S.i+1} of ${BUMS.length}</p>`)},
+      swipe(dir,hire){const S=this.state,c=body.querySelector('.bumcard');if(c){c.style.transition='transform .35s,opacity .35s';c.style.transform=`translateX(${dir*130}%) rotate(${dir*18}deg)`;c.style.opacity=0}
+        later(()=>{if(hire){const p=BUMS[S.i%BUMS.length];set(`<div class="aa-center"><div class="face big">${face(S.i)}</div>${head("It's a match!")}<p class="aa-sub"><b>${esc(p.n)}</b> has been booked for your next WPC night. They will arrive 2 hours late, score zero points and take your money home.</p>${RET}</div>`)}else{S.i++;this.card()}},330)}},
+
+    fca:{name:'Former Champions Anonymous',bg:'#e9eef2',fg:'#1d2b36',ac:'#3f6e8c',
+      load:{ms:3800,msgs:['Finding a chair…','Setting up the circle…','Making weak coffee…','Waiting for others to arrive…'],
+        art:'<div class="circle">'+Array.from({length:8},(_,i)=>`<i style="--i:${i}"></i>`).join('')+'</div>'},
+      go(step){const S=this.state;
+        if(step==='start')return set(`${head('Find a meeting','You\'ve taken the first step.')}<label class="aa-lab">The year you peaked<select><option>2024</option><option>2025</option><option>2026</option><option>I am peaking right now</option></select></label><label class="aa-lab">How are you feeling?<select><option>Nostalgic</option><option>Like a has-been</option><option>Fine. Totally fine.</option><option>I just want to talk about 2024</option></select></label><button type="button" class="aa-btn" data-go="join">Join a meeting</button>`);
+        if(step==='join')return loading({key:'fcaj',load:{ms:2600,msgs:['Joining meeting…','Finding a seat…','There are a lot of seats…','Nearly all of them are free…'],art:'<div class="circle">'+Array.from({length:8},(_,i)=>`<i style="--i:${i}"></i>`).join('')+'</div>'}},()=>this.go('room'));
+        if(step==='room'){set(`${head('Tuesday meeting','Attendees: 1')}<div class="room">${Array.from({length:10},(_,i)=>`<span class="chair ${i===0?'jye':''}">${i===0?'🧍':'🪑'}</span>`).join('')}</div><div class="chat"></div><div class="fca-ret" hidden>${RET}</div>`);
+          const lines=['Jye J: Welcome, everyone.','Jye J: …','Jye J: It\'s just me again, isn\'t it.','Jye J: Let\'s go around the circle.','Jye J: I\'ll start. I won it in 2024.','Jye J: Same time next week.'];
+          lines.forEach((l,i)=>later(()=>{const c=body.querySelector('.chat');if(c){c.insertAdjacentHTML('beforeend',`<p>${esc(l)}</p>`);c.scrollTop=1e5}if(i===lines.length-1)body.querySelector('.fca-ret').hidden=false},500+i*1000))}}},
+
+    rss:{name:'Regular Season Specialists',bg:'#14213d',fg:'#f5f5f5',ac:'#fca311',
+      load:{ms:4600,msgs:['Loading your potential…','Dominating…','Still dominating…','December detected…','Disappearing…','Restarting…'],
+        art:'<div class="cal12">'+['M','A','M','J','J','A','S','O','N','D'].map((m,i)=>`<span style="--i:${i}" class="${m==='D'&&i===9?'dec':''}">${m}</span>`).join('')+'</div>',
+        prog:(bar,total,later)=>{bar.style.transition='width 1.6s ease-out';requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width='99%'));later(()=>{bar.style.transition='opacity .3s';bar.style.opacity=0},total*0.62);later(()=>{bar.style.transition='none';bar.style.width='0';bar.style.opacity=1},total*0.75);later(()=>{bar.style.transition='width .9s linear';bar.style.width='100%'},total*0.8)}},
+      go(step){
+        if(step==='start')return set(`${head('Choose your program','Sam-approved coaching for the regular season.')}<div class="aa-cards">${[['Bronze','Dominate 4 rounds','$199'],['Silver','Dominate 6 rounds','$399'],['Gold','Dominate 6 rounds, disappear on cue','$999']].map(f=>`<button type="button" class="aa-card" data-go="plan"><b>${f[0]}</b><span class="pr">${f[2]}</span><small>${f[1]}</small></button>`).join('')}</div>`);
+        if(step==='plan')return set(`${head('Your training plan')}<table class="aa-bill plan">${['Round 1','Round 2','Round 3','Round 4','Round 5','Round 6'].map(r=>`<tr><td>${r}</td><td>Dominate 💪</td></tr>`).join('')}<tr class="tot"><td>Grand Final</td><td>Disappear 👻</td></tr></table><p class="aa-fine">Results guaranteed.* *Results guaranteed to disappear in December.</p>${RET}`)}},
+
+    bunker:{name:'The Bunker Real Estate',bg:'#2f2f2f',fg:'#eee',ac:'#d71920',
+      load:{ms:3800,msgs:['Turning on the lights…','There are no lights…','Finding a torch…','Natural light not included…'],noBar:true,
+        art:'<div class="torch"><span>LOADING</span></div>'},
+      go(step){const S=this.state;
+        if(step==='start')return set(`<div class="listing"><div class="gal">${['Lounge','Natural light (not included)','Kitchen (probably)','Bathroom (somewhere)'].map(c=>`<figure><div class="blk"></div><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${head('The Bunker','Retro poker room · Original features')}<ul class="feat"><li>🛏 0 bedrooms</li><li>🛁 1 bathroom (unconfirmed)</li><li>🚗 Parking for 0 cars</li><li>☀️ North-facing (underground)</li></ul><p class="aa-sub">Price: <b>POA</b> (Price On Asking nicely). Hosted 1 WPC game. Has character. Mostly damp.</p><button type="button" class="aa-btn" data-go="insp">Book an inspection</button></div>`);
+        if(step==='insp')return set(`${head('Book an inspection','Available times')}<div class="aa-opts">${opts('t',['Saturday 2:00 am','Sunday 2:15 am','Monday 2:30 am (bring a torch)'])}</div><button type="button" class="aa-btn" data-go="booked">Confirm</button>`);
+        if(step==='booked')return set(`<div class="aa-center"><div class="aa-emoji">🔦</div>${head('Inspection booked')}<p class="aa-sub">Please bring a torch, a jumper and low expectations. The agent will meet you somewhere in the dark.</p>${RET}</div>`)}}
+  };
+  Object.keys(APPS).forEach(k=>APPS[k].key=k);
+  window.WPCAdApp={open,close};
+})();
+</script><!--/ADAPPS-->
 </body>
 </html>

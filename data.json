@@ -896,7 +896,7 @@
    }
   ]
  },
- "version": "1.5.3",
+ "version": "1.5.4",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -1288,7 +1288,8 @@
    "cta": "Call 1800 NAP TIME",
    "bg": "#0b2d5c",
    "fg": "#ffffff",
-   "accent": "#ffcc00"
+   "accent": "#ffcc00",
+   "app": "slack"
   },
   {
    "brand": "Ed's Royal Flush Masterclass",
@@ -1298,7 +1299,8 @@
    "cta": "Enrol now · $499",
    "bg": "#4a0d1a",
    "fg": "#fff4e6",
-   "accent": "#f2c14e"
+   "accent": "#f2c14e",
+   "app": "edmc"
   },
   {
    "brand": "Baden Air",
@@ -1308,7 +1310,8 @@
    "cta": "Book now",
    "bg": "#e8f4ff",
    "fg": "#062a4f",
-   "accent": "#e4002b"
+   "accent": "#e4002b",
+   "app": "baden"
   },
   {
    "brand": "Owen's Bottle-O",
@@ -1318,7 +1321,8 @@
    "cta": "Order now",
    "bg": "#13361f",
    "fg": "#f4f1e4",
-   "accent": "#e9a23b"
+   "accent": "#e9a23b",
+   "app": "owen"
   },
   {
    "brand": "RSVP Maybe™",
@@ -1328,7 +1332,8 @@
    "cta": "Download (maybe)",
    "bg": "#f3eefe",
    "fg": "#2d1b5e",
-   "accent": "#7b4ee0"
+   "accent": "#7b4ee0",
+   "app": "rsvp"
   },
   {
    "brand": "SBet",
@@ -1338,7 +1343,8 @@
    "cta": "Bet now",
    "bg": "#2a1872",
    "fg": "#ffffff",
-   "accent": "#c6f432"
+   "accent": "#c6f432",
+   "app": "sbet"
   },
   {
    "brand": "The WPC Gazette",
@@ -1348,7 +1354,8 @@
    "cta": "Enquire",
    "bg": "#f4f1e8",
    "fg": "#111111",
-   "accent": "#111111"
+   "accent": "#111111",
+   "app": "gazette"
   },
   {
    "brand": "Jenkin Cup Engraving Co.",
@@ -1358,7 +1365,8 @@
    "cta": "Get a quote",
    "bg": "#1c1a16",
    "fg": "#f1ead8",
-   "accent": "#d9b45a"
+   "accent": "#d9b45a",
+   "app": "engrave"
   },
   {
    "brand": "Rent-a-Bum",
@@ -1368,7 +1376,8 @@
    "cta": "Book a bum",
    "bg": "#fff3d6",
    "fg": "#3a2a00",
-   "accent": "#e07b00"
+   "accent": "#e07b00",
+   "app": "bum"
   },
   {
    "brand": "Former Champions Anonymous",
@@ -1378,7 +1387,8 @@
    "cta": "Find a meeting",
    "bg": "#e9eef2",
    "fg": "#1d2b36",
-   "accent": "#3f6e8c"
+   "accent": "#3f6e8c",
+   "app": "fca"
   },
   {
    "brand": "Regular Season Specialists",
@@ -1388,7 +1398,8 @@
    "cta": "Learn the method",
    "bg": "#14213d",
    "fg": "#f5f5f5",
-   "accent": "#fca311"
+   "accent": "#fca311",
+   "app": "rss"
   },
   {
    "brand": "The Bunker Real Estate",
@@ -1398,7 +1409,8 @@
    "cta": "Inspect now",
    "bg": "#2f2f2f",
    "fg": "#eeeeee",
-   "accent": "#d71920"
+   "accent": "#d71920",
+   "app": "bunker"
   }
  ],
  "partners": [
