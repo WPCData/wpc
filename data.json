@@ -896,7 +896,7 @@
    }
   ]
  },
- "version": "1.5.4",
+ "version": "1.5.5",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -1411,6 +1411,17 @@
    "fg": "#eeeeee",
    "accent": "#d71920",
    "app": "bunker"
+  },
+  {
+   "brand": "Cowboy Cover",
+   "tag": "Insurance",
+   "head": "“I HAD TWO KINGS.”",
+   "body": "Lost with pocket kings? You could be covered. Founding claimant: Ryan.",
+   "cta": "Make a claim",
+   "bg": "#0b3c49",
+   "fg": "#ffffff",
+   "accent": "#ffd166",
+   "app": "kings"
   }
  ],
  "partners": [
