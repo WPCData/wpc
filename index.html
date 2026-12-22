@@ -360,7 +360,6 @@ html[data-theme=australia] .xbog{display:block}
 </svg></div>
     <p class="motto" lang="la"><em>Omnia aleae committe</em></p>
     <div class="facts">
-      <div class="fact"><small>Jenkin Cup holder</small><b id="fChamp">–</b></div>
       <div class="fact"><small>Up next</small><b id="fNext">–</b></div>
     </div>
   </div>
@@ -648,10 +647,32 @@ tr:last-child td{border-bottom:0}
   <div class="tabs hist-tabs" role="tablist" id="histTabs">
     <button role="tab" data-p="past-seasons" aria-selected="true">Past Seasons</button>
     <button role="tab" data-p="records" aria-selected="false">WPC Records</button>
+    <button role="tab" data-p="ratings" aria-selected="false">World Rankings</button>
+    <button role="tab" data-p="jenkin-cup" aria-selected="false">The Jenkin Cup</button>
   </div>
   <div id="hp-past-seasons">
 <style>
 .tabs{display:flex;gap:8px;margin:24px 0 0;overflow-x:auto;padding-bottom:4px}
+.viz{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);position:relative;margin-top:12px;padding:14px 10px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.viz svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.viz .ax{font:500 11px Inter,sans-serif;fill:var(--mute)}
+.viz .gl{stroke:var(--line);stroke-width:1}
+.viz .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .2s}
+.viz .lb{font:600 11.5px Inter,sans-serif;fill:var(--ink);transition:opacity .2s}
+.viz .dim{opacity:.13}
+.viz .xh{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.viz .tip{position:absolute;pointer-events:none;z-index:3;min-width:150px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.18);font:500 12.5px Inter,sans-serif;color:var(--ink)}
+.viz .tip b{display:block;font-size:12px;color:var(--mute);margin-bottom:4px;font-weight:600}
+.viz .tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.viz .tip i,.viz .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.viz .tip span{display:flex;align-items:center;gap:6px}
+.viz .lg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0 4px}
+.viz .lg button{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer}
+.viz .lg button[aria-pressed=true]{border-color:var(--ink)}
+.vspec{margin:8px 0 0;font-size:14px;color:var(--ink)}
+.viz-note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.elo td{white-space:nowrap}
+.elo td.up{color:light-dark(#008a17,#0aac23);font-weight:600}.elo td.dn{color:light-dark(#c8102e,#eb6263);font-weight:600}
 .hist-tabs{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
 .hist-tabs button[aria-selected=true]{background:var(--gold);color:#1b170f;border-color:var(--gold)}
 .tabs button{flex:none;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
@@ -744,6 +765,7 @@ tr:last-child td{border-bottom:0}
   <div class="golden box" id="recGolden"></div>
   <h2>Career leaderboards</h2>
   <div class="boards" id="recBoards"></div>
+  <div class="sealrow" id="recSeal"></div>
   <h2>Royal flushes</h2>
   <div class="feats" id="recFlush"></div>
 <style>
@@ -770,6 +792,67 @@ tr:last-child td{border-bottom:0}
   <p class="lede" id="prNote"></p>
   <ol class="pr" id="prList"></ol>
 </div>
+  <div id="hp-ratings" hidden>
+  <p class="lede"><b id="eloAsOf"></b> The WPC World Rankings are a chess-style Elo score. Everyone started on 1500 in 2024. After every round and Grand Final, you gain points for each player you finish above and lose points for each player who finishes above you. Beating a higher-rated player earns more.</p>
+  <h2>WPC World Rankings</h2>
+  <div class="box scroll"><table class="elo"><thead><tr><th>#</th><th>Player</th><th class="num">Points</th><th class="num">Last</th><th class="num">Peak</th><th class="num">Played</th></tr></thead><tbody id="eloBody"></tbody></table></div>
+  <div class="sealrow" id="eloSeal"></div>
+  <h2>Ranking points history</h2>
+  <div class="viz" id="eloChart"></div>
+  <p class="viz-note">Tap a name to highlight a player. Hover or drag across the chart to see every rating at that point.</p>
+  </div>
+  <div id="hp-jenkin-cup" hidden>
+<style>
+.jc-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-top:20px;padding:22px;border:1px solid color-mix(in srgb,var(--goldb) 55%,transparent);background:radial-gradient(ellipse at 20% 40%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%),var(--card)}
+.jc-hero .cup-art{width:clamp(120px,24vw,190px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.jc-hero small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.jc-hero h2{margin:4px 0 2px;font-size:clamp(24px,4vw,34px)}
+.jc-hero .cust{font-family:Cinzel,Georgia,serif;font-size:clamp(20px,3.4vw,28px);color:var(--gold);font-weight:700}
+.jc-hero .imp{margin-top:8px;font-size:12px;font-style:italic;color:var(--mute)}
+.honour{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.plaque{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:14px 18px;border-radius:10px;background:linear-gradient(180deg,#2a2418,#14110b);border:1px solid #8c6a1f;box-shadow:inset 0 1px 0 rgba(246,227,161,.25);color:#f1ead8}
+.plaque .no{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:22px;color:#d9b45a;min-width:48px;text-align:center;border-right:1px solid rgba(217,180,90,.35);padding-right:14px}
+.plaque .wn{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:18px;color:#f6e3a1;letter-spacing:.03em}
+.plaque .dt{font-size:13px;color:#cfc6b2;margin-top:2px}
+.plaque .sub{font-size:12.5px;color:#a99f8a;margin-top:4px}
+.tfile{margin-top:12px;padding:16px 18px}
+.tfile dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0}
+.tfile dt{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.tfile dd{margin:0}
+.cuprec{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.cuprec div{padding:14px 16px}
+.cuprec small{display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.cuprec b{display:block;font-family:Cinzel,Georgia,serif;font-size:19px;margin-top:4px}
+.cuprec span{font-size:13px;color:var(--mute)}
+@media(max-width:560px){.jc-hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+  <div class="jc-hero box"><svg class="cup-art" viewBox="0 0 200 260" aria-hidden="true">
+<defs><linearGradient id="jcg" x1="0" x2="1"><stop offset="0" stop-color="#8c6a1f"/><stop offset=".35" stop-color="#f6e3a1"/><stop offset=".55" stop-color="#d9b45a"/><stop offset="1" stop-color="#7a5a18"/></linearGradient>
+<linearGradient id="jcb" x1="0" x2="1"><stop offset="0" stop-color="#1b170f"/><stop offset=".5" stop-color="#3a3022"/><stop offset="1" stop-color="#1b170f"/></linearGradient>
+<radialGradient id="jch" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="rgba(255,226,150,.55)"/><stop offset="1" stop-color="rgba(255,226,150,0)"/></radialGradient></defs>
+<circle cx="100" cy="100" r="96" fill="url(#jch)"/>
+<path d="M58 34 C38 34 26 46 28 64 C30 86 50 98 68 100" fill="none" stroke="url(#jcg)" stroke-width="9" stroke-linecap="round"/>
+<path d="M142 34 C162 34 174 46 172 64 C170 86 150 98 132 100" fill="none" stroke="url(#jcg)" stroke-width="9" stroke-linecap="round"/>
+<path d="M50 26 h100 v10 c0 52 -20 82 -50 90 c-30 -8 -50 -38 -50 -90z" fill="url(#jcg)"/>
+<ellipse cx="100" cy="26" rx="50" ry="7" fill="#f6e3a1"/><ellipse cx="100" cy="26" rx="44" ry="4.5" fill="#a07a28"/>
+<path d="M66 40 c2 30 12 54 26 66" stroke="#fff7d6" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>
+<path d="M90 124 h20 l4 30 h-28z" fill="url(#jcg)"/>
+<ellipse cx="100" cy="156" rx="30" ry="6" fill="url(#jcg)"/>
+<path d="M66 160 h68 l8 26 h-84z" fill="url(#jcg)"/>
+<rect x="50" y="186" width="100" height="44" rx="4" fill="url(#jcb)" stroke="#d9b45a" stroke-width="1.5"/>
+<rect x="62" y="196" width="76" height="24" rx="2" fill="url(#jcg)"/>
+<text x="100" y="212.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="800" font-size="10.5" letter-spacing="1" fill="#1b170f">JENKIN CUP</text>
+<rect x="44" y="230" width="112" height="10" rx="3" fill="#0d0c0a" stroke="#d9b45a" stroke-width="1"/>
+<path d="M100 54 l4.5 9 10 1.4 -7.2 7 1.7 10 -9 -4.7 -9 4.7 1.7 -10 -7.2 -7 10 -1.4z" fill="#1b170f" opacity=".75"/>
+</svg><div><small>The Jenkin Cup</small><h2>Current custodian</h2><div class="cust" id="jcCust">–</div><p class="imp">Artist's impression. The physical Cup is pending.</p></div></div>
+  <h2>Roll of Honour</h2>
+  <ol class="honour" id="jcHonour"></ol>
+  <h2>The trophy file</h2>
+  <div class="box tfile"><dl id="jcFile"></dl></div>
+  <h2>Cup records</h2>
+  <div class="cuprec" id="jcRec"></div>
+  <div class="sealrow" id="jcSeal"></div>
+  </div>
 </div></section>
 
 
@@ -895,9 +978,29 @@ tr:last-child td{border-bottom:0}
 </main>
 
 <style>
+footer .partners{padding:6px 0 18px;margin-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--goldb) 30%,transparent)}
+footer .partners h4{margin:0 0 12px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--cream) 60%,transparent);text-align:center}
+footer .partners ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px}
+footer .partners li{display:grid;justify-items:center;gap:5px;text-align:center}
+footer .partners .pb{display:flex;align-items:center;gap:7px;font:800 13px Inter,sans-serif;color:var(--cream)}
+footer .partners .pl{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font:900 13px Inter,sans-serif}
+footer .partners .pr{font-size:11px;color:color-mix(in srgb,var(--cream) 55%,transparent)}
+footer .partners .sbet-mark{font-size:16px;background:#2a1872;padding:3px 7px 3px 4px;border-radius:6px}
+footer .legal{margin:12px 0 0;font-size:12px;line-height:1.5;color:color-mix(in srgb,var(--cream) 55%,transparent)}
+footer .legal small{font-size:10.5px}
+.sealrow{display:flex;justify-content:flex-end;margin-top:10px}
+.seal{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;line-height:1.25;letter-spacing:.02em;opacity:.9}
+.seal svg{width:30px;height:30px;flex:none}
+.seal b{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.04em}
 footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;border-top:1px solid color-mix(in srgb,var(--goldb) 55%,transparent)}
 </style>
-<footer><div class="wrap" id="foot">World Poker Championship · Est. 2024</div></footer>
+<footer>
+  <div class="wrap">
+    <div class="partners"><h4>Official Partners of the World Poker Championship</h4><ul id="ptList"></ul></div>
+    <div id="foot">World Poker Championship · Est. 2024</div>
+    <p class="legal">© 2024–<span id="legalYr">2027</span> World Poker Championship. All rights reserved. The WPC name, logo and the Jenkin Cup are registered trademarks.<sup>*</sup><br><small><sup>*</sup>Not registered.</small></p>
+  </div>
+</footer>
 
 
 <script>
@@ -916,7 +1019,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
   const route=()=>{
     let r=location.hash.slice(1);
     if(r==='wpc-settings'){r='league';history.replaceState(null,'','#league')}
-    if(r==='past-seasons'||r==='records'){histTab(r);r='history'}else if(r==='history')histTab('past-seasons');
+    if(r==='past-seasons'||r==='records'||r==='ratings'||r==='jenkin-cup'){histTab(r);r='history'}else if(r==='history')histTab('past-seasons');
     if(/^gazette-\d{4}-\d{2}$/.test(r)){gzSel=r.slice(8);r='gazette-edition';drawEdition()}
     if(/^player-[a-z0-9_-]+$/.test(r)){plSel=r.slice(7);r='player';drawPlayer()}
     if(!views.includes(r)||!$('v-'+r))r='home';
@@ -994,7 +1097,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
   const ladderHTML=s=>{const lad=ladderOf(s),w=s.grandFinal?.winner;return `<div class="box scroll"><table class="ladder">
       <thead><tr><th>Pos</th><th>Player</th><th class="num">Pts</th><th class="num">1st</th><th class="num">2nd</th><th class="num">3rd</th><th class="num">GP</th><th class="num">Mov</th></tr></thead>
       <tbody>${lad.map((x,i)=>`<tr class="${x.dq?'dq':i<3?'g'+(i+1):''}"><td class="pos">${i+1}</td><td><span class="who">${flagImg(flagOf(s,x.id))}<span>${esc(P[x.id].fullName)}${w&&x.id===w?' 🏆':''}</span></span></td><td class="num tot">${x.pts}</td><td class="num">${x.w}</td><td class="num">${x.s}</td><td class="num">${x.th}</td><td class="num">${x.gp}</td><td class="num">${mvCell(x)}</td></tr>`).join('')}</tbody>
-    </table></div>`};
+    </table></div><div class="sealrow">${SEAL}</div>`};
   const flushesOf=(s,r)=>D.royalFlushes.filter(f=>f.year?f.year===s.year&&f.round===r.round:f.date&&f.date===r.date);
   const roundCard=(s,r)=>{
     const meta=`${esc(r.venue||'Venue TBC')} · ${esc(r.date?fmtDate(r.date):'Date TBC')}`;
@@ -1009,7 +1112,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
       ${flushesOf(s,r).map(f=>`<div class="rf">♥ Royal flush: ${esc(nm(f.player))}</div>`).join('')}
       </div>`;
   };
-  const gfCard=s=>{const g=s.grandFinal||{};return `<div class="rd box gfc${g.winner?'':' tbc'}"><header><h3>Grand Final</h3><span class="meta">${esc(g.venue||'Venue TBC')} · ${esc(g.date?fmtDate(g.date):'Date TBC')}</span></header>${g.winner?`<div class="winner">🏆 ${flagImg(flagOf(s,g.winner),'flag sm')}${esc(P[g.winner].fullName)}</div>`:`<div class="wait"><div><span>🏆</span>Champion to be crowned</div></div>`}</div>`};
+  const gfCard=s=>{const g=s.grandFinal||{};return `<div class="rd box gfc${g.winner?'':' tbc'}"><header><h3>Grand Final ${roman(s.season)}</h3><span class="meta">${esc(g.venue||'Venue TBC')} · ${esc(g.date?fmtDate(g.date):'Date TBC')}</span></header>${g.winner?`<div class="winner">🏆 ${flagImg(flagOf(s,g.winner),'flag sm')}${esc(P[g.winner].fullName)}</div>`:`<div class="wait"><div><span>🏆</span>Champion to be crowned</div></div>`}</div>`};
 
   // grand final results
   const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
@@ -1030,10 +1133,12 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     $('psTabs').innerHTML=past.map(x=>`<button role="tab" aria-selected="${x.year===sel}" data-y="${x.year}">${x.year}</button>`).join('');
     $('psBody').innerHTML=`
       <div class="champ"><span class="cup" aria-hidden="true">🏆</span><div><small>Season ${s.season} · ${s.year} · Jenkin Cup winner</small><strong>${esc(P[gf.winner].fullName)}</strong></div>
-        <div class="gf">Grand Final<br>${esc(gf.venue||'TBC')} · ${esc(fmtDate(gf.date))}</div></div>
-      <h2>Grand Final result</h2>${gfResultHTML(s)}
+        <div class="gf">Grand Final ${roman(s.season)}<br>${esc(gf.venue||'TBC')} · ${esc(fmtDate(gf.date))}</div></div>
+      <h2>Grand Final ${roman(s.season)} result</h2>${gfResultHTML(s)}
       <h2>Final ladder</h2>${ladderHTML(s)}
+      ${wormHTML(s,'wormPast')}
       <h2>Round by round</h2><div class="rgrid">${s.rounds.map(r=>roundCard(s,r)).join('')}</div>`;
+    drawWorm(s,'wormPast');
   };
   $('csTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;for(const t of $('csTabs').children){const on=t===b;t.setAttribute('aria-selected',on);$('csp-'+t.dataset.p).hidden=!on}});
   $('lgTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;for(const t of $('lgTabs').children){const on=t===b;t.setAttribute('aria-selected',on);$('lgp-'+t.dataset.p).hidden=!on}});
@@ -1048,19 +1153,18 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     const last=done.at(-1);
 
     // home
-    if(last)$('fChamp').textContent=`${P[last.grandFinal.winner].name} (${last.year})`;
     const nextR=cur.rounds.find(r=>!r.finish.length);
     const tdy=(()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`})();
     const nextEv=(D.events?.list||[]).filter(e=>e.date&&e.date>=tdy).sort((a,b)=>a.date.localeCompare(b.date))[0];
     const nextWpc=cur.status==='complete'?null:(nextR?nextR.date:cur.grandFinal?.date)||null;
     if(nextEv&&(!nextWpc||nextEv.date<nextWpc)){$('fNext').innerHTML=`${nextEv.logo?`<span class="fnlogo">${evLogo(nextEv.logo)}</span>`:''}<span>${esc(nextEv.name)} · ${esc(fmtDate(nextEv.date))}${nextEv.venue?' · '+esc(nextEv.venue):''}</span>`}
-    else $('fNext').textContent=cur.status==='complete'?`Season ${cur.season} complete`:nextR?`Season ${cur.season} · ${cur.year} · Round ${nextR.round} · ${nextR.date?fmtDate(nextR.date):'TBC'}`:`Season ${cur.season} · Grand Final · ${cur.grandFinal?.date?fmtDate(cur.grandFinal.date):'TBC'}`;
+    else $('fNext').textContent=cur.status==='complete'?`Season ${cur.season} complete`:nextR?`Season ${cur.season} · ${cur.year} · Round ${nextR.round} · ${nextR.date?fmtDate(nextR.date):'TBC'}`:`Season ${cur.season} · Grand Final ${roman(cur.season)} · ${cur.grandFinal?.date?fmtDate(cur.grandFinal.date):'TBC'}`;
 
     // current season
     const live=cur.rounds.some(r=>r.finish.length);
     $('csTitle').textContent=`Season ${cur.season} · ${cur.year}`;
     $('csLede').textContent=live?'':'The new season hasn\'t started yet. Dates and venues will appear as they are locked in.';
-    $('csLadder').innerHTML=live?ladderHTML(cur):'<div class="box cs-empty">The ladder appears after Round 1.</div>';
+    $('csLadder').innerHTML=live?ladderHTML(cur)+wormHTML(cur,'wormCur'):'<div class="box cs-empty">The ladder appears after Round 1.</div>';if(live)drawWorm(cur,'wormCur');
     $('csRounds').innerHTML=cur.rounds.map(r=>roundCard(cur,r)).join('')+gfCard(cur);
 
 
@@ -1081,6 +1185,25 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     $('plBody').innerHTML=rows.map(p=>{const s=st[p.id];return `<tr><td>${flagImg(flagOf(cur,p.id))}</td><td><a class="pl-link" href="#player-${esc(p.id)}"><b>${esc(p.name)}</b></a></td><td><a class="pl-link" href="#player-${esc(p.id)}">${esc(p.fullName)}</a> <span class="pl-go" aria-hidden="true">›</span></td><td><div class="chips">${s.seasons.map(y=>`<span>${y}</span>`).join('')}</div></td><td>${s.gp}</td><td>${s.gp?(s.pts/s.gp).toFixed(2):'–'}</td><td>${(()=>{const ys=done.filter(x=>x.grandFinal.winner===p.id).map(x=>x.year);return ys.length?'🏆 '+ys.join(', '):'Nil'})()}</td><td>${s.dq.length?`<span class="pill dq-p">Disqualified ${s.dq.join(', ')}</span>`:'<span class="pill on-p">Active</span>'}</td></tr>`}).join('');
 
     drawPast();
+    drawElo();
+    for(const k of ['recSeal','eloSeal','jcSeal'])if($(k))$(k).innerHTML=SEAL;
+    // the Jenkin Cup
+    if($('jcHonour')){
+      const done=D.seasons.filter(x=>x.status==='complete'&&x.grandFinal?.winner).sort((a,b)=>b.year-a.year);
+      const cur0=done[0];
+      $('jcCust').innerHTML=cur0?`<a class="pl-link" href="#player-${esc(cur0.grandFinal.winner)}">${esc(P[cur0.grandFinal.winner].fullName)}</a> <span style="font-size:.6em;color:var(--mute)">(${cur0.year})</span>`:'Vacant';
+      $('jcHonour').innerHTML=done.map(x=>{const g=x.grandFinal,ru=g.placings?.[1],lead=x.finalLadder?.[0];return `<li class="plaque"><div class="no">${roman(x.season)}</div><div><div class="wn">${esc(P[g.winner].fullName)}</div><div class="dt">Grand Final ${roman(x.season)} · ${x.year} · ${esc(g.venue||'')}${g.date?' · '+esc(fmtDate(g.date)):''}</div><div class="sub">${ru?`Runner-up: ${esc(P[ru].fullName)}`:''}${ru&&lead?' · ':''}${lead?`Minor premier: ${esc(P[lead].fullName)}`:''}</div></div></li>`}).join('');
+      const first=done.at(-1);
+      $('jcFile').innerHTML=[['First contested',first?`Grand Final I, ${first.year} · ${esc(first.grandFinal.venue||'')}`:'—'],['Awarded to','The winner of the WPC Grand Final, champion of the World Poker Championship'],['Times contested',done.length],['Material','Pending'],['Dimensions','Pending'],['Engraving','Pending'],['Current location','In the custodian\'s safekeeping']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+      const t={};done.forEach(x=>{const w=x.grandFinal.winner;t[w]=(t[w]||0)+1});
+      const top=Object.entries(t).sort((a,b)=>b[1]-a[1]),mx=top[0]?.[1]||0,leaders=top.filter(e=>e[1]===mx).map(e=>P[e[0]].name);
+      const asc=[...done].reverse();let b2b=asc.filter((x,i)=>i&&asc[i-1].grandFinal.winner===x.grandFinal.winner).map(x=>`${P[x.grandFinal.winner].name} ${asc[asc.indexOf(x)-1].year}–${String(x.year).slice(2)}`);
+      const lw=asc.filter(x=>x.finalLadder?.[0]===x.grandFinal.winner).length;
+      $('jcRec').innerHTML=`<div class="box"><small>Most titles</small><b>${mx>1?esc(leaders.join(', ')):'Shared'}</b><span>${mx} title${mx===1?'':'s'}${mx===1?` each · ${leaders.length} players`:''}</span></div>
+        <div class="box"><small>Different champions</small><b>${Object.keys(t).length} from ${done.length}</b><span>Grand Finals played</span></div>
+        <div class="box"><small>Back-to-back</small><b>${b2b.length?esc(b2b.join(', ')):'None. Yet.'}</b><span>Consecutive titles</span></div>
+        <div class="box"><small>Minor premier wins the Cup</small><b>${lw} of ${done.length}</b><span>Ladder leader also won the Grand Final</span></div>`;
+    }
     drawPlayer();
     drawAds();
     if(!GT.ready&&D.timer){gtLoad();GT.ready=true;if(GT.st.phase==='run')wake(true)}
@@ -1128,7 +1251,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
         const ys=v.years||[...yrs].sort();return {games:n+gf.length,gf,ys}};
       const span=ys=>!ys.length?'':ys.length===1?String(ys[0]):`${ys[0]}–${String(ys.at(-1)).slice(2)}`;
       const card=v=>{const x=vstat(v);return `<li class="venue box ${v.active?'on':'off'}"><div class="top"><h3>${esc(v.name)}</h3><span class="st">${v.active?'Active':'Inactive'}</span></div>
-        <div class="vf">${v.active?'':`<span>Active ${esc(span(x.ys))}</span>`}<span>${x.games} game${x.games===1?'':'s'} hosted</span>${x.gf.length?`<span>🏆 ${x.gf.join(', ')} Grand Final${x.gf.length>1?'s':''}</span>`:''}</div>
+        <div class="vf">${v.active?'':`<span>Active ${esc(span(x.ys))}</span>`}<span>${x.games} game${x.games===1?'':'s'} hosted</span>${x.gf.length?`<span>🏆 ${x.gf.join(', ')} Grand Final${x.gf.length>1?'s':''}</span>`:''}</div>${(sp=>sp?`<p class="vspec">🏅 Venue specialist: <a class="pl-link" href="#player-${esc(sp.id)}"><b>${esc(P[sp.id].fullName)}</b></a> · ${sp.w} win${sp.w>1?'s':''} from ${sp.g}</p>`:'')(venueSpecialist(v))}
         <p>${esc(v.about||'')}</p></li>`};
       $('vnActive').innerHTML=D.venues.filter(v=>v.active).map(card).join('');
       $('vnInactive').innerHTML=D.venues.filter(v=>!v.active).map(card).join('');
@@ -1205,6 +1328,8 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     if(lr)$('recLede').textContent=`Career records across every WPC season, up to ${ls.year} Round ${lr.round}. Grand Finals not included.`;
 
     const stamps=Object.values(DOCS.results).map(x=>x.savedAt||'').sort();
+    if(D.partners&&$('ptList'))$('ptList').innerHTML=D.partners.map(p=>`<li><span class="pb">${p.sbet?`<span class="sbet-mark"><span class="s"><i>S</i></span><span class="b">BET</span></span>`:`<span class="pl" style="background:${esc(p.accent)};color:${esc(p.bg)}">${esc(p.brand.replace(/[^A-Za-z]/g,'').slice(0,1))}</span>${esc(p.brand)}`}</span><span class="pr">${esc(p.role)}</span></li>`).join('');
+    if($('legalYr'))$('legalYr').textContent=Math.max(new Date().getFullYear(),...D.seasons.map(x=>x.year));
     $('foot').textContent=`World Poker Championship · Est. 2024${D.version?' · V'+D.version:''} · Updated ${stamps.length?new Date(stamps.at(-1)).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):fmtDate(D.updated)}`;
 
     renderAdmin(false);
@@ -1384,6 +1509,79 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
 
   const EVLOGO={summer:"<svg class=\"evlogo\" viewBox=\"0 0 120 120\" aria-hidden=\"true\"><defs><path id=\"est\" d=\"M9 60 A51 51 0 0 1 111 60\"/><path id=\"esb\" d=\"M3 60 A57 57 0 0 0 117 60\"/><clipPath id=\"esc\"><circle cx=\"60\" cy=\"60\" r=\"48\"/></clipPath></defs><circle cx=\"60\" cy=\"60\" r=\"59\" fill=\"#0d0c0a\" stroke=\"#d9b45a\" stroke-width=\"1.6\"/><text font-family=\"Cinzel,Georgia,serif\" font-weight=\"700\" font-size=\"7.2\" letter-spacing=\"1.6\" fill=\"#d9b45a\" text-anchor=\"middle\"><textPath href=\"#est\" startOffset=\"50%\">WPC \u00b7 PRESENTS</textPath></text><text font-family=\"Cinzel,Georgia,serif\" font-weight=\"700\" font-size=\"7.2\" letter-spacing=\"1.6\" fill=\"#d9b45a\" text-anchor=\"middle\"><textPath href=\"#esb\" startOffset=\"50%\">3RD ANNUAL \u00b7 2027</textPath></text><defs><radialGradient id=\"esg\" cx=\"50%\" cy=\"40%\" r=\"62%\"><stop offset=\"0\" stop-color=\"#ffe08a\"/><stop offset=\".55\" stop-color=\"#f59e0b\"/><stop offset=\"1\" stop-color=\"#c2410c\"/></radialGradient></defs><g clip-path=\"url(#esc)\"><rect width=\"120\" height=\"120\" fill=\"url(#esg)\"/><line x1=\"60\" y1=\"52\" x2=\"112.0\" y2=\"52.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"105.0\" y2=\"78.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"86.0\" y2=\"97.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"60.0\" y2=\"104.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"34.0\" y2=\"97.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"15.0\" y2=\"78.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"8.0\" y2=\"52.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"15.0\" y2=\"26.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"34.0\" y2=\"7.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"60.0\" y2=\"0.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"86.0\" y2=\"7.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><line x1=\"60\" y1=\"52\" x2=\"105.0\" y2=\"26.0\" stroke=\"#fff6d6\" stroke-opacity=\".35\" stroke-width=\"5\"/><path d=\"M0 84 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H0Z\" fill=\"#0e7490\"/><path d=\"M0 90 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" stroke=\"#7dd3fc\" stroke-width=\"1.4\" fill=\"none\"/></g><g fill=\"#1b170f\"><path d=\"M45 34 h30 v5 q0 19 -15 23 q-15 -4 -15 -23z\"/><rect x=\"57\" y=\"61\" width=\"6\" height=\"8\"/><rect x=\"49\" y=\"68\" width=\"22\" height=\"5\" rx=\"2\"/></g><path d=\"M45 38 q-10 0 -8 9 q2 6 10 6 M75 38 q10 0 8 9 q-2 6 -10 6\" stroke=\"#1b170f\" stroke-width=\"3\" fill=\"none\"/><text x=\"60\" y=\"54\" text-anchor=\"middle\" font-family=\"Cinzel,Georgia,serif\" font-weight=\"800\" font-size=\"15\" fill=\"#ffd76a\">$</text><path d=\"M6 76 h108 l-6 7 l6 7 H6 l6 -7z\" fill=\"#c8102e\" stroke=\"#d9b45a\" stroke-width=\"1.2\"/><text x=\"60\" y=\"86.4\" text-anchor=\"middle\" font-family=\"Cinzel,Georgia,serif\" font-weight=\"800\" font-size=\"8.4\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">SUMMER CASH CUP</text></svg>",winter:"<svg class=\"evlogo\" viewBox=\"0 0 120 120\" aria-hidden=\"true\"><defs><path id=\"ewt\" d=\"M9 60 A51 51 0 0 1 111 60\"/><path id=\"ewb\" d=\"M3 60 A57 57 0 0 0 117 60\"/><clipPath id=\"ewc\"><circle cx=\"60\" cy=\"60\" r=\"48\"/></clipPath></defs><circle cx=\"60\" cy=\"60\" r=\"59\" fill=\"#0d0c0a\" stroke=\"#d9b45a\" stroke-width=\"1.6\"/><text font-family=\"Cinzel,Georgia,serif\" font-weight=\"700\" font-size=\"7.2\" letter-spacing=\"1.6\" fill=\"#d9b45a\" text-anchor=\"middle\"><textPath href=\"#ewt\" startOffset=\"50%\">WPC \u00b7 PRESENTS</textPath></text><text font-family=\"Cinzel,Georgia,serif\" font-weight=\"700\" font-size=\"7.2\" letter-spacing=\"1.6\" fill=\"#d9b45a\" text-anchor=\"middle\"><textPath href=\"#ewb\" startOffset=\"50%\">2ND ANNUAL \u00b7 2027</textPath></text><defs><linearGradient id=\"ewg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1e3f\"/><stop offset=\".65\" stop-color=\"#1e6091\"/><stop offset=\"1\" stop-color=\"#7cc4f0\"/></linearGradient></defs><g clip-path=\"url(#ewc)\"><rect width=\"120\" height=\"120\" fill=\"url(#ewg)\"/><g transform=\"translate(28 34) scale(1)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(92 30) scale(1.2)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(86 58) scale(0.7)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(24 60) scale(0.8)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(44 24) scale(0.6)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(76 22) scale(0.7)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><g transform=\"translate(100 46) scale(0.6)\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5\"/></g><ellipse cx=\"60\" cy=\"96\" rx=\"70\" ry=\"20\" fill=\"#eef6ff\"/></g><path d=\"M60 44 V32\" stroke=\"#d9b45a\" stroke-width=\"1.6\"/><path d=\"M60 32 l10 3.5 l-10 3.5z\" fill=\"#d9b45a\"/><path d=\"M60 44 L36 76 L44 76Z\" fill=\"#c8102e\"/><path d=\"M60 44 L44 76 L52 76Z\" fill=\"#f8fafc\"/><path d=\"M60 44 L52 76 L60 76Z\" fill=\"#c8102e\"/><path d=\"M60 44 L60 76 L68 76Z\" fill=\"#f8fafc\"/><path d=\"M60 44 L68 76 L76 76Z\" fill=\"#c8102e\"/><path d=\"M60 44 L76 76 L84 76Z\" fill=\"#f8fafc\"/><circle cx=\"40\" cy=\"76\" r=\"4\" fill=\"#c8102e\"/><circle cx=\"48\" cy=\"76\" r=\"4\" fill=\"#f8fafc\"/><circle cx=\"56\" cy=\"76\" r=\"4\" fill=\"#c8102e\"/><circle cx=\"64\" cy=\"76\" r=\"4\" fill=\"#f8fafc\"/><circle cx=\"72\" cy=\"76\" r=\"4\" fill=\"#c8102e\"/><circle cx=\"80\" cy=\"76\" r=\"4\" fill=\"#f8fafc\"/><path d=\"M55 76 v-12 q5 -6 10 0 v12z\" fill=\"#0b1e3f\"/><text x=\"60\" y=\"73\" text-anchor=\"middle\" font-family=\"Cinzel,Georgia,serif\" font-weight=\"800\" font-size=\"8\" fill=\"#d9b45a\">$</text><path d=\"M6 80 h108 l-6 7 l6 7 H6 l6 -7z\" fill=\"#1d4ed8\" stroke=\"#d9b45a\" stroke-width=\"1.2\"/><text x=\"60\" y=\"90.2\" text-anchor=\"middle\" font-family=\"Cinzel,Georgia,serif\" font-weight=\"800\" font-size=\"7.2\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">WINTER CASH CARNIVAL</text></svg>"};
   let evN=0;const evLogo=k=>{const v=EVLOGO[k];if(!v)return'';const n=++evN;return v.replace(/id="(e[sw])/g,'id="$1'+n).replace(/#(e[sw])/g,'#$1'+n)};
+  const roman=n=>{let r='',v=[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];for(const[a,b]of v)while(n>=a){r+=b;n-=a}return r};
+  const SEAL=`<div class="seal"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 1.5"/><path d="M13 20.5l4.5 4.5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Verified by the<br><b>WPC Statistics Bureau</b></span></div>`;
+  // ---------- charts ----------
+  const PCOL=id=>`var(--s${(D.players.findIndex(p=>p.id===id)%8)+1})`;
+  const CH=new Map();
+  function lineChart(el,cfg){CH.set(el,cfg);drawChart(el);if(!el._ro){el._ro=new ResizeObserver(()=>drawChart(el));el._ro.observe(el)}}
+  function drawChart(el){
+    const cfg=CH.get(el);if(!cfg)return;const W=el.clientWidth-20;if(W<120)return;
+    const {series,x,yMin,yMax,invert,ticks,fmt=v=>v}=cfg,H=cfg.h||(W<500?260:320),m={l:38,r:W<500?62:84,t:10,b:26},pw=W-m.l-m.r,ph=H-m.t-m.b;
+    const X=i=>m.l+(x.length<2?pw/2:i*pw/(x.length-1)),Y=v=>m.t+(invert?(v-yMin)/(yMax-yMin):(yMax-v)/(yMax-yMin))*ph;
+    const step=Math.max(1,Math.ceil(x.length/(pw/46)));
+    let g=ticks.map(t=>`<line class="gl" x1="${m.l}" x2="${m.l+pw}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${m.l-6}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('');
+    g+=x.map((l,i)=>i%step&&i!==x.length-1?'':`<text class="ax" x="${X(i)}" y="${H-6}" text-anchor="middle">${esc(l)}</text>`).join('');
+    const sel=el._sel||null;
+    let lines='',labs=[];
+    for(const sr of series){let d='',pen=false;sr.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
+      const dim=sel&&sel!==sr.id?' dim':'';
+      lines+=`<path class="ln${dim}" d="${d}" stroke="${sr.c}" data-id="${sr.id}"/><path d="${d}" stroke="transparent" stroke-width="14" fill="none" data-id="${sr.id}" style="cursor:pointer"/>`;
+      let li=sr.v.length-1;while(li>=0&&sr.v[li]==null)li--;if(li>=0)labs.push({id:sr.id,n:sr.n,c:sr.c,y:Y(sr.v[li]),x:X(li),dim})}
+    labs.sort((a,b)=>a.y-b.y);for(let k=1;k<labs.length;k++)if(labs[k].y-labs[k-1].y<13)labs[k].y=labs[k-1].y+13;
+    const over=labs.length?labs.at(-1).y-(m.t+ph):0;if(over>0)labs.forEach(l=>l.y-=over);
+    const lt=labs.map(l=>`<g class="${l.dim}"><circle cx="${l.x}" cy="${l.y}" r="0"/><rect x="${m.l+pw+8}" y="${l.y-5}" width="10" height="10" rx="3" fill="${l.c}"/><text class="lb" x="${m.l+pw+22}" y="${l.y+4}">${esc(l.n)}</text></g>`).join('');
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(cfg.label||'Chart')}">${g}<g>${lines}</g>${lt}<line class="xh" y1="${m.t}" y2="${m.t+ph}" x1="0" x2="0" visibility="hidden"/><g class="hd"></g><rect class="hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/></svg><div class="tip" hidden></div><div class="lg">${series.map(sr=>`<button type="button" data-id="${sr.id}" aria-pressed="${sel===sr.id}"><i style="background:${sr.c}"></i>${esc(sr.n)}</button>`).join('')}</div>`;
+    const svg=el.querySelector('svg'),tip=el.querySelector('.tip'),xh=el.querySelector('.xh'),hd=el.querySelector('.hd'),hit=el.querySelector('.hit');
+    const show=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;let i=Math.round((px-m.l)/(pw/Math.max(1,x.length-1)));i=Math.max(0,Math.min(x.length-1,i));
+      xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('visibility','visible');
+      const pts=series.filter(sr=>sr.v[i]!=null).map(sr=>({sr,v:sr.v[i]})).sort((a,b)=>invert?a.v-b.v:b.v-a.v);
+      hd.innerHTML=pts.map(p=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4.5" fill="${p.sr.c}" stroke="var(--card)" stroke-width="2" class="${sel&&sel!==p.sr.id?'dim':''}"/>`).join('');
+      tip.innerHTML=`<b>${esc(cfg.tipX?cfg.tipX(i):x[i])}</b>`+pts.map(p=>`<div class="${sel&&sel!==p.sr.id?'dim':''}"><span><i style="background:${p.sr.c}"></i>${esc(p.sr.n)}</span><strong>${esc(cfg.tipFmt?cfg.tipFmt(p.v):fmt(p.v))}</strong></div>`).join('');
+      tip.hidden=false;const tx=X(i)*r.width/W,tw=tip.offsetWidth;tip.style.left=Math.max(4,Math.min(el.clientWidth-tw-4,tx+(tx>el.clientWidth/2?-tw-14:14)))+'px';tip.style.top='14px'};
+    const hide=()=>{tip.hidden=true;hd.innerHTML='';xh.setAttribute('visibility','hidden')};
+    hit.addEventListener('pointermove',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',hide);
+    el.querySelectorAll('[data-id]').forEach(n=>n.addEventListener('click',()=>{el._sel=el._sel===n.dataset.id?null:n.dataset.id;drawChart(el)}));
+  }
+  // ---------- WPC Elo ----------
+  function wpcElo(){
+    const R={},hist={},peak={},games={},last={},x=[],tipx=[];
+    D.players.forEach(p=>hist[p.id]=[]);
+    const events=[];
+    for(const se of [...D.seasons].sort((a,b)=>a.year-b.year)){
+      const yy=String(se.year).slice(2);
+      for(const r of se.rounds)if(r.finish.length)events.push({o:r.finish.filter(i=>P[i]),l:`R${r.round} '${yy}`,t:`Round ${r.round}, ${se.year}${r.venue?' · '+r.venue:''}`});
+      const g=se.grandFinal;if(g?.placings?.length)events.push({o:g.placings.filter(i=>P[i]),l:`GF ${roman(se.season)}`,t:`Grand Final ${roman(se.season)} (${se.year})`});
+    }
+    for(const ev of events){
+      const o=ev.o,n=o.length;if(n<2)continue;
+      o.forEach(i=>{if(R[i]==null)R[i]=1500});
+      const d={};o.forEach(i=>d[i]=0);
+      for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const A=o[a],B=o[b],ea=1/(1+Math.pow(10,(R[B]-R[A])/400)),k=32/(n-1);d[A]+=k*(1-ea);d[B]-=k*(1-ea)}
+      o.forEach(i=>{last[i]=d[i];R[i]+=d[i];games[i]=(games[i]||0)+1;if(!peak[i]||R[i]>peak[i].v)peak[i]={v:R[i],l:ev.t}});
+      x.push(ev.l);tipx.push(ev.t);
+      D.players.forEach(p=>hist[p.id].push(R[p.id]==null?null:Math.round(R[p.id])));
+    }
+    return {R,hist,peak,games,last,x,tipx};
+  }
+  function drawElo(){
+    if(!$('eloBody'))return;const E=wpcElo();D._elo=E;if($('eloAsOf'))$('eloAsOf').textContent=`Rankings as of ${E.tipx.at(-1)||'—'}.`;
+    const ids=Object.keys(E.R).sort((a,b)=>E.R[b]-E.R[a]);
+    $('eloBody').innerHTML=ids.map((id,i)=>{const l=Math.round(E.last[id]||0);return `<tr><td>${i+1}</td><td><a class="pl-link" href="#player-${esc(id)}"><b>${esc(P[id].fullName)}</b></a></td><td class="num"><b>${Math.round(E.R[id])}</b></td><td class="num ${l>0?'up':l<0?'dn':''}">${l>0?'▲ '+l:l<0?'▼ '+Math.abs(l):'–'}</td><td class="num" title="${esc(E.peak[id].l)}">${Math.round(E.peak[id].v)}</td><td class="num">${E.games[id]}</td></tr>`}).join('');
+    const all=ids.flatMap(id=>E.hist[id].filter(v=>v!=null)),lo=Math.floor((Math.min(...all)-10)/50)*50,hi=Math.ceil((Math.max(...all)+10)/50)*50;
+    const ticks=[];for(let t=lo;t<=hi;t+=50)ticks.push(t);
+    lineChart($('eloChart'),{label:'WPC World Rankings history',series:ids.map(id=>({id,n:P[id].name,c:PCOL(id),v:E.hist[id]})),x:E.x,yMin:lo,yMax:hi,ticks:ticks.length>8?ticks.filter((t,i)=>i%2===0):ticks,tipX:i=>E.tipx[i]});
+  }
+  function wormHTML(se,elId){return se.rounds.some(r=>r.finish.length)?`<h2>Ladder race</h2><div class="viz" id="${elId}"></div><p class="viz-note">Ladder position after each round. Tap a name to highlight.</p>`:''}
+  function drawWorm(se,elId){const el=$(elId);if(!el)return;const rs=se.rounds.filter(r=>r.finish.length&&r.ladderAfter?.length);if(!rs.length)return;
+    const ids=rs.at(-1).ladderAfter.filter(i=>P[i]),n=Math.max(...rs.map(r=>r.ladderAfter.length));
+    lineChart(el,{label:`Ladder race ${se.year}`,series:ids.map(id=>({id,n:P[id].name,c:PCOL(id),v:rs.map(r=>{const k=r.ladderAfter.indexOf(id);return k<0?null:k+1})})),x:rs.map(r=>'R'+r.round),yMin:1,yMax:n,invert:true,ticks:Array.from({length:n},(_,i)=>i+1),fmt:v=>ord(v),tipX:i=>`After Round ${rs[i].round}`,h:Math.max(220,n*34)})}
+  // venue specialists
+  function venueStats(v){const st={};const add=(id,pos)=>{const x=st[id]??={g:0,w:0,t3:0,sum:0};x.g++;x.sum+=pos;if(pos===1)x.w++;if(pos<=3)x.t3++};
+    for(const se of D.seasons){for(const r of se.rounds)if(r.finish.length&&v.match.includes(r.venue))r.finish.forEach((id,i)=>P[id]&&add(id,i+1));
+      const g=se.grandFinal;if(g?.placings&&v.match.includes(g.venue))g.placings.forEach((id,i)=>P[id]&&add(id,i+1))}
+    return st}
+  function venueSpecialist(v){const st=venueStats(v);const c=Object.entries(st).filter(([,x])=>x.w>0).sort((a,b)=>b[1].w-a[1].w||b[1].w/b[1].g-a[1].w/a[1].g||a[1].sum/a[1].g-b[1].sum/b[1].g);return c[0]?{id:c[0][0],...c[0][1]}:null}
   // ---------- player pages ----------
   drawPlayer=()=>{
     if(!D||!$('ppBody'))return;
@@ -1421,7 +1619,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     $('ppCrumb').textContent=p.fullName;
     $('ppBody').innerHTML=`
       <div class="pp-h">${flagImg(flagOf(cur,id))}<div><h1>${esc(p.fullName)}</h1>${p.represents?`<p class="pp-rep">Representing ${esc(p.represents)}</p>`:''}</div></div>
-      <div class="pp-tags">${champs.length?`<span class="gold">🏆 Champion ${champs.join(', ')}</span>`:'<span>No championships yet</span>'}${pr>=0?`<span>Power ranking #${pr+1}</span>`:''}${rfs.length?`<span class="gold">Royal flush ×${rfs.length}</span>`:''}${dqY.length?`<span class="dqt">Disqualified ${dqY.join(', ')}</span>`:''}</div>
+      <div class="pp-tags">${champs.length?`<span class="gold">🏆 Champion ${champs.join(', ')}</span>`:'<span>No championships yet</span>'}${pr>=0?`<span>Power ranking #${pr+1}</span>`:''}${(E=>E&&E.R[id]!=null?`<span class="gold">World ranking #${Object.keys(E.R).sort((a,b)=>E.R[b]-E.R[a]).indexOf(id)+1} · ${Math.round(E.R[id])} pts</span>`:'')(D._elo)}${rfs.length?`<span class="gold">Royal flush ×${rfs.length}</span>`:''}${dqY.length?`<span class="dqt">Disqualified ${dqY.join(', ')}</span>`:''}</div>
       <div class="pp-stats">
         <div><small>Games</small><b>${gp}</b></div><div><small>Wins</small><b>${w}</b></div><div><small>2nds</small><b>${s2}</b></div><div><small>3rds</small><b>${s3}</b></div>
         <div><small>Points</small><b>${pt}</b></div><div><small>PPG</small><b>${gp?(pt/gp).toFixed(2):'–'}</b></div><div><small>Top 3 rate</small><b>${gp?Math.round(t3/gp*100)+'%':'–'}</b></div><div><small>Missed</small><b>${dnp}</b></div>
@@ -1432,6 +1630,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
       <h2>Season by season</h2>
       <div class="box scroll"><table><thead><tr><th>Season</th><th>Ladder</th><th class="num">Pts</th><th class="num">1st</th><th class="num">2nd</th><th class="num">3rd</th><th class="num">GP</th><th>Grand Final</th></tr></thead>
       <tbody>${seasons.slice().reverse().map(x=>`<tr><td><b>${x.y}</b>${x.champ?' 🏆':''}</td><td>${x.dq?'<span class="pill dq-p">DQ</span>':esc(x.pos)}</td><td class="num">${x.pts}</td><td class="num">${x.w}</td><td class="num">${x.s}</td><td class="num">${x.t}</td><td class="num">${x.gp}</td><td>${esc(x.gf||'–')}</td></tr>`).join('')}</tbody></table></div>
+      ${(()=>{const rows=(D.venues||[]).map(v=>({v,x:venueStats(v)[id]})).filter(r=>r.x).sort((a,b)=>b.x.g-a.x.g);return rows.length?`<h2>By venue</h2><div class="box scroll"><table><thead><tr><th>Venue</th><th class="num">Games</th><th class="num">Wins</th><th class="num">Top 3</th><th class="num">Avg finish</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.v.name)}${venueSpecialist(r.v)?.id===id?' 🏅':''}</td><td class="num">${r.x.g}</td><td class="num">${r.x.w}</td><td class="num">${r.x.t3}</td><td class="num">${(r.x.sum/r.x.g).toFixed(1)}</td></tr>`).join('')}</tbody></table></div>`:''})()}
       <h2>Head to head</h2><p class="lede">Every round and Grand Final they've both played: who finished higher.</p>
       <div class="box scroll"><table class="h2h"><thead><tr><th>Against</th><th class="num">Ahead</th><th class="num">Behind</th><th>Record</th></tr></thead>
       <tbody>${hr.map(([o,h])=>`<tr><td><a class="pl-link" href="#player-${esc(o)}">${esc(P[o].fullName)}</a></td><td class="num ${h.a>h.b?'w':''}">${h.a}</td><td class="num ${h.b>h.a?'w':''}">${h.b}</td><td><span class="barh"><i style="width:${(h.a/Math.max(1,h.a+h.b)*100).toFixed(0)}%"></i></span></td></tr>`).join('')}</tbody></table></div>

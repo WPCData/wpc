@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "players": [
   {
    "id": "ed",
@@ -896,7 +896,7 @@
    }
   ]
  },
- "version": "1.5.2",
+ "version": "1.5.3",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -1399,6 +1399,43 @@
    "bg": "#2f2f2f",
    "fg": "#eeeeee",
    "accent": "#d71920"
+  }
+ ],
+ "partners": [
+  {
+   "role": "Official Betting Partner",
+   "brand": "SBet",
+   "sbet": true
+  },
+  {
+   "role": "Official Liquor Partner",
+   "brand": "Owen's Bottle-O",
+   "bg": "#13361f",
+   "accent": "#e9a23b"
+  },
+  {
+   "role": "Official Legal Partner",
+   "brand": "Slackington & Partners",
+   "bg": "#0b2d5c",
+   "accent": "#ffcc00"
+  },
+  {
+   "role": "Official Airline",
+   "brand": "Baden Air",
+   "bg": "#e8f4ff",
+   "accent": "#e4002b"
+  },
+  {
+   "role": "Official Education Partner",
+   "brand": "Ed's Royal Flush Masterclass",
+   "bg": "#4a0d1a",
+   "accent": "#f2c14e"
+  },
+  {
+   "role": "Official Staffing Partner",
+   "brand": "Rent-a-Bum",
+   "bg": "#fff3d6",
+   "accent": "#e07b00"
   }
  ]
 }
