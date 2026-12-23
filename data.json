@@ -896,7 +896,7 @@
    }
   ]
  },
- "version": "1.5.6",
+ "version": "1.5.7",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
@@ -1422,6 +1422,17 @@
    "fg": "#ffffff",
    "accent": "#ffd166",
    "app": "kings"
+  },
+  {
+   "brand": "TNN · The Nut Network",
+   "tag": "Broadcaster",
+   "head": "UNBEATABLE COVERAGE.",
+   "body": "Live and almost free. Every game of the 2027 WPC season.",
+   "cta": "Watch now",
+   "bg": "#0a1a3a",
+   "fg": "#ffffff",
+   "accent": "#ffc400",
+   "app": "tnn"
   }
  ],
  "partners": [
@@ -1429,6 +1440,12 @@
    "role": "Official Betting Partner",
    "brand": "SBet",
    "sbet": true
+  },
+  {
+   "role": "Official Broadcast Partner",
+   "brand": "TNN · The Nut Network",
+   "bg": "#0a1a3a",
+   "accent": "#ffc400"
   },
   {
    "role": "Official Liquor Partner",
