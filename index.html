@@ -649,6 +649,7 @@ tr:last-child td{border-bottom:0}
   <div class="tabs hist-tabs" role="tablist" id="histTabs">
     <button role="tab" data-p="past-seasons" aria-selected="true">Past Seasons</button>
     <button role="tab" data-p="records" aria-selected="false">WPC Records</button>
+    <button role="tab" data-p="power-rankings" aria-selected="false">Power Rankings</button>
     <button role="tab" data-p="ratings" aria-selected="false">World Rankings</button>
     <button role="tab" data-p="jenkin-cup" aria-selected="false">The Jenkin Cup</button>
   </div>
@@ -673,7 +674,7 @@ tr:last-child td{border-bottom:0}
 .viz .lg button[aria-pressed=true]{border-color:var(--ink)}
 .vspec{margin:8px 0 0;font-size:14px;color:var(--ink)}
 .viz-note{font-size:13px;color:var(--mute);margin:6px 0 0}
-.elo td{white-space:nowrap}
+.elo td,.elo th{white-space:nowrap}
 .elo td.up{color:light-dark(#008a17,#0aac23);font-weight:600}.elo td.dn{color:light-dark(#c8102e,#eb6263);font-weight:600}
 .hist-tabs{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
 .hist-tabs button[aria-selected=true]{background:var(--gold);color:#1b170f;border-color:var(--gold)}
@@ -770,6 +771,8 @@ tr:last-child td{border-bottom:0}
   <div class="sealrow" id="recSeal"></div>
   <h2>Royal flushes</h2>
   <div class="feats" id="recFlush"></div>
+</div>
+  <div id="hp-power-rankings" hidden>
 <style>
 .pr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:48px 0 6px}
 .pr-head h2{margin:0}
@@ -790,14 +793,14 @@ tr:last-child td{border-bottom:0}
 .pr li:first-child .badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
 @media(max-width:560px){.pr li{grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:16px}.pr .rk b{font-size:30px}.pr .blurb{grid-column:1/-1}}
 </style>
-  <div class="pr-head"><h2>Claude's All Time Power Rankings</h2><span class="pr-asof" id="prAsOf"></span></div>
+  <div class="pr-head"><h2>Claude's All-Time Power Rankings</h2><span class="pr-asof" id="prAsOf"></span></div>
   <p class="lede" id="prNote"></p>
   <ol class="pr" id="prList"></ol>
-</div>
+  </div>
   <div id="hp-ratings" hidden>
   <p class="lede"><b id="eloAsOf"></b> The WPC World Rankings are a chess-style Elo score. Everyone started on 1500 in 2024. After every round and Grand Final, you gain points for each player you finish above and lose points for each player who finishes above you. Beating a higher-rated player earns more.</p>
   <h2>WPC World Rankings</h2>
-  <div class="box scroll"><table class="elo"><thead><tr><th>#</th><th>Player</th><th class="num">Points</th><th class="num">Last</th><th class="num">Peak</th><th class="num">Played</th></tr></thead><tbody id="eloBody"></tbody></table></div>
+  <div class="box scroll"><table class="elo"><thead><tr><th>#</th><th>Player</th><th class="num">Points</th><th class="num">Last</th><th class="num">Peak</th><th class="num">Days at No. 1</th><th class="num">Played</th></tr></thead><tbody id="eloBody"></tbody></table></div>
   <div class="sealrow" id="eloSeal"></div>
   <h2>Ranking points history</h2>
   <div class="viz" id="eloChart"></div>
@@ -1024,7 +1027,7 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
   const route=()=>{
     let r=location.hash.slice(1);
     if(r==='wpc-settings'){r='league';history.replaceState(null,'','#league')}
-    if(r==='past-seasons'||r==='records'||r==='ratings'||r==='jenkin-cup'){histTab(r);r='history'}else if(r==='history')histTab('past-seasons');
+    if(r==='past-seasons'||r==='records'||r==='power-rankings'||r==='ratings'||r==='jenkin-cup'){histTab(r);r='history'}else if(r==='history')histTab('past-seasons');
     if(/^gazette-\d{4}-\d{2}$/.test(r)){gzSel=r.slice(8);r='gazette-edition';drawEdition()}
     if(/^player-[a-z0-9_-]+$/.test(r)){plSel=r.slice(7);r='player';drawPlayer()}
     if(!views.includes(r)||!$('v-'+r))r='home';
@@ -1559,9 +1562,13 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
     const events=[];
     for(const se of [...D.seasons].sort((a,b)=>a.year-b.year)){
       const yy=String(se.year).slice(2);
-      for(const r of se.rounds)if(r.finish.length)events.push({o:r.finish.filter(i=>P[i]),l:`R${r.round} '${yy}`,t:`Round ${r.round}, ${se.year}${r.venue?' · '+r.venue:''}`});
-      const g=se.grandFinal;if(g?.placings?.length)events.push({o:g.placings.filter(i=>P[i]),l:`GF ${roman(se.season)}`,t:`Grand Final ${roman(se.season)} (${se.year})`});
+      for(const r of se.rounds)if(r.finish.length)events.push({o:r.finish.filter(i=>P[i]),d:r.date||null,l:`R${r.round} '${yy}`,t:`Round ${r.round}, ${se.year}${r.venue?' · '+r.venue:''}`});
+      const g=se.grandFinal;if(g?.placings?.length)events.push({o:g.placings.filter(i=>P[i]),d:g.date||null,l:`GF ${roman(se.season)}`,t:`Grand Final ${roman(se.season)} (${se.year})`});
     }
+    // fill missing dates evenly between known neighbours
+    const ms=x=>Date.parse(x+'T12:00:00');
+    for(let a=0;a<events.length;a++)if(!events[a].d){let b=a;while(b<events.length&&!events[b].d)b++;const p=events[a-1]?.d,q=events[b]?.d;if(p&&q){const n=b-a+1;for(let k=a;k<b;k++)events[k].d=new Date(ms(p)+(ms(q)-ms(p))*(k-a+1)/n).toISOString().slice(0,10)}a=b}
+    const top=[];
     for(const ev of events){
       const o=ev.o,n=o.length;if(n<2)continue;
       o.forEach(i=>{if(R[i]==null)R[i]=1500});
@@ -1569,14 +1576,18 @@ footer{background:var(--felt2);color:var(--cream);font-size:14px;padding:20px 0;
       for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const A=o[a],B=o[b],ea=1/(1+Math.pow(10,(R[B]-R[A])/400)),k=32/(n-1);d[A]+=k*(1-ea);d[B]-=k*(1-ea)}
       o.forEach(i=>{last[i]=d[i];R[i]+=d[i];games[i]=(games[i]||0)+1;if(!peak[i]||R[i]>peak[i].v)peak[i]={v:R[i],l:ev.t}});
       x.push(ev.l);tipx.push(ev.t);
+      if(ev.d){const lead=Object.keys(R).sort((a,b)=>R[b]-R[a])[0];top.push({id:lead,d:ev.d})}
       D.players.forEach(p=>hist[p.id].push(R[p.id]==null?null:Math.round(R[p.id])));
     }
-    return {R,hist,peak,games,last,x,tipx};
+    const days={};let since=null,curTop=null;const now=Date.now();
+    top.forEach((t,i)=>{const end=top[i+1]?ms(top[i+1].d):now;days[t.id]=(days[t.id]||0)+Math.max(0,Math.round((end-ms(t.d))/864e5))});
+    if(top.length){curTop=top.at(-1).id;let k=top.length-1;while(k>0&&top[k-1].id===curTop)k--;since=Math.round((now-ms(top[k].d))/864e5)}
+    return {R,hist,peak,games,last,x,tipx,days,curTop,since};
   }
   function drawElo(){
-    if(!$('eloBody'))return;const E=wpcElo();D._elo=E;if($('eloAsOf'))$('eloAsOf').textContent=`Rankings as of ${E.tipx.at(-1)||'—'}.`;
+    if(!$('eloBody'))return;const E=wpcElo();D._elo=E;if($('eloAsOf'))$('eloAsOf').textContent=`Rankings as of ${E.tipx.at(-1)||'—'}.${E.curTop?` ${P[E.curTop].name} has been world No. 1 for ${E.since.toLocaleString('en-AU')} days.`:''}`;
     const ids=Object.keys(E.R).sort((a,b)=>E.R[b]-E.R[a]);
-    $('eloBody').innerHTML=ids.map((id,i)=>{const l=Math.round(E.last[id]||0);return `<tr><td>${i+1}</td><td><a class="pl-link" href="#player-${esc(id)}"><b>${esc(P[id].fullName)}</b></a></td><td class="num"><b>${Math.round(E.R[id])}</b></td><td class="num ${l>0?'up':l<0?'dn':''}">${l>0?'▲ '+l:l<0?'▼ '+Math.abs(l):'–'}</td><td class="num" title="${esc(E.peak[id].l)}">${Math.round(E.peak[id].v)}</td><td class="num">${E.games[id]}</td></tr>`}).join('');
+    $('eloBody').innerHTML=ids.map((id,i)=>{const l=Math.round(E.last[id]||0);return `<tr><td>${i+1}</td><td><a class="pl-link" href="#player-${esc(id)}"><b>${esc(P[id].fullName)}</b></a></td><td class="num"><b>${Math.round(E.R[id])}</b></td><td class="num ${l>0?'up':l<0?'dn':''}">${l>0?'▲ '+l:l<0?'▼ '+Math.abs(l):'–'}</td><td class="num" title="${esc(E.peak[id].l)}">${Math.round(E.peak[id].v)}</td><td class="num">${E.days[id]?E.days[id].toLocaleString('en-AU')+(id===E.curTop?' 👑':''):'–'}</td><td class="num">${E.games[id]}</td></tr>`}).join('');
     const all=ids.flatMap(id=>E.hist[id].filter(v=>v!=null)),lo=Math.floor((Math.min(...all)-10)/50)*50,hi=Math.ceil((Math.max(...all)+10)/50)*50;
     const ticks=[];for(let t=lo;t<=hi;t+=50)ticks.push(t);
     lineChart($('eloChart'),{label:'WPC World Rankings history',series:ids.map(id=>({id,n:P[id].name,c:PCOL(id),v:E.hist[id]})),x:E.x,yMin:lo,yMax:hi,ticks:ticks.length>8?ticks.filter((t,i)=>i%2===0):ticks,tipX:i=>E.tipx[i]});

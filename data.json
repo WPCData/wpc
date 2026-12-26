@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "players": [
   {
    "id": "ed",
@@ -896,7 +896,7 @@
    }
   ]
  },
- "version": "1.5.7",
+ "version": "1.5.8",
  "events": {
   "intro": "Outside the regular season, the WPC puts its name behind a few special events. This is where the dates for every WPC-sponsored event are posted, as soon as they're locked in.",
   "list": [
