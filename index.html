@@ -56,6 +56,15 @@ pre,.scroll{overflow-x:auto}
 @keyframes imot{to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes iline{to{width:70%}}
 @keyframes ispark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+/* ---- TNN tagline (default intro) ---- */
+#intro .itnn{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font:italic 800 clamp(16px,3.6vw,28px)/1 'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff;opacity:0;text-shadow:2px 2px 0 #e11d2e}
+#intro[data-theme=default] .itnn{display:flex;animation:itnn .45s cubic-bezier(.2,1.5,.5,1) 2.25s forwards}
+#intro .itnn b{color:#ffc400;font-weight:800}
+#intro .itnn .ion{display:inline-flex;align-items:center;gap:6px}
+#intro .itnn svg{height:clamp(24px,4.6vw,40px);width:auto;display:block;filter:drop-shadow(0 0 10px rgba(255,196,0,.35))}
+#intro .itnn::before{content:"";position:absolute;left:50%;width:min(80vw,620px);height:clamp(40px,7vw,64px);transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,196,0,.4) 40%,transparent 70%);opacity:0;pointer-events:none}
+#intro[data-theme=default] .itnn::before{animation:iflash .6s ease-out 2.25s forwards}
+@keyframes itnn{0%{opacity:0;transform:scale(1.9);filter:brightness(3) blur(4px)}60%{opacity:1;filter:brightness(1.4) blur(0)}100%{opacity:1;transform:none;filter:none}}
 /* ---- Australia Day theme ---- */
 #intro[data-theme=australia] .rays{background:repeating-conic-gradient(from 0deg,rgba(0,132,61,0) 0deg 7deg,rgba(0,150,70,.2) 9deg,rgba(0,132,61,0) 11deg 13deg,rgba(255,205,0,.2) 15deg,rgba(255,205,0,0) 17deg 18deg)}
 #intro[data-theme=australia] .aura{background:radial-gradient(circle,rgba(255,215,60,.5) 0%,rgba(0,140,65,.28) 26%,rgba(0,90,40,.12) 44%,transparent 66%)}
@@ -84,25 +93,27 @@ pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){#intro .rays,#intro .ring,#intro .sp,#intro .flash,#intro .flake,#intro .santa,#intro .trail,#intro .fw,#intro .roo{display:none}#intro img,#intro .mot,#intro .aura{animation:imot .6s ease-out forwards}#intro .pile{height:14px;animation:none}}
 </style>
 <div class="rays"></div><div class="aura"></div><div class="flash"></div><div class="ring"></div>
-<div class="core"><div class="lw"><img src="logo-cut.webp" alt="" width="1100" height="347"></div><p class="mot" lang="la">Omnia aleae committe</p></div>
+<div class="core"><div class="lw"><img src="logo-cut.webp" alt="" width="1100" height="347"></div><p class="mot" lang="la">Omnia aleae committe</p><div class="itnn"><span class="itx">Live and almost free in <b class="iyr">2027</b></span><span class="ion">only on <svg viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="itwch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e8edf5"/><stop offset=".56" stop-color="#b9c3d3"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path d="M22 14h28M18 22h28M25 30h20" stroke="#ffc400" stroke-width="3.4" stroke-linecap="round"/><text x="98" y="36" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif" font-style="italic" font-weight="800" font-size="44" letter-spacing="-.5" fill="#e11d2e" transform="translate(3 3)">TNN</text><text x="98" y="36" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif" font-style="italic" font-weight="800" font-size="44" letter-spacing="-.5" fill="url(#itwch)" stroke="#060d1f" stroke-width="1">TNN</text><path d="M46 46 Q100 36 158 39 Q104 42 52 51Z" fill="#e11d2e"/></svg></span></div></div>
 <div class="pw">Powered by <span class="sbet-mark"><span class="s"><i>S</i></span><span class="b">BET</span></span></div>
 <script>
 (function(){
   // ===== Seasonal themes =====
   // Each theme runs automatically between its dates every year (MM-DD, inclusive). Otherwise the default plays.
   // Set THEME_OVERRIDE to a theme name (or 'default') to force one regardless of the date.
-  var THEMES=[{name:'christmas',from:'12-15',to:'12-31'},{name:'australia',from:'01-26',to:'01-26'}], THEME_OVERRIDE='';
-  var nd=new Date(),md=String(nd.getMonth()+1).padStart(2,'0')+'-'+String(nd.getDate()).padStart(2,'0'),THEME='default';
-  for(var ti=0;ti<THEMES.length;ti++){var T=THEMES[ti];if(T.from<=T.to?(md>=T.from&&md<=T.to):(md>=T.from||md<=T.to)){THEME=T.name;break}}
+  // Each theme runs between two full dates (YYYY-MM-DD, inclusive). Outside them, the default intro plays.
+  var THEMES=[{name:'christmas',from:'2026-12-15',to:'2026-12-31'}], THEME_OVERRIDE='';
+  var nd=new Date(),ymd=nd.getFullYear()+'-'+String(nd.getMonth()+1).padStart(2,'0')+'-'+String(nd.getDate()).padStart(2,'0'),THEME='default';
+  for(var ti=0;ti<THEMES.length;ti++){var T=THEMES[ti];if(ymd>=T.from&&ymd<=T.to){THEME=T.name;break}}
   if(THEME_OVERRIDE)THEME=THEME_OVERRIDE;
   document.documentElement.setAttribute('data-theme',THEME);
   var el=document.getElementById('intro');if(!el)return;
   var seen=false;try{seen=sessionStorage.getItem('wpcIntro')==='1';sessionStorage.setItem('wpcIntro','1')}catch(e){}
   if(seen){el.remove();return}
   el.setAttribute('data-theme',THEME);
+  var iy=el.querySelector('.iyr');if(iy)iy.textContent=String(Math.max(2027,nd.getFullYear()));
   document.documentElement.style.overflow='hidden';
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var END=reduce?1500:3400;
+  var END=reduce?1500:(THEME==='default'?6400:3400);
   for(var i=0;i<34;i++){var s=document.createElement('i');s.className='sp';var a=Math.random()*Math.PI*2,d=18+Math.random()*46;s.style.setProperty('--x',Math.cos(a)*d+'vmin');s.style.setProperty('--y',Math.sin(a)*d+'vmin');s.style.animationDelay=(0.6+Math.random()*0.25)+'s';s.style.animationDuration=(1+Math.random()*0.9)+'s';if(Math.random()<.4){s.style.width=s.style.height='6px'}el.appendChild(s)}
 
   if(THEME==='christmas'){
